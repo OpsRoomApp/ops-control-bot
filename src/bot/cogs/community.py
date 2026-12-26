@@ -57,13 +57,15 @@ class CommunityCog(commands.Cog):
             since = "AND submitted_at >= datetime('now', '-30 days')"
 
         # Landing rates are always negative fpm and a soft touchdown is close
-        # to 0 (e.g. -220 fpm), so the rate sort mirrors the website: order by
-        # negated absolute value so the least negative landing tops the list
-        # and junk positive rates sink to the bottom.
+        # to 0 (e.g. -220 fpm). Only strictly-negative rates are real landings:
+        # a positive value (go-around, bounce, stale reading) is junk and must
+        # never count toward the average, the "best" landing, or the sort. The
+        # rate sort orders the (all-negative) average descending so the least
+        # negative landing tops the list and positive/junk rates can never rank.
         order_by = {
             "hours": "ORDER BY hours DESC, flights DESC",
             "flights": "ORDER BY flights DESC, hours DESC",
-            "rate": "ORDER BY -ABS(avg_rate) DESC, hours DESC",
+            "rate": "ORDER BY avg_rate DESC, hours DESC",
         }[sort]
 
         db = await get_db()
@@ -72,12 +74,11 @@ class CommunityCog(commands.Cog):
             SELECT username,
                    COUNT(*)                         AS flights,
                    COALESCE(SUM(duration_min), 0) / 60.0 AS hours,
-                   -- Mirrors the website: exclude only near-zero parked v/s
-                   -- readings (e.g. 0.0 or -0.008 fpm) from the aggregates.
-                   -- Values with |rate| >= 1 fpm stay visible even when
-                   -- positive; the rate sort sinks them to the bottom.
-                   AVG(CASE WHEN ABS(landing_rate) >= 1 THEN landing_rate END) AS avg_rate,
-                   MAX(CASE WHEN ABS(landing_rate) >= 1 THEN landing_rate END) AS best_rate
+                   -- Only negative landing rates count as landings. Positive
+                   -- values are junk (go-around / bounce / stale reading) and
+                   -- are excluded from both the average and the best rate.
+                   AVG(CASE WHEN landing_rate < 0 THEN landing_rate END) AS avg_rate,
+                   MAX(CASE WHEN landing_rate < 0 THEN landing_rate END) AS best_rate
             FROM flight_logs
             WHERE landing_rate IS NOT NULL {since}
             GROUP BY user_id
