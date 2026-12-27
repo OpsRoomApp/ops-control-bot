@@ -155,6 +155,7 @@ cd src && python -m bot.main
 | `RELEASE_AUTOPOST_POLL_SECONDS` | No | `300` | How often the release auto-post checks for a new version |
 | `PENDING_ACTION_POLL_SECONDS` | No | `15` | Pending-actions dispatcher poll interval |
 | `PENDING_ACTION_MAX_ATTEMPTS` | No | `3` | Max dispatcher attempts per action |
+| `PENDING_ACTION_MAX_AGE_SECONDS` | No | `900` | Stale live notifications (`flight_event`) older than this are marked `expired` and not sent; scheduled announcements and role changes never expire |
 
 ---
 

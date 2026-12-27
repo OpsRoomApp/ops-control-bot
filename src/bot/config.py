@@ -305,6 +305,10 @@ class Config:
     pending_action_max_attempts: int = field(
         default_factory=lambda: _env_int("PENDING_ACTION_MAX_ATTEMPTS", 3)
     )
+    # Live notifications (flight_event) older than this are expired, not sent.
+    pending_action_max_age_seconds: int = field(
+        default_factory=lambda: _env_int("PENDING_ACTION_MAX_AGE_SECONDS", 900)
+    )
 
     # -- OPS ROOM Pro Discord role (Stripe purchase -> Pro role) --
     # Role granted to Pro buyers. Empty = resolve by name (PRO_ROLE_NAME).

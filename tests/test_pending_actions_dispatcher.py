@@ -19,6 +19,7 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
@@ -133,16 +134,43 @@ class DispatcherTests(unittest.IsolatedAsyncioTestCase):
     async def asyncTearDown(self):
         await close_db()
 
-    async def _insert(self, action_type: str, payload: dict | str, *, scheduled_at=None):
+    async def _insert(
+        self,
+        action_type: str,
+        payload: dict | str,
+        *,
+        scheduled_at=None,
+        created_at: str = "2026-01-01T00:00:00",
+        status: str = "pending",
+        processing_started_at=None,
+    ):
         db = await get_db()
         raw = json.dumps(payload) if isinstance(payload, dict) else payload
         cursor = await db.execute(
-            "INSERT INTO pending_actions (action_type, payload_json, status, created_at, scheduled_at) "
-            "VALUES (?, ?, 'pending', ?, ?)",
-            (action_type, raw, "2026-01-01T00:00:00", scheduled_at),
+            "INSERT INTO pending_actions (action_type, payload_json, status, created_at, scheduled_at, "
+            "processing_started_at, attempts) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (action_type, raw, status, created_at, scheduled_at, processing_started_at,
+             1 if status == "processing" else 0),
         )
         await db.commit()
         return cursor.lastrowid
+
+    @staticmethod
+    def _ago(**kw) -> str:
+        return (datetime.now(timezone.utc) - timedelta(**kw)).isoformat()
+
+    @staticmethod
+    def _flight_payload() -> dict:
+        return {
+            "discord_id": 42,
+            "username": "pilot",
+            "flight_id": "f-stale-1",
+            "event_type": "landing",
+            "callsign": "BAW1",
+            "origin": "EGLL",
+            "destination": "EHAM",
+            "landing_rate_fpm": -200,
+        }
 
     async def _status(self, action_id: int) -> str:
         db = await get_db()
@@ -238,6 +266,125 @@ class DispatcherTests(unittest.IsolatedAsyncioTestCase):
         count = await pa.process_pending_actions(self.bot)
         self.assertEqual(count, 2)
         self.assertEqual(await self._status(2), "completed")
+
+    async def test_stale_flight_event_expires_and_is_not_sent(self):
+        await self._insert("flight_event", self._flight_payload(), created_at=self._ago(minutes=20))
+        with mock.patch(
+            "bot.services.pending_actions._execute",
+            mock.AsyncMock(side_effect=AssertionError("stale event must not be dispatched")),
+        ):
+            count = await pa.process_pending_actions(self.bot)
+        self.assertEqual(count, 0)
+        self.assertEqual(await self._status(1), "expired")
+        db = await get_db()
+        cur = await db.execute("SELECT error, processed_at FROM pending_actions WHERE id = 1")
+        row = await cur.fetchone()
+        self.assertIn("Expired", row["error"])
+        self.assertTrue(row["processed_at"])
+        # second poll finds nothing to do
+        self.assertEqual(await pa.process_pending_actions(self.bot), 0)
+
+    async def test_fresh_flight_event_still_sends(self):
+        await self._insert("flight_event", self._flight_payload(), created_at=self._ago(minutes=2))
+        with mock.patch(
+            "bot.services.pending_actions._execute",
+            mock.AsyncMock(return_value={"ok": True, "event": "landing"}),
+        ) as ex:
+            count = await pa.process_pending_actions(self.bot)
+        self.assertEqual(count, 1)
+        self.assertEqual(await self._status(1), "completed")
+        ex.assert_awaited_once()
+
+    async def test_stale_flight_event_stuck_in_processing_is_expired_not_resent(self):
+        # Crash recovery used to put old rows back to 'pending' and send them.
+        await self._insert(
+            "flight_event",
+            self._flight_payload(),
+            created_at=self._ago(minutes=30),
+            status="processing",
+            processing_started_at=self._ago(minutes=25),
+        )
+        with mock.patch(
+            "bot.services.pending_actions._execute",
+            mock.AsyncMock(side_effect=AssertionError("recovered stale event must not be dispatched")),
+        ):
+            await pa.process_pending_actions(self.bot)
+        self.assertEqual(await self._status(1), "expired")
+
+    async def test_burst_of_stale_flight_events_all_expire(self):
+        for i in range(25):
+            await self._insert(
+                "flight_event",
+                {**self._flight_payload(), "flight_id": f"f-{i}"},
+                created_at=self._ago(days=3),
+            )
+        with mock.patch(
+            "bot.services.pending_actions._execute",
+            mock.AsyncMock(side_effect=AssertionError("no stale event may be dispatched")),
+        ):
+            await pa.process_pending_actions(self.bot)
+        db = await get_db()
+        cur = await db.execute("SELECT COUNT(*) AS n FROM pending_actions WHERE status = 'expired'")
+        self.assertEqual((await cur.fetchone())["n"], 25)
+        cur = await db.execute("SELECT COUNT(*) AS n FROM pending_actions WHERE status IN ('pending','processing')")
+        self.assertEqual((await cur.fetchone())["n"], 0)
+
+    async def test_stale_scheduled_announcement_is_never_expired(self):
+        # Old, due, and made days ago: still posted, never expired.
+        await self._insert(
+            "scheduled_announcement",
+            {"announcement_id": 1, "title": "T", "content": "C", "channel_id": 999},
+            created_at=self._ago(days=2),
+            scheduled_at=self._ago(hours=1),
+        )
+        count = await pa.process_pending_actions(self.bot)
+        self.assertEqual(count, 1)
+        self.assertEqual(await self._status(1), "completed")
+        self.assertTrue(self.bot.channels[999].sent)
+
+    async def test_stale_processing_scheduled_announcement_is_recovered_and_sent(self):
+        await self._insert(
+            "scheduled_announcement",
+            {"announcement_id": 1, "title": "T", "content": "C", "channel_id": 999},
+            created_at=self._ago(days=2),
+            scheduled_at=self._ago(hours=1),
+            status="processing",
+            processing_started_at=self._ago(minutes=40),
+        )
+        count = await pa.process_pending_actions(self.bot)
+        self.assertEqual(count, 1)
+        self.assertEqual(await self._status(1), "completed")
+        self.assertTrue(self.bot.channels[999].sent)
+
+    async def test_stale_pro_role_remove_still_runs(self):
+        with mock.patch(
+            "bot.services.pro.apply_pro_role",
+            mock.AsyncMock(return_value={"ok": True, "changed": True, "action": "remove"}),
+        ) as svc:
+            await self._insert(
+                "pro_role",
+                {"discord_id": 55, "action": "remove", "reason": "refunded"},
+                created_at=self._ago(days=4),
+            )
+            count = await pa.process_pending_actions(self.bot)
+        self.assertEqual(count, 1)
+        self.assertEqual(await self._status(1), "completed")
+        svc.assert_awaited_once_with(self.bot, 55, False, reason="refunded")
+
+    async def test_stale_pro_role_add_still_runs(self):
+        with mock.patch(
+            "bot.services.pro.apply_pro_role",
+            mock.AsyncMock(return_value={"ok": True, "changed": True, "action": "add"}),
+        ) as svc:
+            await self._insert(
+                "pro_role",
+                {"discord_id": 77, "action": "add", "reason": "dispute_won"},
+                created_at=self._ago(days=4),
+            )
+            count = await pa.process_pending_actions(self.bot)
+        self.assertEqual(count, 1)
+        self.assertEqual(await self._status(1), "completed")
+        svc.assert_awaited_once_with(self.bot, 77, True, reason="dispute_won")
 
     async def test_pro_role_remove_routes_to_service(self):
         with mock.patch(

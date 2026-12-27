@@ -30,6 +30,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING, Any
 
 import discord
@@ -42,6 +43,64 @@ if TYPE_CHECKING:
     from discord.ext import commands
 
 logger = logging.getLogger("ops_control.services.pending_actions")
+
+
+# ---------------------------------------------------------------------------
+# Stale live-notification guard
+# ---------------------------------------------------------------------------
+
+# Live ops notifications (takeoff / landing / descent feeds) are only useful
+# right now. If the bot was down or the queue stalled, old rows must not be
+# posted late in a burst when processing resumes. Other action types are
+# never expired: scheduled announcements, Pro role add/remove, moderation,
+# tickets and feedback stay valid until they are handled.
+EXPIRING_ACTION_TYPES: frozenset[str] = frozenset({"flight_event"})
+DEFAULT_MAX_AGE_SECONDS = 900
+
+
+def max_age_seconds() -> int:
+    """Age after which a live notification is stale (PENDING_ACTION_MAX_AGE_SECONDS)."""
+    try:
+        value = int(getattr(config, "pending_action_max_age_seconds", DEFAULT_MAX_AGE_SECONDS))
+    except (TypeError, ValueError):
+        value = DEFAULT_MAX_AGE_SECONDS
+    return value if value > 0 else DEFAULT_MAX_AGE_SECONDS
+
+
+async def expire_stale_actions(db: Any = None) -> int:
+    """Mark stale live-notification rows as 'expired' so they are never sent.
+
+    Covers rows still 'pending' and rows recovered from a crashed 'processing'
+    state. Returns the number of rows expired. Idempotent.
+    """
+    if db is None:
+        db = await get_db()
+    age = max_age_seconds()
+    cutoff = (datetime.now(timezone.utc) - timedelta(seconds=age)).isoformat()
+    placeholders = ",".join("?" for _ in EXPIRING_ACTION_TYPES)
+    cursor = await db.execute(
+        f"""
+        UPDATE pending_actions
+        SET status = 'expired',
+            processed_at = ?,
+            processing_started_at = NULL,
+            error = ?
+        WHERE status IN ('pending', 'processing')
+          AND action_type IN ({placeholders})
+          AND julianday(created_at) < julianday(?)
+        """,
+        (
+            utc_now_iso(),
+            f"Expired: stale live notification (older than {age}s)",
+            *sorted(EXPIRING_ACTION_TYPES),
+            cutoff,
+        ),
+    )
+    await db.commit()
+    count = cursor.rowcount or 0
+    if count:
+        logger.info("Expired %d stale live notification(s) older than %ss", count, age)
+    return count
 
 
 # ---------------------------------------------------------------------------
@@ -77,6 +136,11 @@ async def process_pending_actions(bot: commands.Bot) -> int:
         """
     )
     await db.commit()
+
+    # Expire stale live notifications before claiming anything, so a restart
+    # after downtime never replays old takeoff/landing/descent feeds. Rows
+    # recovered above that are already older than the window expire here too.
+    await expire_stale_actions(db)
 
     # Claim due actions in ascending ID order. Scheduled actions whose
     # scheduled_at is still in the future are left pending.
