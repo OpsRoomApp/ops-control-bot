@@ -1,0 +1,459 @@
+{
+  "ok": true,
+  "failures": [],
+  "new_category": {
+    "name": "07 | PRO",
+    "id": "1586763606933111004",
+    "position": 8
+  },
+  "pro_channels": [
+    {
+      "name": "pro",
+      "id": "1586740512872857680",
+      "topic": "Pro announcements, release notes and chat.",
+      "type": "text"
+    },
+    {
+      "name": "pro-support",
+      "id": "1586763609424269417",
+      "topic": "Quick help for Pro members. Ask here and staff will reply.",
+      "type": "text"
+    }
+  ],
+  "permission_matrix": [
+    {
+      "channel": "pro",
+      "who": "@everyone only",
+      "can_view": false,
+      "can_send": true,
+      "can_attach": false,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": false,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": false,
+      "expected_send": false
+    },
+    {
+      "channel": "pro",
+      "who": "Member + Pro",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro",
+      "who": "Member (no Pro)",
+      "can_view": false,
+      "can_send": true,
+      "can_attach": false,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": false,
+      "expected_send": false
+    },
+    {
+      "channel": "pro",
+      "who": "Moderator",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": false,
+      "can_manage_messages": true,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro",
+      "who": "System Admin",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": true,
+      "can_manage_channels": true,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro",
+      "who": "Developer",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro",
+      "who": "Support Dispatch",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": false,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro",
+      "who": "Beta Coordinator",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro",
+      "who": "Operations Director",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": true,
+      "can_manage_channels": true,
+      "can_mention_everyone": true,
+      "can_admin": true,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro",
+      "who": "OPS CONTROL (bot)",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": true,
+      "can_manage_channels": true,
+      "can_mention_everyone": true,
+      "can_admin": true,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "@everyone only",
+      "can_view": false,
+      "can_send": true,
+      "can_attach": false,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": false,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": false,
+      "expected_send": false
+    },
+    {
+      "channel": "pro-support",
+      "who": "Member + Pro",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "Member (no Pro)",
+      "can_view": false,
+      "can_send": true,
+      "can_attach": false,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": false,
+      "expected_send": false
+    },
+    {
+      "channel": "pro-support",
+      "who": "Moderator",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": false,
+      "can_manage_messages": true,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "System Admin",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": true,
+      "can_manage_channels": true,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "Developer",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "Support Dispatch",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": false,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "Beta Coordinator",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": false,
+      "can_manage_channels": false,
+      "can_mention_everyone": false,
+      "can_admin": false,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "Operations Director",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": true,
+      "can_manage_channels": true,
+      "can_mention_everyone": true,
+      "can_admin": true,
+      "expected_view": true,
+      "expected_send": true
+    },
+    {
+      "channel": "pro-support",
+      "who": "OPS CONTROL (bot)",
+      "can_view": true,
+      "can_send": true,
+      "can_attach": true,
+      "can_react": true,
+      "can_read_history": true,
+      "can_create_threads": true,
+      "can_manage_messages": true,
+      "can_manage_channels": true,
+      "can_mention_everyone": true,
+      "can_admin": true,
+      "expected_view": true,
+      "expected_send": true
+    }
+  ],
+  "after_categories": [
+    {
+      "name": "00 | RECEPTION",
+      "id": "1522060679106920519",
+      "position": 0,
+      "channels": [
+        "decoy-ops",
+        "arrivals",
+        "rules",
+        "announcements",
+        "downloads",
+        "release-notes",
+        "roadmap",
+        "resources",
+        "choose-roles",
+        "verification"
+      ]
+    },
+    {
+      "name": "01 | PUBLIC OPS FLOOR",
+      "id": "1522222802944393449",
+      "position": 1,
+      "channels": [
+        "general",
+        "msfs-chat",
+        "vatsim-ops",
+        "screenshots-and-setups",
+        "videos-and-streams"
+      ]
+    },
+    {
+      "name": "02 | SUPPORT DESK",
+      "id": "1522222893902336193",
+      "position": 2,
+      "channels": [
+        "submit-ticket",
+        "support-general",
+        "known-issues",
+        "installation-help",
+        "feedback-and-feature-requests",
+        "bugs",
+        "support"
+      ]
+    },
+    {
+      "name": "03 | PUBLIC BETA",
+      "id": "1522223597282922657",
+      "position": 3,
+      "channels": [
+        "beta-notams",
+        "beta-feedback",
+        "test-reports",
+        "update-discussion",
+        "compatibility-reports"
+      ]
+    },
+    {
+      "name": "04 | LIVE OPERATIONS",
+      "id": "1522223687716175942",
+      "position": 4,
+      "channels": [
+        "atis-metar-notams",
+        "vatsim-events",
+        "live-ops"
+      ]
+    },
+    {
+      "name": "05 | Tickets and Support",
+      "id": "1532835008186683463",
+      "position": 5,
+      "channels": [
+        "tickets",
+        "bug-reports",
+        "ticket-13-valor"
+      ]
+    },
+    {
+      "name": "VOICE | OPERATIONS",
+      "id": "1522060679106920520",
+      "position": 6,
+      "channels": [
+        "Dispatch Desk",
+        "Ramp Control",
+        "Briefing Room",
+        "Quiet Cockpit"
+      ]
+    },
+    {
+      "name": "06 | CREW AREA",
+      "id": "1522223768787746928",
+      "position": 7,
+      "channels": [
+        "staff-briefing",
+        "moderation-log",
+        "support-log",
+        "tickets",
+        "release-planning",
+        "moderator-only",
+        "logs"
+      ]
+    },
+    {
+      "name": "07 | PRO",
+      "id": "1586763606933111004",
+      "position": 8,
+      "channels": [
+        "pro",
+        "pro-support"
+      ]
+    }
+  ],
+  "uncategorized": [
+    "server-hub"
+  ]
+}

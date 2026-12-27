@@ -1,0 +1,57 @@
+OPS ROOM Discord: Pro category permission dump (after change)
+Captured: 2026-12-27T15:13:42Z  report ok=true  failures=0
+
+CATEGORY 07 | PRO  id=1586763606933111004 position=8
+  @everyone            allow=0 [] deny=1024 [10]
+  Operations Director  allow=1049600 [10,20] deny=0 []
+  System Admin         allow=1049600 [10,20] deny=0 []
+  Developer            allow=1049600 [10,20] deny=0 []
+  Support Dispatch     allow=1049600 [10,20] deny=0 []
+  Moderator            allow=1049600 [10,20] deny=0 []
+  Beta Coordinator     allow=1049600 [10,20] deny=0 []
+  OPS CONTROL          allow=274877910016 [10,11,38] deny=0 []
+  Pro                  allow=309237746752 [6,10,11,15,16,35,38] deny=0 []
+
+CHANNEL #pro  id=1586740512872857680  topic="Pro announcements, release notes and chat."
+  @everyone            allow=0 [] deny=1024 [10]
+  Operations Director  allow=1049600 [10,20] deny=0 []
+  System Admin         allow=1049600 [10,20] deny=0 []
+  Developer            allow=1049600 [10,20] deny=0 []
+  Support Dispatch     allow=1049600 [10,20] deny=0 []
+  Moderator            allow=1049600 [10,20] deny=0 []
+  Beta Coordinator     allow=1049600 [10,20] deny=0 []
+  OPS CONTROL          allow=274877910016 [10,11,38] deny=0 []
+  Pro                  allow=309237746752 [6,10,11,15,16,35,38] deny=0 []
+
+CHANNEL #pro-support  id=1586763609424269417  topic="Quick help for Pro members. Ask here and staff will reply."
+  @everyone            allow=0 [] deny=1024 [10]
+  Operations Director  allow=1049600 [10,20] deny=0 []
+  System Admin         allow=1049600 [10,20] deny=0 []
+  Developer            allow=1049600 [10,20] deny=0 []
+  Support Dispatch     allow=1049600 [10,20] deny=0 []
+  Moderator            allow=1049600 [10,20] deny=0 []
+  Beta Coordinator     allow=1049600 [10,20] deny=0 []
+  OPS CONTROL          allow=274877910016 [10,11,38] deny=0 []
+  Pro                  allow=309237746752 [6,10,11,15,16,35,38] deny=0 []
+
+EFFECTIVE PERMISSIONS FROM DISCORD CALCULATION (bit 10=View, 11=Send, 15=Attach, 6=React, 16=History, 35=Threads, 13=ManageMsgs, 17=MentionEveryone, 3=Admin)
+#pro | @everyone only                      view=false send=true attach=false react=true history=true threads=false manage_msgs=false mention_everyone=false admin=false
+#pro | Member + Pro                        view=true send=true attach=true react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro | Member (no Pro)                     view=false send=true attach=false react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro | Moderator                           view=true send=true attach=true react=true history=true threads=false manage_msgs=true mention_everyone=false admin=false
+#pro | System Admin                        view=true send=true attach=true react=true history=true threads=true manage_msgs=true mention_everyone=false admin=false
+#pro | Developer                           view=true send=true attach=true react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro | Support Dispatch                    view=true send=true attach=false react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro | Beta Coordinator                    view=true send=true attach=true react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro | Operations Director                 view=true send=true attach=true react=true history=true threads=true manage_msgs=true mention_everyone=true admin=true
+#pro | OPS CONTROL (bot)                   view=true send=true attach=true react=true history=true threads=true manage_msgs=true mention_everyone=true admin=true
+#pro-support | @everyone only              view=false send=true attach=false react=true history=true threads=false manage_msgs=false mention_everyone=false admin=false
+#pro-support | Member + Pro                view=true send=true attach=true react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro-support | Member (no Pro)             view=false send=true attach=false react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro-support | Moderator                   view=true send=true attach=true react=true history=true threads=false manage_msgs=true mention_everyone=false admin=false
+#pro-support | System Admin                view=true send=true attach=true react=true history=true threads=true manage_msgs=true mention_everyone=false admin=false
+#pro-support | Developer                   view=true send=true attach=true react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro-support | Support Dispatch            view=true send=true attach=false react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro-support | Beta Coordinator            view=true send=true attach=true react=true history=true threads=true manage_msgs=false mention_everyone=false admin=false
+#pro-support | Operations Director         view=true send=true attach=true react=true history=true threads=true manage_msgs=true mention_everyone=true admin=true
+#pro-support | OPS CONTROL (bot)           view=true send=true attach=true react=true history=true threads=true manage_msgs=true mention_everyone=true admin=true
