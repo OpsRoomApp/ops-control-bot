@@ -17,7 +17,9 @@ in the bot database.
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import time
 from typing import Any
 
 import aiohttp
@@ -386,6 +388,11 @@ async def reconcile_pro_roles(bot) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 PRO_WELCOME = "Welcome to Pro, {mention}."
+# Minimum seconds between Pro channel posts. A startup role sync burst is
+# spread out instead of posting many welcomes at once.
+PRO_POST_MIN_INTERVAL_SECONDS = 2.0
+_post_lock: asyncio.Lock | None = None
+_last_post_at = 0.0
 RANK_UP_MESSAGES = {
     ("cadet", "first_officer"): "{mention} is now First Officer.",
     ("first_officer", "captain"): "{mention} is now Captain.",
@@ -409,6 +416,23 @@ def resolve_pro_channel(bot):
                 channel = candidate
                 break
     return channel
+
+
+async def _pro_send(channel, message: str):
+    """Send one Pro channel message, keeping a gap between posts."""
+    global _post_lock, _last_post_at
+    interval = float(PRO_POST_MIN_INTERVAL_SECONDS or 0)
+    if interval <= 0:
+        return await channel.send(message)
+    if _post_lock is None:
+        _post_lock = asyncio.Lock()
+    async with _post_lock:
+        wait = interval - (time.monotonic() - _last_post_at)
+        if wait > 0:
+            await asyncio.sleep(wait)
+        sent = await channel.send(message)
+        _last_post_at = time.monotonic()
+        return sent
 
 
 async def _ensure_pro_welcome_table(db) -> None:
@@ -449,7 +473,7 @@ async def send_pro_welcome(bot, discord_id: int) -> dict[str, Any]:
             return {"ok": True, "skipped": "already_welcomed", "discord_id": uid}
         message = PRO_WELCOME.format(mention=f"<@{uid}>")
         try:
-            sent = await channel.send(message)
+            sent = await _pro_send(channel, message)
         except Exception as exc:
             logger.warning("Pro welcome for %s failed: %s", uid, exc.__class__.__name__)
             return {"ok": False, "skipped": "send_failed", "discord_id": uid}
@@ -489,6 +513,6 @@ async def post_career_rank_up(bot, payload: dict[str, Any]) -> dict[str, Any]:
     if channel is None or not hasattr(channel, "send"):
         raise ValueError("Pro channel not found")
     message = template.format(mention=f"<@{uid}>")
-    sent = await channel.send(message)
+    sent = await _pro_send(channel, message)
     logger.info("Career rank-up posted in #%s for %s (%s -> %s)", getattr(channel, "name", "pro"), uid, from_rank, to_rank)
     return {"ok": True, "sent": True, "discord_id": uid, "from_rank": from_rank, "to_rank": to_rank, "message_id": getattr(sent, "id", None)}

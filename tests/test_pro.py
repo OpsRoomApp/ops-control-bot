@@ -548,6 +548,10 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
         self.cfg = _cfg(pro_channel_id=77)
         self.patch = mock.patch.object(pro_service, "config", self.cfg)
         self.patch.start()
+        self._old_interval = pro_service.PRO_POST_MIN_INTERVAL_SECONDS
+        pro_service.PRO_POST_MIN_INTERVAL_SECONDS = 0
+        pro_service._post_lock = None
+        pro_service._last_post_at = 0.0
         db = await get_db()
         await init_db()
         await db.execute("DELETE FROM pending_actions")
@@ -565,6 +569,9 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
 
     async def asyncTearDown(self):
         await close_db()
+        pro_service.PRO_POST_MIN_INTERVAL_SECONDS = self._old_interval
+        pro_service._post_lock = None
+        pro_service._last_post_at = 0.0
         self.patch.stop()
 
     async def _insert(self, payload: dict) -> int:
@@ -635,6 +642,17 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row["status"], "failed")
         self.assertIn("Unsupported career_rank transition", row["error"])
         self.assertEqual(self.channel.messages, [])
+
+    async def test_pro_channel_posts_are_spaced_out_in_a_burst(self):
+        pro_service.PRO_POST_MIN_INTERVAL_SECONDS = 0.05
+        pro_service._post_lock = None
+        pro_service._last_post_at = 0.0
+        started = __import__("time").monotonic()
+        for i in range(3):
+            await pro_service._pro_send(self.channel, f"msg {i}")
+        elapsed = __import__("time").monotonic() - started
+        self.assertEqual(self.channel.messages, ["msg 0", "msg 1", "msg 2"])
+        self.assertGreaterEqual(elapsed, 0.09)
 
     async def test_missing_pro_channel_skips_welcome_but_keeps_role(self):
         self.guild.text_channels = []
