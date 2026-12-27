@@ -1,0 +1,1280 @@
+{
+  "day_utc": "2026-12-27",
+  "guild_id": "1522060678113001473",
+  "captured_at": "2026-12-27T15:25:01.758353+00:00",
+  "entry_count": 39,
+  "counts_by_action": {
+    "member_role_update": 24,
+    "invite_create": 1,
+    "role_update": 1,
+    "role_create": 1,
+    "channel_create": 3,
+    "channel_overwrite_create": 7,
+    "channel_overwrite_update": 1,
+    "channel_update": 1
+  },
+  "removals_kick_ban_prune": [],
+  "entries": [
+    {
+      "id": "1571926128619298937",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1180928122535817350",
+      "user": {
+        "username": "__misty_eyed",
+        "global_name": "__misty_eyed",
+        "bot": false
+      },
+      "target_id": "1180928122535817350",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1571926401702174731",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "1180928122535817350",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1572449527313596426",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "514953531795701760",
+      "user": {
+        "username": "sunshinem18",
+        "global_name": "MohanaSunshine",
+        "bot": false
+      },
+      "target_id": "514953531795701760",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1572966823534534707",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "514953531795701760",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1573784696536567920",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1484658962434494595",
+      "user": {
+        "username": "jakeneedsajob",
+        "global_name": "Jake needs a job",
+        "bot": false
+      },
+      "target_id": "1484658962434494595",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1574050004807712930",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1242540069370466397",
+      "user": {
+        "username": "jj_479",
+        "global_name": "jj_479",
+        "bot": false
+      },
+      "target_id": "1242540069370466397",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1574050119521927188",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1242540069370466397",
+      "reason": "Verified via verification channel",
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1574136085792170034",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1163149743933886536",
+      "user": {
+        "username": "deofoo",
+        "global_name": null,
+        "bot": false
+      },
+      "target_id": "1163149743933886536",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1574136117215625386",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1163149743933886536",
+      "reason": "Verified via verification channel",
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1574304990842069032",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "436747675933736970",
+      "user": {
+        "username": "elho.red5f",
+        "global_name": "elho.",
+        "bot": false
+      },
+      "target_id": "436747675933736970",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1574317866663153755",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "436747675933736970",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1575628498834554900",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1438240412560003164",
+      "user": {
+        "username": "lecruiser82",
+        "global_name": "LeCruiser82",
+        "bot": false
+      },
+      "target_id": "1438240412560003164",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1576403756315320330",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "836549212975136768",
+      "user": {
+        "username": "ornumair",
+        "global_name": "2961",
+        "bot": false
+      },
+      "target_id": "836549212975136768",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            },
+            {
+              "name": "MSFS 2020",
+              "id": "1522242332051902495"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1576403860573134970",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "836549212975136768",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1577059502753058896",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "746467122892374076",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1577060289558351932",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "746467122892374076",
+      "user": {
+        "username": "nwatkins092312",
+        "global_name": "nwatkins09",
+        "bot": false
+      },
+      "target_id": "746467122892374076",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1578814614215459031",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1198379134225760427",
+      "user": {
+        "username": "lejia88",
+        "global_name": "David",
+        "bot": false
+      },
+      "target_id": "1198379134225760427",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2020",
+              "id": "1522242332051902495"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1579137514692677674",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1565405389594566720",
+      "user": {
+        "username": "cptsim_68473",
+        "global_name": "CPTSIM",
+        "bot": false
+      },
+      "target_id": "1565405389594566720",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1579137695865634909",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "1565405389594566720",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1579284894138245130",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "496807512452890644",
+      "user": {
+        "username": ".noobx",
+        "global_name": "NooB [X]",
+        "bot": false
+      },
+      "target_id": "496807512452890644",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1579575356699189389",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1469745758734385392",
+      "user": {
+        "username": "arne_eddg_edls",
+        "global_name": "Arne_EDDG_EDLS",
+        "bot": false
+      },
+      "target_id": "1469745758734385392",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1579977655426617604",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "496807512452890644",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Member",
+              "id": "1532769094011588850"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1583115614279442492",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1414171905132331008",
+      "user": {
+        "username": "racedriverpilot",
+        "global_name": "Racedriverpilot",
+        "bot": false
+      },
+      "target_id": "1414171905132331008",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "MSFS 2024",
+              "id": "1522242451816054814"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1583115724459868272",
+      "action_type": 25,
+      "action": "member_role_update",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1414171905132331008",
+      "reason": null,
+      "changes": [
+        {
+          "key": "$add",
+          "new_value": [
+            {
+              "name": "Public Beta",
+              "id": "1522240651368992918"
+            }
+          ]
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1584005973947850824",
+      "action_type": 40,
+      "action": "invite_create",
+      "user_id": "1112817268234129559",
+      "user": {
+        "username": "f7r.json",
+        "global_name": "F7R",
+        "bot": false
+      },
+      "target_id": "1584005973947850823",
+      "reason": null,
+      "changes": [
+        {
+          "key": "code",
+          "new_value": "aP5fcRECs"
+        },
+        {
+          "key": "channel_id",
+          "new_value": "1522060679106920522"
+        },
+        {
+          "key": "inviter_id",
+          "new_value": "1112817268234129559"
+        },
+        {
+          "key": "uses",
+          "new_value": 0
+        },
+        {
+          "key": "max_uses",
+          "new_value": 0
+        },
+        {
+          "key": "max_age",
+          "new_value": 2592000
+        },
+        {
+          "key": "temporary",
+          "new_value": false
+        },
+        {
+          "key": "flags",
+          "new_value": 0
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1585391621954871300",
+      "action_type": 31,
+      "action": "role_update",
+      "user_id": "307113452760203266",
+      "user": {
+        "username": "exzonom",
+        "global_name": "Exzonom",
+        "bot": false
+      },
+      "target_id": "1522239890597740544",
+      "reason": null,
+      "changes": [
+        {
+          "key": "permissions",
+          "new_value": "7628028548343175",
+          "old_value": "7628028548294023"
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1586740511526359092",
+      "action_type": 30,
+      "action": "role_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740511526359091",
+      "reason": "OPS ROOM Pro role",
+      "changes": [
+        {
+          "key": "name",
+          "new_value": "Pro"
+        },
+        {
+          "key": "permissions",
+          "new_value": "0"
+        },
+        {
+          "key": "color",
+          "new_value": 15250506
+        },
+        {
+          "key": "hoist",
+          "new_value": true
+        },
+        {
+          "key": "mentionable",
+          "new_value": true
+        },
+        {
+          "key": "colors",
+          "new_value": {
+            "primary_color": 15250506,
+            "secondary_color": null,
+            "tertiary_color": null
+          }
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1586740512872857681",
+      "action_type": 10,
+      "action": "channel_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": "OPS ROOM Pro channel",
+      "changes": [
+        {
+          "key": "name",
+          "new_value": "pro"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "permission_overwrites",
+          "new_value": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": "0",
+              "deny": "1024"
+            },
+            {
+              "id": "1586740511526359091",
+              "type": 0,
+              "allow": "68672",
+              "deny": "0"
+            }
+          ]
+        },
+        {
+          "key": "nsfw",
+          "new_value": false
+        },
+        {
+          "key": "rate_limit_per_user",
+          "new_value": 0
+        },
+        {
+          "key": "flags",
+          "new_value": 0
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1586763606933111005",
+      "action_type": 10,
+      "action": "channel_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586763606933111004",
+      "reason": null,
+      "changes": [
+        {
+          "key": "name",
+          "new_value": "07 | PRO"
+        },
+        {
+          "key": "type",
+          "new_value": 4
+        },
+        {
+          "key": "permission_overwrites",
+          "new_value": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": "0",
+              "deny": "1024"
+            },
+            {
+              "id": "1586740511526359091",
+              "type": 0,
+              "allow": "309237746752",
+              "deny": "0"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": "274877910016",
+              "deny": "0"
+            }
+          ]
+        },
+        {
+          "key": "flags",
+          "new_value": 0
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1586763608434409513",
+      "action_type": 13,
+      "action": "channel_overwrite_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "id",
+          "new_value": "1522236548005892196"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "allow",
+          "new_value": "1049600"
+        },
+        {
+          "key": "deny",
+          "new_value": "0"
+        }
+      ],
+      "options": {
+        "id": "1522236548005892196",
+        "role_name": "Operations Director",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608434409515",
+      "action_type": 13,
+      "action": "channel_overwrite_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "id",
+          "new_value": "1522240043685646348"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "allow",
+          "new_value": "1049600"
+        },
+        {
+          "key": "deny",
+          "new_value": "0"
+        }
+      ],
+      "options": {
+        "id": "1522240043685646348",
+        "role_name": "Beta Coordinator",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608434409517",
+      "action_type": 13,
+      "action": "channel_overwrite_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "id",
+          "new_value": "1522239775099322459"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "allow",
+          "new_value": "1049600"
+        },
+        {
+          "key": "deny",
+          "new_value": "0"
+        }
+      ],
+      "options": {
+        "id": "1522239775099322459",
+        "role_name": "Support Dispatch",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608434409519",
+      "action_type": 13,
+      "action": "channel_overwrite_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "id",
+          "new_value": "1522239714164478033"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "allow",
+          "new_value": "1049600"
+        },
+        {
+          "key": "deny",
+          "new_value": "0"
+        }
+      ],
+      "options": {
+        "id": "1522239714164478033",
+        "role_name": "Developer",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608434409521",
+      "action_type": 13,
+      "action": "channel_overwrite_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "id",
+          "new_value": "1522239890597740544"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "allow",
+          "new_value": "1049600"
+        },
+        {
+          "key": "deny",
+          "new_value": "0"
+        }
+      ],
+      "options": {
+        "id": "1522239890597740544",
+        "role_name": "Moderator",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608602312784",
+      "action_type": 13,
+      "action": "channel_overwrite_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "id",
+          "new_value": "1532786008926589008"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "allow",
+          "new_value": "274877910016"
+        },
+        {
+          "key": "deny",
+          "new_value": "0"
+        }
+      ],
+      "options": {
+        "id": "1532786008926589008",
+        "role_name": "OPS CONTROL",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608602312786",
+      "action_type": 13,
+      "action": "channel_overwrite_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "id",
+          "new_value": "1522239628298424430"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "allow",
+          "new_value": "1049600"
+        },
+        {
+          "key": "deny",
+          "new_value": "0"
+        }
+      ],
+      "options": {
+        "id": "1522239628298424430",
+        "role_name": "System Admin",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608602312788",
+      "action_type": 14,
+      "action": "channel_overwrite_update",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "allow",
+          "new_value": "309237746752",
+          "old_value": "68672"
+        }
+      ],
+      "options": {
+        "id": "1586740511526359091",
+        "role_name": "Pro",
+        "type": "0"
+      }
+    },
+    {
+      "id": "1586763608602312790",
+      "action_type": 11,
+      "action": "channel_update",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586740512872857680",
+      "reason": null,
+      "changes": [
+        {
+          "key": "parent_id",
+          "new_value": "1586763606933111004"
+        },
+        {
+          "key": "topic",
+          "new_value": "Pro announcements, release notes and chat."
+        }
+      ],
+      "options": null
+    },
+    {
+      "id": "1586763609944498236",
+      "action_type": 10,
+      "action": "channel_create",
+      "user_id": "1532784515418951721",
+      "user": {
+        "username": "OPS CONTROL",
+        "global_name": null,
+        "bot": true
+      },
+      "target_id": "1586763609424269417",
+      "reason": null,
+      "changes": [
+        {
+          "key": "name",
+          "new_value": "pro-support"
+        },
+        {
+          "key": "type",
+          "new_value": 0
+        },
+        {
+          "key": "parent_id",
+          "new_value": "1586763606933111004"
+        },
+        {
+          "key": "topic",
+          "new_value": "Quick help for Pro members. Ask here and staff will reply."
+        },
+        {
+          "key": "permission_overwrites",
+          "new_value": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": "0",
+              "deny": "1024"
+            },
+            {
+              "id": "1586740511526359091",
+              "type": 0,
+              "allow": "309237746752",
+              "deny": "0"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": "1049600",
+              "deny": "0"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": "274877910016",
+              "deny": "0"
+            }
+          ]
+        },
+        {
+          "key": "nsfw",
+          "new_value": false
+        },
+        {
+          "key": "rate_limit_per_user",
+          "new_value": 0
+        },
+        {
+          "key": "flags",
+          "new_value": 0
+        }
+      ],
+      "options": null
+    }
+  ]
+}

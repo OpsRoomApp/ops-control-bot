@@ -55,6 +55,8 @@ _REQUIRED_COGS: list[str] = [
     "bot.cogs.pro",
     # Release auto-post: update.json / GitHub -> announcement channel (once per version)
     "bot.cogs.release_autopost",
+    # Member join/leave logs in the staff log channel (join time stored in SQLite)
+    "bot.cogs.member_logs",
 ]
 
 

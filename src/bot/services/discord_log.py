@@ -9,6 +9,7 @@ activity, admin actions, and announcements.
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING
 
 import discord
@@ -90,19 +91,86 @@ async def log_shutdown(bot: commands.Bot) -> None:
     await send_log(bot, "OPS CONTROL Offline", color=0xDC2626, detail="Bot shutting down")
 
 
+def format_utc(value: datetime | None) -> str:
+    """Render a datetime as 'YYYY-MM-DD HH:MM UTC'."""
+    if value is None:
+        return "unknown"
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def format_duration(delta: timedelta | None) -> str:
+    """Short human duration: '3 days 4 hours', '12 minutes', 'less than a minute'."""
+    if delta is None:
+        return "unknown"
+    total = int(max(0, delta.total_seconds()))
+    if total < 60:
+        return "less than a minute"
+    minutes = total // 60
+    days, rem = divmod(minutes, 1440)
+    hours, mins = divmod(rem, 60)
+    parts: list[str] = []
+    if days:
+        parts.append(f"{days} day{'s' if days != 1 else ''}")
+    if hours:
+        parts.append(f"{hours} hour{'s' if hours != 1 else ''}")
+    if not days and mins:
+        parts.append(f"{mins} minute{'s' if mins != 1 else ''}")
+    return " ".join(parts) or "less than a minute"
+
+
+def _member_label(member: discord.Member) -> str:
+    """Display name plus username, text only (no mention, no ping)."""
+    display = getattr(member, "display_name", None) or getattr(member, "name", "?")
+    username = getattr(member, "name", None)
+    if username and username != display:
+        return f"{display} ({username})"
+    return str(display)
+
+
 async def log_member_join(
     bot: commands.Bot,
     user: discord.Member,
+    joined_at: datetime | None = None,
 ) -> None:
+    joined = joined_at or getattr(user, "joined_at", None) or discord.utils.utcnow()
+    created = getattr(user, "created_at", None)
     await send_log(
         bot,
         "Member Joined",
         fields=[
-            ("User", f"{user.mention} ({user.name})"),
+            ("User", _member_label(user)),
             ("User ID", str(user.id)),
+            ("Joined", format_utc(joined)),
+            ("Account created", format_utc(created)),
         ],
         color=0x059669,
     )
+
+
+async def log_member_leave(
+    bot: commands.Bot,
+    user: discord.Member,
+    *,
+    left_at: datetime,
+    joined_at: datetime | None,
+    leave_type: str,
+) -> None:
+    """Post a quiet member leave line (no mention, no ping)."""
+    created = getattr(user, "created_at", None)
+    fields = [
+        ("User", _member_label(user)),
+        ("User ID", str(user.id)),
+        ("Left", format_utc(left_at)),
+        ("Account created", format_utc(created)),
+        (
+            "Time in server",
+            format_duration(left_at - joined_at) if joined_at is not None else "unknown (no join record)",
+        ),
+        ("Type", leave_type),
+    ]
+    await send_log(bot, "Member Left", fields=fields, color=0x6B7280)
 
 
 async def log_simbrief_link(

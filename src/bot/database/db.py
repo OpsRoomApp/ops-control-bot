@@ -426,6 +426,17 @@ CREATE TABLE IF NOT EXISTS release_autopost (
     source      TEXT
 );
 
+-- Member joins/leaves: join time per member (backfilled on startup),
+-- left_at set when the member leaves. Survives restarts.
+CREATE TABLE IF NOT EXISTS member_joins (
+    guild_id     INTEGER NOT NULL,
+    user_id      INTEGER NOT NULL,
+    display_name TEXT,
+    joined_at    TEXT    NOT NULL,
+    left_at      TEXT,
+    PRIMARY KEY (guild_id, user_id)
+);
+
 """
 
 

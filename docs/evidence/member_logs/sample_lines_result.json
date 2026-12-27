@@ -1,0 +1,93 @@
+{
+  "channel_id": 1532821757181034568,
+  "messages": [
+    {
+      "id": "1586766793207316695",
+      "url": "https://discord.com/channels/1522060678113001473/1532821757181034568/1586766793207316695",
+      "content": "",
+      "embed": {
+        "type": "rich",
+        "title": "Member Joined",
+        "color": 366185,
+        "timestamp": "2026-12-27T15:24:44.157000+00:00",
+        "fields": [
+          {
+            "name": "User",
+            "value": "Sample Pilot (sample_pilot)",
+            "inline": true
+          },
+          {
+            "name": "User ID",
+            "value": "900000000000000001",
+            "inline": true
+          },
+          {
+            "name": "Joined",
+            "value": "2026-12-20 10:00 UTC",
+            "inline": true
+          },
+          {
+            "name": "Account created",
+            "value": "2025-11-02 09:15 UTC",
+            "inline": true
+          }
+        ],
+        "content_scan_version": 0
+      }
+    },
+    {
+      "id": "1586766794771795989",
+      "url": "https://discord.com/channels/1522060678113001473/1532821757181034568/1586766794771795989",
+      "content": "",
+      "embed": {
+        "type": "rich",
+        "title": "Member Left",
+        "color": 7041664,
+        "timestamp": "2026-12-27T15:24:44.446000+00:00",
+        "fields": [
+          {
+            "name": "User",
+            "value": "Sample Pilot (sample_pilot)",
+            "inline": true
+          },
+          {
+            "name": "User ID",
+            "value": "900000000000000001",
+            "inline": true
+          },
+          {
+            "name": "Left",
+            "value": "2026-12-27 15:26 UTC",
+            "inline": true
+          },
+          {
+            "name": "Account created",
+            "value": "2025-11-02 09:15 UTC",
+            "inline": true
+          },
+          {
+            "name": "Time in server",
+            "value": "7 days 5 hours",
+            "inline": true
+          },
+          {
+            "name": "Type",
+            "value": "Left on their own",
+            "inline": true
+          }
+        ],
+        "content_scan_version": 0
+      }
+    }
+  ],
+  "deleted": [
+    {
+      "id": "1586766793207316695",
+      "status": 204
+    },
+    {
+      "id": "1586766794771795989",
+      "status": 204
+    }
+  ]
+}

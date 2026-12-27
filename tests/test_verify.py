@@ -260,7 +260,7 @@ class WelcomePromptTests(unittest.IsolatedAsyncioTestCase):
         os.close(fd)
         self.addCleanup(os.unlink, img_path)
         fake_generator = mock.Mock(generate=lambda name: img_path)
-        with mock.patch("bot.cogs.welcome.config", new=welcome_config),               mock.patch("bot.cogs.welcome.get_db", new=mock.AsyncMock(return_value=fake_db)),               mock.patch("bot.cogs.welcome.log_event", new=mock.AsyncMock()),               mock.patch.object(WelcomeCog, "generator", new=mock.PropertyMock(return_value=fake_generator)),               mock.patch("bot.cogs.welcome.log_member_join", new=mock.AsyncMock()),               mock.patch("discord.TextChannel", FakeChannel):
+        with mock.patch("bot.cogs.welcome.config", new=welcome_config),               mock.patch("bot.cogs.welcome.get_db", new=mock.AsyncMock(return_value=fake_db)),               mock.patch("bot.cogs.welcome.log_event", new=mock.AsyncMock()),               mock.patch.object(WelcomeCog, "generator", new=mock.PropertyMock(return_value=fake_generator)),               mock.patch("discord.TextChannel", FakeChannel):
             await self.cog.on_member_join(member)
         self.assertEqual(len(self.channel.sent), 1)
         content = self.channel.sent[0]["content"]
