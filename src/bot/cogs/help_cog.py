@@ -118,6 +118,8 @@ class HelpCog(commands.Cog):
             ("/leaderboard [period] [sort]", "Community flight leaderboard (hours, flights, landing rate)"),
             ("/flight-visibility <discord|public|hidden>", "Choose where your flights appear"),
             ("/link-app", "Get a one-time pairing code for the desktop app"),
+            ("/pro redeem <key>", "Link a paid OPS ROOM Pro licence key to your Discord account"),
+            ("/pro status", "Show whether you are Pro"),
         ]
         embed.add_field(
             name="Community & Profile",

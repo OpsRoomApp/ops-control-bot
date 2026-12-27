@@ -51,6 +51,10 @@ _REQUIRED_COGS: list[str] = [
     "bot.cogs.vatsim_tracker",
     # community flight events: leaderboard + app pairing + visibility
     "bot.cogs.community",
+    # OPS ROOM Pro: /pro redeem + /pro status + Pro role/channel setup
+    "bot.cogs.pro",
+    # Release auto-post: update.json / GitHub -> announcement channel (once per version)
+    "bot.cogs.release_autopost",
 ]
 
 

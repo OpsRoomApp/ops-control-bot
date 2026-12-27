@@ -417,6 +417,15 @@ CREATE TABLE IF NOT EXISTS vatsim_tracking (
     last_seen       TEXT
 );
 
+-- Release auto-post: one row per announced version (dedupe across restarts)
+CREATE TABLE IF NOT EXISTS release_autopost (
+    version     TEXT PRIMARY KEY,
+    posted_at   TEXT NOT NULL,
+    channel_id  INTEGER,
+    message_id  INTEGER,
+    source      TEXT
+);
+
 """
 
 

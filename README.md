@@ -55,6 +55,8 @@ Built with Python 3.12+, discord.py 2.x, Pillow, and aiosqlite. Designed for Doc
 | `/airport-status ICAO` | Traffic, controllers, METAR/TAF/NOTAM for an airport |
 | `/airport-add` / `/airport-remove` | Save departure/arrival/alternate airports |
 | `/preferences` | Notification preferences (releases, weather, VATSIM events) |
+| `/pro redeem <key>` | Link a paid OPS ROOM Pro licence key to your Discord account (gives the Pro role) |
+| `/pro status` | Show whether you are Pro |
 
 ### Support
 
@@ -145,6 +147,12 @@ cd src && python -m bot.main
 | `WHERE2FLY_API_TOKEN` | No | — | Where2Fly Bearer token (optional; local fallback used when empty) |
 | `WHERE2FLY_API_BASE_URL` | No | `https://where2fly.today/` | Where2Fly API base URL |
 | `WHERE2FLY_TIMEOUT_SECONDS` | No | `15` | Where2Fly request timeout |
+| `PRO_ROLE_ID` | No | — | Pro role ID (empty = role named `PRO_ROLE_NAME`, default `Pro`) |
+| `PRO_ROLE_NAME` | No | `Pro` | Pro role name when no ID is set |
+| `PRO_CHANNEL_ID` | No | — | Pro-only text channel ID (empty = channel named `PRO_CHANNEL_NAME`) |
+| `PRO_CHANNEL_NAME` | No | `pro` | Pro channel name when no ID is set |
+| `RELEASE_AUTOPOST_ENABLED` | No | `true` | Auto-post new versions (update.json / GitHub) to `DISCORD_ANNOUNCEMENT_CHANNEL` |
+| `RELEASE_AUTOPOST_POLL_SECONDS` | No | `300` | How often the release auto-post checks for a new version |
 | `PENDING_ACTION_POLL_SECONDS` | No | `15` | Pending-actions dispatcher poll interval |
 | `PENDING_ACTION_MAX_ATTEMPTS` | No | `3` | Max dispatcher attempts per action |
 
@@ -272,7 +280,6 @@ Schema uses standard SQL. To migrate:
 - Single-guild deployment per spec
 - Windows: SIGTERM not supported (use Ctrl+C)
 - /flight vatsim (legacy) duplicates /vatsim-status (newer)
-- GitHub release service ready but not yet wired to auto-announce
 - ADS-B real-world schedules reserved for the future OPS ROOM Dispatch Module
 
 ---

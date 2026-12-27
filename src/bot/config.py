@@ -306,6 +306,22 @@ class Config:
         default_factory=lambda: _env_int("PENDING_ACTION_MAX_ATTEMPTS", 3)
     )
 
+    # -- OPS ROOM Pro Discord role (Stripe purchase -> Pro role) --
+    # Role granted to Pro buyers. Empty = resolve by name (PRO_ROLE_NAME).
+    pro_role_id: int = field(default_factory=lambda: _env_int("PRO_ROLE_ID", 0))
+    pro_role_name: str = field(default_factory=lambda: _env_str("PRO_ROLE_NAME", "Pro"))
+    # Pro-only text channel. Empty = resolve by name (PRO_CHANNEL_NAME).
+    pro_channel_id: int = field(default_factory=lambda: _env_int("PRO_CHANNEL_ID", 0))
+    pro_channel_name: str = field(default_factory=lambda: _env_str("PRO_CHANNEL_NAME", "pro"))
+
+    # -- Release auto-post (update.json / GitHub -> announcement channel) --
+    release_autopost_enabled: bool = field(
+        default_factory=lambda: _env_bool("RELEASE_AUTOPOST_ENABLED", True)
+    )
+    release_autopost_poll_seconds: int = field(
+        default_factory=lambda: _env_int("RELEASE_AUTOPOST_POLL_SECONDS", 300)
+    )
+
     # -- SimBrief route-generation links (optional default account) --
     simbrief_user_id: str = field(
         default_factory=lambda: _env_str("SIMBRIEF_USER_ID", "")

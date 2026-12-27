@@ -42,6 +42,14 @@ services:
       # v0.26: roadmap channel + feedback forum (defaults match the server)
       - DISCORD_ROADMAP_CHANNEL_ID=${DISCORD_ROADMAP_CHANNEL_ID:-1538901155583889488}
       - FEEDBACK_FORUM_CHANNEL_ID=${FEEDBACK_FORUM_CHANNEL_ID:-1522234516922433661}
+      # OPS ROOM Pro: role + Pro-only channel (empty = resolve/create by name)
+      - PRO_ROLE_ID=${PRO_ROLE_ID:-}
+      - PRO_ROLE_NAME=${PRO_ROLE_NAME:-Pro}
+      - PRO_CHANNEL_ID=${PRO_CHANNEL_ID:-}
+      - PRO_CHANNEL_NAME=${PRO_CHANNEL_NAME:-pro}
+      # Release auto-post (update.json / GitHub -> announcement channel)
+      - RELEASE_AUTOPOST_ENABLED=${RELEASE_AUTOPOST_ENABLED:-true}
+      - RELEASE_AUTOPOST_POLL_SECONDS=${RELEASE_AUTOPOST_POLL_SECONDS:-300}
 
   # -----------------------------------------------
   # Future: PostgreSQL

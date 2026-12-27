@@ -236,6 +236,7 @@ KNOWN_ACTION_TYPES: frozenset[str] = frozenset({
     "flight_event",  # community: takeoff/landing notification from the desktop app
     "roadmap_update",  # v0.26: roadmap publish from the admin panel
     "feedback_new",    # v0.26: feedback/feature-request forum thread
+    "pro_role",        # OPS ROOM Pro: add/remove the Pro role on redeem/refund
 })
 
 
@@ -261,6 +262,8 @@ async def _execute(bot: commands.Bot, action_type: str, payload: dict[str, Any])
         # v0.26: roadmap publish + feedback forum threads (admin panel / app)
         "roadmap_update": _dispatch_roadmap,
         "feedback_new": _dispatch_feedback_new,
+        # OPS ROOM Pro role: admin-api enqueues this on refund / chargeback
+        "pro_role": _dispatch_pro_role,
         # Legacy aliases (processed for backwards compatibility)
         "announce_dispatch": _dispatch_announcement,
         "beta_role_change": _dispatch_legacy_beta,
@@ -448,6 +451,41 @@ async def _dispatch_beta_role(
         if role in member.roles:
             await member.remove_roles(role, reason=reason)
             logger.info("Removed role %s from %s", role.name, member.name)
+
+
+async def _dispatch_pro_role(bot: commands.Bot, payload: dict[str, Any]) -> dict[str, Any]:
+    """Add or remove the OPS ROOM Pro role for one member.
+
+    Payload: discord_id, action ('add' | 'remove'), optional reason. The
+    admin-api enqueues 'remove' when a Pro order is refunded or charged
+    back. Idempotent: a member that already matches the target state is a
+    completed no-op, and a member that left the server is skipped (a role
+    cannot exist for someone who is not in the guild).
+    """
+    from bot.services.pro import ProRoleSetupError, apply_pro_role
+
+    try:
+        discord_id = int(payload.get("discord_id", 0) or 0)
+    except (TypeError, ValueError):
+        raise ValueError("Invalid discord_id in pro_role payload")
+    if not discord_id:
+        raise ValueError("Missing discord_id in pro_role payload")
+
+    action = str(payload.get("action") or "").strip().lower()
+    if action not in ("add", "remove"):
+        raise ValueError(f"Unknown pro_role action: {action!r}")
+    reason = str(payload.get("reason") or "OPS ROOM Pro")
+
+    try:
+        result = await apply_pro_role(bot, discord_id, action == "add", reason=reason)
+    except ProRoleSetupError as exc:
+        raise ValueError(str(exc)) from exc
+    if result.get("skipped") == "not_in_guild":
+        logger.info("pro_role %s skipped: member %s is not in the guild", action, discord_id)
+        return result
+    if result.get("changed"):
+        logger.info("pro_role %s applied to %s", action, discord_id)
+    return result
 
 
 async def _dispatch_legacy_beta(bot: commands.Bot, payload: dict[str, Any]) -> None:

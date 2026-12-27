@@ -239,6 +239,26 @@ class DispatcherTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(count, 2)
         self.assertEqual(await self._status(2), "completed")
 
+    async def test_pro_role_remove_routes_to_service(self):
+        with mock.patch(
+            "bot.services.pro.apply_pro_role",
+            mock.AsyncMock(return_value={"ok": True, "changed": True, "action": "remove"}),
+        ) as svc:
+            await self._insert("pro_role", {"discord_id": 55, "action": "remove", "reason": "refunded"})
+            count = await pa.process_pending_actions(self.bot)
+        self.assertEqual(count, 1)
+        self.assertEqual(await self._status(1), "completed")
+        svc.assert_awaited_once_with(self.bot, 55, False, reason="refunded")
+
+    async def test_pro_role_bad_action_fails_without_crash(self):
+        await self._insert("pro_role", {"discord_id": 55, "action": "grant"})
+        for _ in range(3):
+            await pa.process_pending_actions(self.bot)
+        self.assertEqual(await self._status(1), "failed")
+        db = await get_db()
+        cur = await db.execute("SELECT error FROM pending_actions WHERE id = 1")
+        self.assertIn("Unknown pro_role action", (await cur.fetchone())["error"] or "")
+
     async def test_legacy_announce_dispatch_alias(self):
         await self._insert("announce_dispatch", {
             "announcement_id": 1,
