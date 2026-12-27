@@ -42,10 +42,25 @@ NETWORK_OPTIONS = [
     discord.SelectOption(label="None / Offline", value="none", description="No online network"),
 ]
 
-TESTER_OPTIONS = [
-    discord.SelectOption(label="Join Public Beta", value="public_beta", description="Self-assign the Public Beta role (opt-in)"),
-    discord.SelectOption(label="Leave Public Beta", value="leave_beta", description="Remove the Public Beta role"),
+# Live OPS ROOM self-assignable roles: (role id, button label).
+# Roles are resolved by id, so a rename does not break the panel. Only roles
+# in this list can be toggled: staff roles, Pro, Verified Tester, Public Beta,
+# Server Booster, OPS CONTROL and @everyone are never offered.
+SELF_ROLE_BUTTONS: list[tuple[int, str]] = [
+    (1522242332051902495, "MSFS 2020"),
+    (1522242451816054814, "MSFS 2024"),
+    (1522243082488385556, "VATSIM Pilot"),
+    (1522243190709682266, "Streamer"),
+    (1522335128137891892, "OBS Tools"),
+    (1522334893349015752, "Camera and Charts"),
+    (1522334774746812558, "Performance"),
+    (1522334694484738130, "Ground Control"),
+    (1522333870526169221, "VATSIM FIDS"),
+    (1522333693014839296, "Briefing"),
+    (1522243311417426045, "Dispatch"),
+    (1522335332140454069, "Live Map"),
 ]
+SELF_ROLE_IDS = frozenset(role_id for role_id, _ in SELF_ROLE_BUTTONS)
 
 
 class RoleSelectView(discord.ui.View):
@@ -100,85 +115,52 @@ class RoleSelectView(discord.ui.View):
         await db.commit()
         await interaction.response.send_message(f"Network set to **{value}**.", ephemeral=True)
 
-    @discord.ui.select(
-        placeholder="Beta program (opt-in)",
-        min_values=1,
-        max_values=1,
-        options=TESTER_OPTIONS,
-    )
-    async def tester_select(self, interaction: discord.Interaction, select: discord.ui.Select) -> None:
-        choice = select.values[0]
-        public_beta = config.public_beta_role_id
-        if not public_beta:
-            await interaction.response.send_message("PUBLIC_BETA_ROLE_ID is not configured.", ephemeral=True)
-            return
-        if not isinstance(interaction.user, discord.Member) or not interaction.guild:
-            await interaction.response.send_message("Must be used inside the server.", ephemeral=True)
-            return
-        role = interaction.guild.get_role(public_beta)
-        if role is None:
-            await interaction.response.send_message("Public Beta role not found.", ephemeral=True)
-            return
-        try:
-            if choice == "public_beta":
-                if role not in interaction.user.roles:
-                    await interaction.user.add_roles(role, reason="Self-service Public Beta opt-in")
-                await interaction.response.send_message("You are now opted into Public Beta.", ephemeral=True)
-            else:
-                if role in interaction.user.roles:
-                    await interaction.user.remove_roles(role, reason="Self-service Public Beta opt-out")
-                await interaction.response.send_message("You have left Public Beta.", ephemeral=True)
-        except Exception as exc:
-            logger.exception("Failed to update beta role")
-            await interaction.response.send_message(f"Could not update beta role: {exc}", ephemeral=True)
 
-
-# v0.25.55 (B4) -- Persistent reaction-role panel that survives bot restarts
+# v0.25.55 (B4) -- Persistent role panel that survives bot restarts
 class PersistentRolePanel(discord.ui.View):
-    """A persistent, restart-safe role-selection panel posted via /rolepanel."""
+    """Persistent role chooser: one button per self-assignable role.
+
+    A click adds the role; the same button clicked again removes it. Buttons
+    carry the stable custom_id ``role:id:<role id>``, so renaming a role does
+    not break an existing panel message.
+    """
 
     def __init__(self):
         super().__init__(timeout=None)
+        for index, (role_id, label) in enumerate(SELF_ROLE_BUTTONS):
+            button = discord.ui.Button(
+                label=label,
+                style=discord.ButtonStyle.secondary,
+                custom_id=f"role:id:{role_id}",
+                row=index // 4,
+            )
+            button.callback = self._make_callback(role_id, label)
+            self.add_item(button)
 
-    @discord.ui.button(label="MSFS 2020", style=discord.ButtonStyle.secondary,
-                       custom_id="role:msfs2020", row=0)
-    async def msfs2020_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await self._toggle(interaction, "MSFS2020")
+    def _make_callback(self, role_id: int, label: str):
+        async def callback(interaction: discord.Interaction) -> None:
+            await self._toggle(interaction, role_id, label)
 
-    @discord.ui.button(label="MSFS 2024", style=discord.ButtonStyle.secondary,
-                       custom_id="role:msfs2024", row=0)
-    async def msfs2024_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await self._toggle(interaction, "MSFS2024")
+        return callback
 
-    @discord.ui.button(label="VATSIM", style=discord.ButtonStyle.success,
-                       custom_id="role:vatsim", row=1)
-    async def vatsim_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await self._toggle(interaction, "VATSIM")
-
-    @discord.ui.button(label="IVAO", style=discord.ButtonStyle.success,
-                       custom_id="role:ivao", row=1)
-    async def ivao_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await self._toggle(interaction, "IVAO")
-
-    @discord.ui.button(label="Public Beta", style=discord.ButtonStyle.primary,
-                       custom_id="role:publicbeta", row=2)
-    async def publicbeta_btn(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await self._toggle(interaction, "Public Beta")
-
-    async def _toggle(self, interaction: discord.Interaction, label: str):
-        if not isinstance(interaction.user, discord.Member):
+    async def _toggle(self, interaction: discord.Interaction, role_id: int, label: str):
+        if not isinstance(interaction.user, discord.Member) or interaction.guild is None:
             return await interaction.response.send_message("Unknown user.", ephemeral=True)
-        role = discord.utils.get(interaction.guild.roles, name=label)
+        if role_id not in SELF_ROLE_IDS:
+            return await interaction.response.send_message(
+                "That role cannot be selected here.", ephemeral=True
+            )
+        role = interaction.guild.get_role(role_id)
         if role is None:
             return await interaction.response.send_message(f"Role '{label}' not found.", ephemeral=True)
         has_role = role in interaction.user.roles
         try:
             if has_role:
                 await interaction.user.remove_roles(role)
-                await interaction.response.send_message(f"Removed {label}.", ephemeral=True)
+                await interaction.response.send_message(f"Removed {role.name}.", ephemeral=True)
             else:
                 await interaction.user.add_roles(role)
-                await interaction.response.send_message(f"Added {label}!", ephemeral=True)
+                await interaction.response.send_message(f"Added {role.name}.", ephemeral=True)
         except discord.Forbidden:
             await interaction.response.send_message("I cannot manage that role.", ephemeral=True)
 
@@ -199,10 +181,10 @@ class RolesCog(commands.Cog):
         embed = discord.Embed(
             title="OPS ROOM - Select Your Roles",
             description=(
-                "Click a button below to join or leave a role.\n\n"
+                "Click a button to add a role. Click it again to remove it.\n\n"
                 "**Simulators:** MSFS 2020 | MSFS 2024\n"
-                "**Networks:** VATSIM | IVAO\n"
-                "**Testing:** Public Beta"
+                "**Role labels:** VATSIM Pilot, Streamer, OBS Tools, Camera and Charts, "
+                "Performance, Ground Control, VATSIM FIDS, Briefing, Dispatch, Live Map"
             ),
             color=0x6366F1,
         )
@@ -219,10 +201,10 @@ class RolesCog(commands.Cog):
         embed = discord.Embed(
             title="OPS ROOM Preferences",
             description=(
-                "Select your simulator, network, and testing preferences below. "
+                "Select your simulator and network below. "
                 "These settings update your OPS ROOM profile.\n\n"
-                "**Verified Tester** is granted by staff via /betatester; "
-                "Public Beta can be self-selected here."
+                "Verified Tester, Public Beta and Pro are granted by staff or the "
+                "Pro service, not here."
             ),
             color=0x6366F1,
         )

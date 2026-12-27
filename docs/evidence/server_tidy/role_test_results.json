@@ -1,0 +1,172 @@
+{
+  "member_id": 1532784515418951721,
+  "initial_roles": [
+    "OPS CONTROL"
+  ],
+  "tests": {
+    "chooser": {
+      "offered": [
+        [
+          "MSFS 2020",
+          "role:id:1522242332051902495"
+        ],
+        [
+          "MSFS 2024",
+          "role:id:1522242451816054814"
+        ],
+        [
+          "VATSIM Pilot",
+          "role:id:1522243082488385556"
+        ],
+        [
+          "Streamer",
+          "role:id:1522243190709682266"
+        ],
+        [
+          "OBS Tools",
+          "role:id:1522335128137891892"
+        ],
+        [
+          "Camera and Charts",
+          "role:id:1522334893349015752"
+        ],
+        [
+          "Performance",
+          "role:id:1522334774746812558"
+        ],
+        [
+          "Ground Control",
+          "role:id:1522334694484738130"
+        ],
+        [
+          "VATSIM FIDS",
+          "role:id:1522333870526169221"
+        ],
+        [
+          "Briefing",
+          "role:id:1522333693014839296"
+        ],
+        [
+          "Dispatch",
+          "role:id:1522243311417426045"
+        ],
+        [
+          "Live Map",
+          "role:id:1522335332140454069"
+        ]
+      ],
+      "missing_live_roles": [],
+      "forbidden_offered": [],
+      "click_add": "Added Briefing.",
+      "role_present_after_add": true,
+      "click_again_remove": "Removed Briefing.",
+      "role_present_after_remove": false,
+      "guard_pro": "That role cannot be selected here.",
+      "pro_role_granted": false,
+      "guard_moderator": "That role cannot be selected here.",
+      "moderator_role_granted": false
+    },
+    "verify": {
+      "config_member_role_id": 1532769094011588850,
+      "live_role_name": "Member",
+      "response": "You are verified! Full server access granted.",
+      "member_role_added": true,
+      "member_role_removed_after_test": true
+    },
+    "betatester": {
+      "config_verified_tester_role_id": 1522240748420989169,
+      "config_public_beta_role_id": 1522240651368992918,
+      "live_names": [
+        "Verified Tester",
+        "Public Beta"
+      ],
+      "add_response": "<@1532784515418951721>: **ADD** - Verified Tester, Public Beta",
+      "verified_tester_added": true,
+      "public_beta_added": true,
+      "remove_response": "<@1532784515418951721>: **REMOVE** - Verified Tester, Public Beta",
+      "verified_tester_removed": true,
+      "public_beta_removed": true
+    },
+    "pro": {
+      "config_pro_role_id": 1586740511526359091,
+      "live_role_name": "Pro",
+      "add_outcome": {
+        "ok": true,
+        "changed": true,
+        "role_id": 1586740511526359091,
+        "discord_id": 1532784515418951721,
+        "action": "add"
+      },
+      "pro_role_added": true,
+      "remove_outcome": {
+        "ok": true,
+        "changed": true,
+        "role_id": 1586740511526359091,
+        "discord_id": 1532784515418951721,
+        "action": "remove"
+      },
+      "pro_role_removed": true
+    }
+  },
+  "chooser_message": {
+    "id": "1537244010836394055",
+    "channel_id": 1532758789223219282,
+    "title": "OPS ROOM - Select Your Roles",
+    "description": "Click a button to add a role. Click it again to remove it.\n\n**Simulators:** MSFS 2020 | MSFS 2024\n**Role labels:** VATSIM Pilot, Streamer, OBS Tools, Camera and Charts, Performance, Ground Control, VATSIM FIDS, Briefing, Dispatch, Live Map",
+    "buttons": [
+      {
+        "label": "MSFS 2020",
+        "custom_id": "role:id:1522242332051902495"
+      },
+      {
+        "label": "MSFS 2024",
+        "custom_id": "role:id:1522242451816054814"
+      },
+      {
+        "label": "VATSIM Pilot",
+        "custom_id": "role:id:1522243082488385556"
+      },
+      {
+        "label": "Streamer",
+        "custom_id": "role:id:1522243190709682266"
+      },
+      {
+        "label": "OBS Tools",
+        "custom_id": "role:id:1522335128137891892"
+      },
+      {
+        "label": "Camera and Charts",
+        "custom_id": "role:id:1522334893349015752"
+      },
+      {
+        "label": "Performance",
+        "custom_id": "role:id:1522334774746812558"
+      },
+      {
+        "label": "Ground Control",
+        "custom_id": "role:id:1522334694484738130"
+      },
+      {
+        "label": "VATSIM FIDS",
+        "custom_id": "role:id:1522333870526169221"
+      },
+      {
+        "label": "Briefing",
+        "custom_id": "role:id:1522333693014839296"
+      },
+      {
+        "label": "Dispatch",
+        "custom_id": "role:id:1522243311417426045"
+      },
+      {
+        "label": "Live Map",
+        "custom_id": "role:id:1522335332140454069"
+      }
+    ],
+    "edited_at": "2026-12-27T15:41:22.216000+00:00"
+  },
+  "final_roles": [
+    "OPS CONTROL"
+  ],
+  "roles_restored_to_initial": true
+}

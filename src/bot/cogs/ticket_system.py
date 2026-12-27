@@ -312,44 +312,17 @@ class BugReportModal(discord.ui.Modal, title="Report a Bug"):
         await db.commit()
         bug_db_id = cursor.lastrowid
 
-        # Notify bug reports channel: mention Owner + Developer role only.
-        bug_channel_id = BUG_REPORTS_CHANNEL
-        if bug_channel_id and interaction.guild:
-            bug_ch = interaction.guild.get_channel(bug_channel_id)
-            if bug_ch and isinstance(bug_ch, discord.TextChannel):
-                notify_embed = discord.Embed(
-                    title="New Bug Report",
-                    color=0xF59E0B,
-                    timestamp=discord.utils.utcnow(),
-                )
-                notify_embed.add_field(name="Reporter", value=interaction.user.mention, inline=True)
-                notify_embed.add_field(name="Bug ID", value=str(bug_db_id), inline=True)
-                notify_embed.add_field(name="Ticket", value=f"#{ticket_num}", inline=True)
-                notify_embed.add_field(name="Title", value=title, inline=False)
-                notify_embed.add_field(name="Description", value=description[:1024], inline=False)
-                notify_embed.add_field(name="Version", value=version, inline=True)
-                notify_embed.add_field(name="Module", value=module, inline=True)
-                notify_embed.set_footer(text=f"Bug ID: {bug_db_id}")
-                allowed = discord.AllowedMentions(
-                    users=[discord.Object(config.owner_user_id)] if config.owner_user_id else [],
-                    roles=[discord.Object(DEVELOPER_ROLE)] if DEVELOPER_ROLE else [],
-                    everyone=False,
-                    replied_user=False,
-                )
-                mentions = ""
-                if config.owner_user_id:
-                    mentions += f" <@{config.owner_user_id}>"
-                if DEVELOPER_ROLE:
-                    mentions += f" <@&{DEVELOPER_ROLE}>"
-                try:
-                    await bug_ch.send(
-                        content=mentions.strip() or None,
-                        embed=notify_embed,
-                        view=EscalateToSupportView(ticket_num),
-                        allowed_mentions=allowed,
-                    )
-                except Exception:
-                    logger.exception("Failed to notify bug reports channel")
+        # Notify the bug channel: mention Owner + Developer role only.
+        await _notify_bug_report(
+            interaction.guild,
+            ticket_num=ticket_num,
+            bug_db_id=bug_db_id,
+            reporter_mention=interaction.user.mention,
+            title=title,
+            description=description,
+            version=version,
+            module=module,
+        )
 
         await interaction.followup.send(
             f"Bug report **#{ticket_num}** submitted. {channel_mention}",
@@ -373,6 +346,86 @@ class BugReportModal(discord.ui.Modal, title="Report a Bug"):
                 title,
                 channel_mention,
             )
+
+
+# ---------------------------------------------------------------------------
+# Bug report notification (text channel or forum thread)
+# ---------------------------------------------------------------------------
+
+
+async def _notify_bug_report(
+    guild: discord.Guild | None,
+    *,
+    ticket_num: int,
+    bug_db_id: int | None,
+    reporter_mention: str,
+    title: str,
+    description: str,
+    version: str,
+    module: str,
+) -> bool:
+    """Post a new bug report to the bug channel.
+
+    The bug channel is BUG_REPORTS_CHANNEL_ID (falling back to
+    BUG_FORUM_CHANNEL_ID). A forum channel gets a new thread; a text channel
+    gets a normal message. Never raises.
+    """
+    if guild is None:
+        return False
+    channel_id = BUG_REPORTS_CHANNEL or config.bug_forum_channel_id
+    if not channel_id:
+        return False
+    bug_ch = guild.get_channel(channel_id)
+    if bug_ch is None or not isinstance(bug_ch, (discord.TextChannel, discord.ForumChannel)):
+        return False
+
+    notify_embed = discord.Embed(
+        title="New Bug Report",
+        color=0xF59E0B,
+        timestamp=discord.utils.utcnow(),
+    )
+    notify_embed.add_field(name="Reporter", value=reporter_mention, inline=True)
+    notify_embed.add_field(name="Bug ID", value=str(bug_db_id), inline=True)
+    notify_embed.add_field(name="Ticket", value=f"#{ticket_num}", inline=True)
+    notify_embed.add_field(name="Title", value=title, inline=False)
+    notify_embed.add_field(name="Description", value=description[:1024], inline=False)
+    notify_embed.add_field(name="Version", value=version, inline=True)
+    notify_embed.add_field(name="Module", value=module, inline=True)
+    notify_embed.set_footer(text=f"Bug ID: {bug_db_id}")
+
+    allowed = discord.AllowedMentions(
+        users=[discord.Object(config.owner_user_id)] if config.owner_user_id else [],
+        roles=[discord.Object(DEVELOPER_ROLE)] if DEVELOPER_ROLE else [],
+        everyone=False,
+        replied_user=False,
+    )
+    mentions = ""
+    if config.owner_user_id:
+        mentions += f" <@{config.owner_user_id}>"
+    if DEVELOPER_ROLE:
+        mentions += f" <@&{DEVELOPER_ROLE}>"
+    view = EscalateToSupportView(ticket_num)
+    try:
+        if isinstance(bug_ch, discord.ForumChannel):
+            thread_name = f"Bug #{ticket_num}: {title}"[:100]
+            await bug_ch.create_thread(
+                name=thread_name,
+                content=mentions.strip() or None,
+                embed=notify_embed,
+                view=view,
+                allowed_mentions=allowed,
+            )
+        else:
+            await bug_ch.send(
+                content=mentions.strip() or None,
+                embed=notify_embed,
+                view=view,
+                allowed_mentions=allowed,
+            )
+        return True
+    except Exception:
+        logger.exception("Failed to notify the bug channel")
+        return False
 
 
 # ---------------------------------------------------------------------------

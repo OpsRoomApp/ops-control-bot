@@ -1,0 +1,204 @@
+{
+  "ok": true,
+  "failures": [],
+  "categories": [
+    {
+      "position": 0,
+      "name": "00 | RECEPTION",
+      "id": "1522060679106920519",
+      "channels": [
+        "decoy-ops",
+        "arrivals",
+        "rules",
+        "announcements",
+        "downloads",
+        "release-notes",
+        "roadmap",
+        "resources",
+        "choose-roles",
+        "verification"
+      ]
+    },
+    {
+      "position": 1,
+      "name": "01 | PUBLIC OPS FLOOR",
+      "id": "1522222802944393449",
+      "channels": [
+        "general",
+        "msfs-chat",
+        "vatsim-ops",
+        "screenshots-and-setups",
+        "videos-and-streams"
+      ]
+    },
+    {
+      "position": 2,
+      "name": "02 | PRO",
+      "id": "1586763606933111004",
+      "channels": [
+        "pro",
+        "pro-support"
+      ]
+    },
+    {
+      "position": 3,
+      "name": "03 | SUPPORT DESK",
+      "id": "1522222893902336193",
+      "channels": [
+        "submit-ticket",
+        "support-general",
+        "known-issues",
+        "installation-help",
+        "feedback-and-feature-requests",
+        "bugs"
+      ]
+    },
+    {
+      "position": 4,
+      "name": "04 | PUBLIC BETA",
+      "id": "1522223597282922657",
+      "channels": [
+        "beta-notams",
+        "beta-feedback",
+        "test-reports",
+        "update-discussion",
+        "compatibility-reports"
+      ]
+    },
+    {
+      "position": 5,
+      "name": "05 | LIVE OPERATIONS",
+      "id": "1522223687716175942",
+      "channels": [
+        "atis-metar-notams",
+        "vatsim-events",
+        "live-ops"
+      ]
+    },
+    {
+      "position": 6,
+      "name": "VOICE | OPERATIONS",
+      "id": "1522060679106920520",
+      "channels": [
+        "Dispatch Desk",
+        "Ramp Control",
+        "Briefing Room",
+        "Quiet Cockpit"
+      ]
+    },
+    {
+      "position": 7,
+      "name": "06 | CREW AREA",
+      "id": "1522223768787746928",
+      "channels": [
+        "staff-briefing",
+        "moderation-log",
+        "tickets",
+        "release-planning",
+        "moderator-only",
+        "logs"
+      ]
+    },
+    {
+      "position": 8,
+      "name": "07 | TICKETS AND SUPPORT",
+      "id": "1532835008186683463",
+      "channels": [
+        "tickets"
+      ]
+    },
+    {
+      "position": 9,
+      "name": "99 | ARCHIVE",
+      "id": "1586769463402041386",
+      "channels": [
+        "support",
+        "bug-reports",
+        "support-log",
+        "ticket-13-valor"
+      ]
+    }
+  ],
+  "uncategorized": [
+    "server-hub"
+  ],
+  "server_hub_note": "type 20 channel; Discord keeps it outside categories (parent_id stays null)",
+  "archive_permissions": [
+    {
+      "who": "@everyone",
+      "can_view": false
+    },
+    {
+      "who": "Support Dispatch",
+      "can_view": true
+    },
+    {
+      "who": "Moderator",
+      "can_view": true
+    },
+    {
+      "who": "Beta Coordinator",
+      "can_view": true
+    },
+    {
+      "who": "Developer",
+      "can_view": true
+    },
+    {
+      "who": "System Admin",
+      "can_view": true
+    },
+    {
+      "who": "Operations Director",
+      "can_view": true
+    }
+  ],
+  "role_renames": [
+    {
+      "id": "1522333693014839296",
+      "name": "Briefing"
+    }
+  ],
+  "archived_channels": [
+    {
+      "id": "1532859145202565220",
+      "name": "support"
+    },
+    {
+      "id": "1532835252970586213",
+      "name": "bug-reports"
+    },
+    {
+      "id": "1522235656158445589",
+      "name": "support-log"
+    },
+    {
+      "id": "1543820096722567218",
+      "name": "ticket-13-valor"
+    }
+  ],
+  "topics_filled": 40,
+  "before_category_names": [
+    "00 | RECEPTION",
+    "01 | PUBLIC OPS FLOOR",
+    "02 | SUPPORT DESK",
+    "03 | PUBLIC BETA",
+    "04 | LIVE OPERATIONS",
+    "05 | Tickets and Support",
+    "VOICE | OPERATIONS",
+    "06 | CREW AREA",
+    "07 | PRO"
+  ],
+  "after_category_names": [
+    "00 | RECEPTION",
+    "01 | PUBLIC OPS FLOOR",
+    "02 | PRO",
+    "03 | SUPPORT DESK",
+    "04 | PUBLIC BETA",
+    "05 | LIVE OPERATIONS",
+    "VOICE | OPERATIONS",
+    "06 | CREW AREA",
+    "07 | TICKETS AND SUPPORT",
+    "99 | ARCHIVE"
+  ]
+}

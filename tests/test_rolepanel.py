@@ -1,11 +1,13 @@
-"""
-v0.25.55 (B4) -- Persistent reaction-role panel tests.
+"""Persistent role chooser tests (choose-roles panel).
 
 Covers:
+  * the panel offers exactly the 12 live self-assignable roles, by role id
   * stable custom_ids (what Discord uses to resolve handlers after a restart)
   * a freshly-constructed panel (simulating a bot restart) resolves every
     custom_id to a bound callback
-  * role toggle works through the resolved callback (add + remove)
+  * a button toggles both ways: click adds, click again removes
+  * staff roles and Pro are refused even if their id is passed in
+  * a deleted role shows "not found" and grants nothing
 """
 
 from __future__ import annotations
@@ -26,21 +28,39 @@ os.environ.setdefault("ARRIVALS_CHANNEL_ID", "3")
 
 import discord  # noqa: E402
 
-from bot.cogs.roles_cog import PersistentRolePanel  # noqa: E402
+from bot.cogs.roles_cog import (  # noqa: E402
+    SELF_ROLE_BUTTONS,
+    PersistentRolePanel,
+)
 
-EXPECTED_CUSTOM_IDS = {
-    "role:msfs2020",
-    "role:msfs2024",
-    "role:vatsim",
-    "role:ivao",
-    "role:publicbeta",
+PRO_ROLE_ID = 1586740511526359091
+MODERATOR_ROLE_ID = 1522239890597740544
+STAFF_ROLE_ID = 1522239628298424430
+BRIEFING_ROLE_ID = 1522333693014839296
+
+EXPECTED_LABELS = {
+    "MSFS 2020", "MSFS 2024", "VATSIM Pilot", "Streamer", "OBS Tools",
+    "Camera and Charts", "Performance", "Ground Control", "VATSIM FIDS",
+    "Briefing", "Dispatch", "Live Map",
 }
+FORBIDDEN_LABELS = {
+    "Pro", "Public Beta", "Verified Tester", "Server Booster", "OPS CONTROL",
+    "Moderator", "System Admin", "Support Dispatch", "Developer",
+    "Beta Coordinator", "Operations Director", "Member",
+}
+EXPECTED_CUSTOM_IDS = {f"role:id:{role_id}" for role_id, _ in SELF_ROLE_BUTTONS}
 
 
 class _FakeRole:
-    def __init__(self, name: str):
-        self.id = name
+    def __init__(self, role_id: int, name: str):
+        self.id = role_id
         self.name = name
+
+    def __eq__(self, other):
+        return isinstance(other, _FakeRole) and other.id == self.id
+
+    def __hash__(self):
+        return hash(self.id)
 
 
 class _FakeMember:
@@ -68,6 +88,12 @@ class _FakeGuild:
         self.name = "Test Guild"
         self.roles = roles
 
+    def get_role(self, role_id: int):
+        for role in self.roles:
+            if role.id == role_id:
+                return role
+        return None
+
 
 class _FakeResponse:
     def __init__(self):
@@ -77,10 +103,13 @@ class _FakeResponse:
         self.messages.append({"content": content, "ephemeral": ephemeral})
 
 
+def _live_roles():
+    return [_FakeRole(role_id, label) for role_id, label in SELF_ROLE_BUTTONS]
+
+
 class RolePanelTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        self.roles = [_FakeRole("MSFS 2020"), _FakeRole("MSFS 2024"),
-                      _FakeRole("VATSIM"), _FakeRole("IVAO"), _FakeRole("Public Beta")]
+        self.roles = _live_roles()
 
     def _fresh_panel(self) -> PersistentRolePanel:
         # A freshly constructed view == what Discord instantiates after restart.
@@ -99,38 +128,74 @@ class RolePanelTests(unittest.IsolatedAsyncioTestCase):
         interaction.response = _FakeResponse()
         return interaction
 
+    def test_panel_offers_only_self_assignable_roles(self):
+        panel = self._fresh_panel()
+        labels = {child.label for child in panel.children}
+        self.assertEqual(labels, EXPECTED_LABELS)
+        self.assertEqual(len(panel.children), 12)
+        self.assertFalse(labels & FORBIDDEN_LABELS)
+        for role_id, _ in SELF_ROLE_BUTTONS:
+            self.assertNotIn(role_id, {PRO_ROLE_ID, MODERATOR_ROLE_ID, STAFF_ROLE_ID})
+
     def test_custom_ids_stable_across_instances(self):
-        """Every fresh panel exposes the same custom_ids (restart-safe contract)."""
         panel = self._fresh_panel()
         ids = {child.custom_id for child in panel.children}
         self.assertEqual(ids, EXPECTED_CUSTOM_IDS)
 
     def test_every_custom_id_resolves_to_callback(self):
-        """Discord resolves persisted buttons by custom_id -> callback. After a
-        simulated restart each child must still carry a bound handler."""
         panel = self._fresh_panel()
         for child in panel.children:
             self.assertIsNotNone(child.custom_id)
-            self.assertTrue(callable(getattr(child, "callback", None)),
-                            f"{child.custom_id} has no bound callback")
+            self.assertTrue(
+                callable(getattr(child, "callback", None)),
+                f"{child.custom_id} has no bound callback",
+            )
 
-    async def test_role_toggle_through_resolved_callback(self):
-        """Clicking 'VATSIM' through a fresh panel adds then removes the role."""
+    async def test_role_toggle_both_ways_through_resolved_callback(self):
         member = _FakeMember(roles=[])
         guild = _FakeGuild(self.roles)
         panel = self._fresh_panel()
-
-        vatsim_btn = next(c for c in panel.children if c.custom_id == "role:vatsim")
+        briefing = next(
+            c for c in panel.children if c.custom_id == f"role:id:{BRIEFING_ROLE_ID}"
+        )
 
         interaction = self._interaction(member, guild)
-        await vatsim_btn.callback(interaction)
-        self.assertEqual(member.added, ["VATSIM"])
-        self.assertEqual(interaction.response.messages[0]["content"], "Added VATSIM!")
+        await briefing.callback(interaction)
+        self.assertEqual(member.added, ["Briefing"])
+        self.assertEqual(interaction.response.messages[0]["content"], "Added Briefing.")
 
         interaction2 = self._interaction(member, guild)
-        await vatsim_btn.callback(interaction2)
-        self.assertEqual(member.removed, ["VATSIM"])
-        self.assertEqual(interaction2.response.messages[0]["content"], "Removed VATSIM.")
+        await briefing.callback(interaction2)
+        self.assertEqual(member.removed, ["Briefing"])
+        self.assertEqual(interaction2.response.messages[0]["content"], "Removed Briefing.")
+
+    async def test_forbidden_role_id_is_refused(self):
+        member = _FakeMember(roles=[])
+        guild = _FakeGuild(self.roles + [_FakeRole(PRO_ROLE_ID, "Pro")])
+        panel = self._fresh_panel()
+        for bad_id in (PRO_ROLE_ID, MODERATOR_ROLE_ID, STAFF_ROLE_ID):
+            guild.roles.append(_FakeRole(bad_id, "Staff"))
+            interaction = self._interaction(member, guild)
+            await panel._toggle(interaction, bad_id, "Staff")
+            self.assertEqual(
+                interaction.response.messages[0]["content"],
+                "That role cannot be selected here.",
+            )
+        self.assertEqual(member.added, [])
+
+    async def test_deleted_role_shows_not_found(self):
+        member = _FakeMember(roles=[])
+        guild = _FakeGuild([r for r in self.roles if r.id != BRIEFING_ROLE_ID])
+        panel = self._fresh_panel()
+        briefing = next(
+            c for c in panel.children if c.custom_id == f"role:id:{BRIEFING_ROLE_ID}"
+        )
+        interaction = self._interaction(member, guild)
+        await briefing.callback(interaction)
+        self.assertEqual(
+            interaction.response.messages[0]["content"], "Role 'Briefing' not found."
+        )
+        self.assertEqual(member.added, [])
 
 
 if __name__ == "__main__":
