@@ -516,3 +516,83 @@ async def post_career_rank_up(bot, payload: dict[str, Any]) -> dict[str, Any]:
     sent = await _pro_send(channel, message)
     logger.info("Career rank-up posted in #%s for %s (%s -> %s)", getattr(channel, "name", "pro"), uid, from_rank, to_rank)
     return {"ok": True, "sent": True, "discord_id": uid, "from_rank": from_rank, "to_rank": to_rank, "message_id": getattr(sent, "id", None)}
+
+
+# ---------------------------------------------------------------------------
+# Round 5: gift Pro to current Discord members (prepared, owner runs it)
+# ---------------------------------------------------------------------------
+
+GIFT_SOURCE = "gift_members_2026_12"
+GIFT_DM_TEXT = (
+    "OPS ROOM Pro is our gift to members of the Discord server.\n"
+    "Your licence key: {key}\n"
+    "Activate it in OPS ROOM under Licence & Pro. It works on up to 6 PCs."
+)
+GIFT_DM_INTERVAL_SECONDS = 1.0
+_gift_dm_lock: asyncio.Lock | None = None
+_last_gift_dm_at = 0.0
+
+
+def is_staff_member(member) -> bool:
+    """Staff = owner, administrator, manage-messages permission, or moderator role."""
+    uid = int(getattr(member, "id", 0) or 0)
+    if uid and uid == int(getattr(config, "owner_user_id", 0) or 0):
+        return True
+    perms = getattr(member, "guild_permissions", None)
+    if getattr(perms, "administrator", False) or getattr(perms, "manage_messages", False):
+        return True
+    mod_id = int(getattr(config, "moderator_role_id", 0) or 0)
+    if mod_id:
+        for role in list(getattr(member, "roles", []) or []):
+            if int(getattr(role, "id", 0) or 0) == mod_id:
+                return True
+    return False
+
+
+def gift_candidates(guild, skip_staff: bool = False) -> list[dict[str, Any]]:
+    """Human members of the guild, bots removed, staff optional. Sorted by name/id."""
+    out: list[dict[str, Any]] = []
+    for member in list(getattr(guild, "members", []) or []):
+        if getattr(member, "bot", False):
+            continue
+        if skip_staff and is_staff_member(member):
+            continue
+        uid = int(getattr(member, "id", 0) or 0)
+        if uid <= 0:
+            continue
+        name = str(getattr(member, "display_name", None) or getattr(member, "name", "") or "").strip()[:100]
+        out.append({"discord_id": uid, "name": name})
+    out.sort(key=lambda m: (m["name"].lower(), m["discord_id"]))
+    return out
+
+
+async def dry_run_gift_members(members: list[dict[str, Any]]) -> dict[str, Any]:
+    """Ask admin-api who would get a gift key. Writes nothing."""
+    return await _request_json("POST", "/api/pro/gift/dry-run", body={"members": members})
+
+
+async def apply_gift_members(members: list[dict[str, Any]]) -> dict[str, Any]:
+    """Ask admin-api to mint and link gift licences. Idempotent; returns keys once."""
+    return await _request_json(
+        "POST",
+        "/api/pro/gift/apply",
+        body={"members": members, "source": GIFT_SOURCE},
+    )
+
+
+async def send_gift_dm(member, key: str):
+    """Send the one short gift DM with the key, spaced out for bursts."""
+    global _gift_dm_lock, _last_gift_dm_at
+    text = GIFT_DM_TEXT.format(key=key)
+    interval = float(GIFT_DM_INTERVAL_SECONDS or 0)
+    if interval <= 0:
+        return await member.send(text)
+    if _gift_dm_lock is None:
+        _gift_dm_lock = asyncio.Lock()
+    async with _gift_dm_lock:
+        wait = interval - (time.monotonic() - _last_gift_dm_at)
+        if wait > 0:
+            await asyncio.sleep(wait)
+        sent = await member.send(text)
+        _last_gift_dm_at = time.monotonic()
+        return sent

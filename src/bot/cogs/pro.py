@@ -168,6 +168,112 @@ class ProCog(commands.Cog):
 
         await post_quick_reply(interaction, "pro")
 
+    @pro.command(name="gift", description="Owner: preview or send a free Pro gift to server members.")
+    @app_commands.describe(
+        skip_staff="Leave staff out of the gift list.",
+        confirm="Grant the gift and send DMs. Without this it is only a dry run.",
+    )
+    @app_commands.default_permissions(administrator=True)
+    async def pro_gift(self, interaction: discord.Interaction, skip_staff: bool = False, confirm: bool = False) -> None:
+        if interaction.user.id != int(getattr(config, "owner_user_id", 0) or 0):
+            await interaction.response.send_message("Only the owner can use this command.", ephemeral=True)
+            return
+        await interaction.response.defer(ephemeral=True)
+        guild = interaction.guild or self.bot.get_guild(config.guild_id)
+        if guild is None:
+            await interaction.followup.send("OPS ROOM server not found.", ephemeral=True)
+            return
+        members = pro_service.gift_candidates(guild, skip_staff=skip_staff)
+        if not members:
+            await interaction.followup.send("No human members to gift.", ephemeral=True)
+            return
+        try:
+            preview = await pro_service.dry_run_gift_members(members)
+        except pro_service.ProApiError as exc:
+            logger.warning("Gift dry run failed: %s", exc)
+            await interaction.followup.send("Could not reach the OPS ROOM server right now. Try again later.", ephemeral=True)
+            return
+        if not preview.get("ok"):
+            await interaction.followup.send(
+                f"Gift dry run was rejected: {preview.get('detail') or preview.get('error') or 'unknown error'}.",
+                ephemeral=True,
+            )
+            return
+        would = list(preview.get("would_gift") or [])
+        already = list(preview.get("already_has") or [])
+        summary = f"Dry run: {len(would)} member(s) would get Pro, {len(already)} already have Pro."
+        if not confirm:
+            logger.info("Pro gift dry run: %s would gift, %s already have Pro", len(would), len(already))
+            for entry in would:
+                logger.info("Pro gift dry run member: %s %s", entry.get("discord_id"), entry.get("name"))
+            chunks = self._gift_list_chunks(would)
+            await interaction.followup.send(summary, ephemeral=True)
+            for chunk in chunks[:8]:
+                await interaction.followup.send(chunk, ephemeral=True)
+            if len(chunks) > 8:
+                await interaction.followup.send("List is long. Full list is in the bot log.", ephemeral=True)
+            return
+        try:
+            applied = await pro_service.apply_gift_members(members)
+        except pro_service.ProApiError as exc:
+            logger.warning("Gift apply failed: %s", exc)
+            await interaction.followup.send("Could not reach the OPS ROOM server right now. Try again later.", ephemeral=True)
+            return
+        if not applied.get("ok"):
+            await interaction.followup.send(
+                f"Gift apply was rejected: {applied.get('detail') or applied.get('error') or 'unknown error'}.",
+                ephemeral=True,
+            )
+            return
+        granted = list(applied.get("granted") or [])
+        skipped = list(applied.get("skipped") or [])
+        role_failed: list[str] = []
+        dm_failed: list[str] = []
+        dm_sent = 0
+        for entry in granted:
+            uid = int(entry.get("discord_id") or 0)
+            key = str(entry.get("licence_key") or "")
+            name = str(entry.get("name") or "")
+            try:
+                outcome = await pro_service.apply_pro_role(self.bot, uid, True, reason="OPS ROOM Pro gift")
+                if outcome.get("skipped") == "not_in_guild" or not outcome.get("ok"):
+                    role_failed.append(f"{uid} {name}".strip())
+            except Exception:
+                logger.exception("Gift role grant failed for %s", uid)
+                role_failed.append(f"{uid} {name}".strip())
+            member = guild.get_member(uid)
+            if member is None:
+                dm_failed.append(f"{uid} {name}".strip())
+                continue
+            try:
+                await pro_service.send_gift_dm(member, key)
+                dm_sent += 1
+            except Exception as exc:
+                logger.warning("Gift DM failed for %s: %s", uid, exc.__class__.__name__)
+                dm_failed.append(f"{uid} {name}".strip())
+        lines = [
+            f"Gift done. Licences: {len(granted)}. Already had Pro: {len(skipped)}. DMs sent: {dm_sent}.",
+        ]
+        if role_failed:
+            lines.append("Role failed: " + ", ".join(role_failed[:20]))
+        if dm_failed:
+            lines.append("DM failed: " + ", ".join(dm_failed[:20]))
+        await interaction.followup.send("\n".join(lines)[:1900], ephemeral=True)
+
+    @staticmethod
+    def _gift_list_chunks(entries: list[dict], limit: int = 1800) -> list[str]:
+        chunks: list[str] = []
+        current = ""
+        for entry in entries:
+            line = f"{entry.get('discord_id')} {entry.get('name')}\n"
+            if current and len(current) + len(line) > limit:
+                chunks.append(current.rstrip())
+                current = ""
+            current += line
+        if current.strip():
+            chunks.append(current.rstrip())
+        return chunks
+
     @pro.command(name="status", description="Show whether your Discord account is linked to OPS ROOM Pro.")
     async def pro_status(self, interaction: discord.Interaction) -> None:
         await self.handle_status(interaction)

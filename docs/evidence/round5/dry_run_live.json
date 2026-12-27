@@ -1,0 +1,428 @@
+{
+  "dry_run": true,
+  "source": "gift_members_2026_12",
+  "guild_members_total": 99,
+  "bots_skipped": 1,
+  "human_members": 98,
+  "staff_members": 5,
+  "already_has_pro": 0,
+  "would_gift_default": 98,
+  "would_gift_if_skip_staff": 93,
+  "would_gift": [
+    {
+      "discord_id": 836549212975136768,
+      "name": "2961"
+    },
+    {
+      "discord_id": 1180928122535817350,
+      "name": "__misty_eyed"
+    },
+    {
+      "discord_id": 1537135437532106772,
+      "name": "A359"
+    },
+    {
+      "discord_id": 1015595653482680353,
+      "name": "abusalem.am"
+    },
+    {
+      "discord_id": 613443761053368321,
+      "name": "Ad - KLM712"
+    },
+    {
+      "discord_id": 764387397340758047,
+      "name": "AdelaideGuru"
+    },
+    {
+      "discord_id": 764796395773100073,
+      "name": "ADRIANO911"
+    },
+    {
+      "discord_id": 1235558227807309826,
+      "name": "Alex"
+    },
+    {
+      "discord_id": 209437825966276608,
+      "name": "Andre"
+    },
+    {
+      "discord_id": 1349012800671973466,
+      "name": "Anto"
+    },
+    {
+      "discord_id": 1238558092711559303,
+      "name": "Anton"
+    },
+    {
+      "discord_id": 1469745758734385392,
+      "name": "Arne_EDDG_EDLS"
+    },
+    {
+      "discord_id": 1371102981357043866,
+      "name": "aure"
+    },
+    {
+      "discord_id": 1172989809422254215,
+      "name": "Aviationsol"
+    },
+    {
+      "discord_id": 1426038546946330717,
+      "name": "BADR EDDINE FAIZ"
+    },
+    {
+      "discord_id": 350213550788050944,
+      "name": "BallerG"
+    },
+    {
+      "discord_id": 689215496910143623,
+      "name": "Ben"
+    },
+    {
+      "discord_id": 1544721125508907148,
+      "name": "Ben"
+    },
+    {
+      "discord_id": 1012377287947194449,
+      "name": "bert50.000"
+    },
+    {
+      "discord_id": 1506278903151591526,
+      "name": "biblefokker"
+    },
+    {
+      "discord_id": 753813077530771476,
+      "name": "bigmac"
+    },
+    {
+      "discord_id": 928302680659619850,
+      "name": "cars80"
+    },
+    {
+      "discord_id": 718727107651436594,
+      "name": "Chandramouli"
+    },
+    {
+      "discord_id": 235534065703321603,
+      "name": "Chuck Norris (Timelost)"
+    },
+    {
+      "discord_id": 1338965759229038732,
+      "name": "clearedtocode"
+    },
+    {
+      "discord_id": 1397411805873045575,
+      "name": "Correa JJ"
+    },
+    {
+      "discord_id": 1565405389594566720,
+      "name": "CPTSIM"
+    },
+    {
+      "discord_id": 641329644594921492,
+      "name": "D-AIPB"
+    },
+    {
+      "discord_id": 305018580670611458,
+      "name": "Danzyyy"
+    },
+    {
+      "discord_id": 1198379134225760427,
+      "name": "David"
+    },
+    {
+      "discord_id": 470070441826975745,
+      "name": "DMOUDOWN"
+    },
+    {
+      "discord_id": 1539261373249224805,
+      "name": "DMOUDOWN"
+    },
+    {
+      "discord_id": 1386388360238596109,
+      "name": "eagleFMJ"
+    },
+    {
+      "discord_id": 1535647997013139516,
+      "name": "EDDSon"
+    },
+    {
+      "discord_id": 425240059877261322,
+      "name": "eddyGordo"
+    },
+    {
+      "discord_id": 436747675933736970,
+      "name": "elho."
+    },
+    {
+      "discord_id": 307113452760203266,
+      "name": "Exzonom"
+    },
+    {
+      "discord_id": 1112817268234129559,
+      "name": "F7R"
+    },
+    {
+      "discord_id": 812612038256754748,
+      "name": "hlilinhoJr"
+    },
+    {
+      "discord_id": 774626190094237707,
+      "name": "hotte001"
+    },
+    {
+      "discord_id": 837839799309697064,
+      "name": "hshanqari"
+    },
+    {
+      "discord_id": 1553319234103148575,
+      "name": "Ian"
+    },
+    {
+      "discord_id": 1553321430761082958,
+      "name": "Ian"
+    },
+    {
+      "discord_id": 1158108347661299743,
+      "name": "IlyaRa"
+    },
+    {
+      "discord_id": 748146905808240641,
+      "name": "isgalt"
+    },
+    {
+      "discord_id": 897253460125306901,
+      "name": "James"
+    },
+    {
+      "discord_id": 910543039066415155,
+      "name": "JeffyJe"
+    },
+    {
+      "discord_id": 1242540069370466397,
+      "name": "jj_479"
+    },
+    {
+      "discord_id": 1425661404949512334,
+      "name": "JPOD1632"
+    },
+    {
+      "discord_id": 459499184903421953,
+      "name": "Jxc"
+    },
+    {
+      "discord_id": 785932626280054786,
+      "name": "karolsaad747"
+    },
+    {
+      "discord_id": 429264776720416769,
+      "name": "Khopdi"
+    },
+    {
+      "discord_id": 776880822858416158,
+      "name": "Kid (Joe)"
+    },
+    {
+      "discord_id": 673333281118355467,
+      "name": "kmtsk"
+    },
+    {
+      "discord_id": 1389877509880938621,
+      "name": "lach52"
+    },
+    {
+      "discord_id": 1438240412560003164,
+      "name": "LeCruiser82"
+    },
+    {
+      "discord_id": 1049118467737014373,
+      "name": "Lt_Olrik"
+    },
+    {
+      "discord_id": 1251932210173444298,
+      "name": "lucifer"
+    },
+    {
+      "discord_id": 1409581919510990889,
+      "name": "Manthan"
+    },
+    {
+      "discord_id": 1505929076559450182,
+      "name": "marekmiky111"
+    },
+    {
+      "discord_id": 369933386266968064,
+      "name": "markdawson2006"
+    },
+    {
+      "discord_id": 1537459449843683428,
+      "name": "max"
+    },
+    {
+      "discord_id": 695626080752500866,
+      "name": "Mcfly"
+    },
+    {
+      "discord_id": 853081908817035295,
+      "name": "michaelhaas"
+    },
+    {
+      "discord_id": 1127208848642555935,
+      "name": "MOHAMED MK"
+    },
+    {
+      "discord_id": 514953531795701760,
+      "name": "MohanaSunshine"
+    },
+    {
+      "discord_id": 142728614469828608,
+      "name": "NoobZik"
+    },
+    {
+      "discord_id": 746467122892374076,
+      "name": "nwatkins09"
+    },
+    {
+      "discord_id": 314824619003609090,
+      "name": "Opi on Tour"
+    },
+    {
+      "discord_id": 803036139660771358,
+      "name": "Osama Nabil"
+    },
+    {
+      "discord_id": 711529696738672651,
+      "name": "Patrik_R"
+    },
+    {
+      "discord_id": 1516366455233577072,
+      "name": "Peter"
+    },
+    {
+      "discord_id": 472376725846622210,
+      "name": "pilot_uwe"
+    },
+    {
+      "discord_id": 434763358063951875,
+      "name": "Procarla"
+    },
+    {
+      "discord_id": 148836270737588224,
+      "name": "Promotheux"
+    },
+    {
+      "discord_id": 988797488746078228,
+      "name": "Puma"
+    },
+    {
+      "discord_id": 1414171905132331008,
+      "name": "Racedriverpilot"
+    },
+    {
+      "discord_id": 1548438559092899917,
+      "name": "Rad_17"
+    },
+    {
+      "discord_id": 1423677448695844925,
+      "name": "RAMI330"
+    },
+    {
+      "discord_id": 322434785781874700,
+      "name": "Sharpe"
+    },
+    {
+      "discord_id": 1345462172620423339,
+      "name": "SHER"
+    },
+    {
+      "discord_id": 797579301456183306,
+      "name": "Siai260 (Ernesto)"
+    },
+    {
+      "discord_id": 1540483428561199285,
+      "name": "sid"
+    },
+    {
+      "discord_id": 955931383245729852,
+      "name": "simo55."
+    },
+    {
+      "discord_id": 560221666563719177,
+      "name": "Smade Gaming"
+    },
+    {
+      "discord_id": 933522302929354773,
+      "name": "tat.suriw"
+    },
+    {
+      "discord_id": 1547889036629385216,
+      "name": "tekkid"
+    },
+    {
+      "discord_id": 917075530208133201,
+      "name": "terra7"
+    },
+    {
+      "discord_id": 425698141699047436,
+      "name": "tf51d"
+    },
+    {
+      "discord_id": 1011606113545879622,
+      "name": "The French APU"
+    },
+    {
+      "discord_id": 495918569813573644,
+      "name": "The1Wolfy"
+    },
+    {
+      "discord_id": 526512650386014248,
+      "name": "theriaki65"
+    },
+    {
+      "discord_id": 843954673214816356,
+      "name": "TrashimGame"
+    },
+    {
+      "discord_id": 815396060238708746,
+      "name": "Valor"
+    },
+    {
+      "discord_id": 749731648580354118,
+      "name": "Vez Levez"
+    },
+    {
+      "discord_id": 550123614003920896,
+      "name": "windsailor"
+    },
+    {
+      "discord_id": 791047098765934613,
+      "name": "Yerkes"
+    },
+    {
+      "discord_id": 887774052079529984,
+      "name": "ℒ𝓊𝒸𝒾ℯ𝓃"
+    }
+  ],
+  "staff_ids_not_skipped_by_default": [
+    {
+      "discord_id": 689215496910143623,
+      "name": "Ben"
+    },
+    {
+      "discord_id": 307113452760203266,
+      "name": "Exzonom"
+    },
+    {
+      "discord_id": 695626080752500866,
+      "name": "Mcfly"
+    },
+    {
+      "discord_id": 1011606113545879622,
+      "name": "The French APU"
+    },
+    {
+      "discord_id": 843954673214816356,
+      "name": "TrashimGame"
+    }
+  ],
+  "already_has": []
+}
