@@ -1,0 +1,343 @@
+{
+  "started_at": "2026-12-27T16:58:02.103591+00:00",
+  "state_and_commands": {
+    "bugs_tags": [
+      "Open",
+      "Confirmed",
+      "Fixed",
+      "Duplicate"
+    ],
+    "bugs_topic": "Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected.",
+    "feedback_tags": [
+      "Under Review",
+      "Planned",
+      "Shipped",
+      "Rejected"
+    ],
+    "beta_forum_tags": [
+      "MSFS 2020",
+      "MSFS 2024",
+      "X-Plane 12"
+    ],
+    "beta_forum_parent_ok": true,
+    "old_beta_kept": true,
+    "planned_channel": {
+      "name": "planned-features",
+      "type": 0,
+      "parent_id": "1522222893902336193"
+    },
+    "chooser": {
+      "labels": [
+        "MSFS 2020",
+        "MSFS 2024",
+        "VATSIM Pilot",
+        "OBS Tools",
+        "Camera and Charts",
+        "Performance",
+        "Ground Control",
+        "VATSIM FIDS",
+        "Briefing",
+        "Dispatch",
+        "Live Map"
+      ],
+      "button_count": 11,
+      "has_streamer": false
+    },
+    "guide": {
+      "old_archived": true,
+      "new_pinned": true,
+      "new_archived": false,
+      "new_length": 1857,
+      "new_has_credit": true
+    },
+    "commands": {
+      "top_level": [
+        "admin-db-stats",
+        "admin-health",
+        "admin-logs",
+        "airport-add",
+        "airport-remove",
+        "airport-status",
+        "announce",
+        "atis",
+        "ban",
+        "betatester",
+        "bug",
+        "changelog",
+        "feature",
+        "feedback",
+        "flight",
+        "flight-visibility",
+        "flightwatch",
+        "help",
+        "install",
+        "kick",
+        "latest",
+        "leaderboard",
+        "licence",
+        "link-app",
+        "link-simbrief",
+        "log-flight",
+        "logbook",
+        "metar",
+        "modcase",
+        "mute",
+        "notam",
+        "notam-external",
+        "notams",
+        "ofp",
+        "ops-status",
+        "ping",
+        "preferences",
+        "preferences-set",
+        "pro",
+        "profile",
+        "profile-set",
+        "purge",
+        "randomroute",
+        "roadmap",
+        "rolepanel",
+        "roles",
+        "rules",
+        "rules-reset",
+        "rules-set",
+        "scambait-warning",
+        "setup-support-panel",
+        "sigmet",
+        "status",
+        "support",
+        "timeout",
+        "unban",
+        "unmute",
+        "untimeout",
+        "vatsim",
+        "vatsim-linked",
+        "vatsim-set",
+        "vatsim-status",
+        "vatsim-unset",
+        "verify-setup",
+        "warn",
+        "weather",
+        "welcome",
+        "xplane"
+      ],
+      "install": true,
+      "xplane": true,
+      "licence": true,
+      "vatsim_sub": [
+        "setup"
+      ],
+      "pro_sub": [
+        "redeem",
+        "info",
+        "status"
+      ],
+      "install_default_perms": "8192",
+      "pro_info_perms": null
+    },
+    "checks": {
+      "bugs_tags": true,
+      "bugs_template": true,
+      "feedback_tags": true,
+      "beta_tags": true,
+      "beta_parent": true,
+      "planned_channel": true,
+      "chooser": true,
+      "guide": true,
+      "install_cmd": true,
+      "vatsim_setup_cmd": true,
+      "pro_info_cmd": true,
+      "staff_command_perms": true
+    },
+    "ok": true
+  },
+  "bug_report_forum": {
+    "thread_id": 1586790284841324802,
+    "applied_tags": [
+      "1586787086806163749"
+    ],
+    "has_open_tag": true,
+    "embed_title": "New Bug Report",
+    "content": "<@1532784515418951721>",
+    "is_public": true,
+    "cleaned": true,
+    "ok": true
+  },
+  "bug_fix_closure": {
+    "thread_id": 1586790292466696235,
+    "bug_id": 7,
+    "first_notified": [
+      7
+    ],
+    "second_notified": [],
+    "third_notified": [],
+    "thread_messages": [
+      {
+        "id": "1586790294244954193",
+        "content": "<@1532784515418951721> Fixed in v0.99.9-test.",
+        "mentions": [
+          {
+            "id": "1532784515418951721",
+            "username": "OPS CONTROL",
+            "avatar": "cea3e9b323b7edf8d82a7260a5afd2d9",
+            "discriminator": "5247",
+            "public_flags": 65536,
+            "flags": 65536,
+            "bot": true,
+            "banner": null,
+            "accent_color": null,
+            "global_name": null,
+            "avatar_decoration_data": null,
+            "collectibles": null,
+            "display_name_styles": null,
+            "banner_color": null,
+            "clan": null,
+            "primary_guild": null
+          }
+        ]
+      },
+      {
+        "id": "1586790292466696235",
+        "content": "Temporary test bug for closure; removed by the test.",
+        "mentions": []
+      }
+    ],
+    "reply_count": 2,
+    "reply_content": "<@1532784515418951721> Fixed in v0.99.9-test.",
+    "ok": true,
+    "cleaned": true
+  },
+  "feature_voting": {
+    "thread_id": 1586790299995213914,
+    "votes_count": 10,
+    "planned_tag_applied": true,
+    "planned_list_mentions_request": true,
+    "planned_list_content": "**Planned features** \u2014 requests with 10 or more votes.\n\n- <#1586790299995213914> \u2014 OPS CONTROL round3 live test (10 votes)\n\nThe bot keeps this list updated. Staff move a request with `/feature status`.",
+    "shipped_result": {
+      "thread_id": 1586790299995213914,
+      "status": "shipped",
+      "tagged": true,
+      "pinged": 10,
+      "already_pinged": false
+    },
+    "shipped_tag_applied": true,
+    "shipped_reply_content": "<@880000000000000001> <@880000000000000002> <@880000000000000003> <@880000000000000004> <@880000000000000005> <@880000000000000006> <@880000000000000007> <@880000000000000008> <@880000000000000009> <@880000000000000010> Shipped in OPS ROOM. Note: in round3 live test",
+    "shipped_twice": {
+      "thread_id": 1586790299995213914,
+      "status": "shipped",
+      "tagged": true,
+      "pinged": 0,
+      "already_pinged": true
+    },
+    "shipped_reply_count": 1,
+    "rejected_thread_id": 1586790324427161801,
+    "rejected_result": {
+      "thread_id": 1586790324427161801,
+      "status": "rejected",
+      "tagged": true,
+      "pinged": 0
+    },
+    "rejected_tag_applied": true,
+    "rejected_replies": 1,
+    "ok": true,
+    "cleaned": true
+  },
+  "milestone": {
+    "logged_flights": 466,
+    "result": {
+      "count": 466,
+      "post": null,
+      "already": [],
+      "below": [
+        1000,
+        5000,
+        10000
+      ]
+    },
+    "general_last_message_unchanged": true,
+    "would_post": null,
+    "ok": true
+  },
+  "auto_responder": {
+    "pair_count": 21,
+    "slugs": [
+      "install-update",
+      "system-requirements",
+      "simulator-support",
+      "is-it-free",
+      "pro-cost-and-adds",
+      "packs-free-or-pro",
+      "packs-auto-download",
+      "licence-new-pc",
+      "no-fsuipc",
+      "connect-discord-app",
+      "open-a-ticket",
+      "career-start",
+      "push-to-talk",
+      "sim-not-detected",
+      "defender-warning",
+      "app-window-no-open",
+      "low-telemetry-rate",
+      "fenix-adapter-silent",
+      "chartfox-missing",
+      "cpdlc-hoppie",
+      "xplane-features"
+    ],
+    "seed_again": 0,
+    "allowed_channels": [
+      1522225570711077034,
+      1522234381157007450,
+      1532821560535027823
+    ],
+    "allowed_ok": true,
+    "matches": {
+      "install": "install-update",
+      "free": "is-it-free",
+      "fsuipc": "no-fsuipc",
+      "xplane": "simulator-support",
+      "new_pc": "licence-new-pc"
+    },
+    "auto_flow": {
+      "first": "install-update",
+      "cooldown_blocked": true,
+      "staff_ignored": true,
+      "after_cooldown": "is-it-free",
+      "reply_has_link": true
+    },
+    "ok": true
+  },
+  "quick_replies": {
+    "keys": [
+      "install",
+      "licence",
+      "pro",
+      "vatsim",
+      "xplane"
+    ],
+    "answers": {
+      "install": {
+        "text": "Download the OPS ROOM installer (or portable ZIP) from the downloads page and run it. On first run choose App window, Browser or Notification area (tray), then open OPS ROOM and set SimBrief and VATSIM in Settings. To update, install the newest version from the same page.",
+        "link": "https://opsroom.live/getting-started"
+      },
+      "vatsim": {
+        "text": "In OPS ROOM open Settings, set ACTIVE NETWORK to VATSIM and enter your VATSIM CID (and password where shown). Then load your SimBrief OFP and start the flight; VATSIM is optional.",
+        "link": "https://opsroom.live/documentation"
+      },
+      "xplane": {
+        "text": "Pick X-Plane 12 in Settings \u203a Simulator, load a flight and allow local traffic in the X-Plane Network settings. Use X-Plane 12.1.1 or later; no FSUIPC or XPUIPC is needed.",
+        "link": "https://opsroom.live/faq"
+      },
+      "pro": {
+        "text": "Pro is \u20ac24.99 once, no subscription, and works on up to 6 PCs. It adds cloud neural voices, all 146 airline announcement packs and backgrounds, the pilot career and the cloud logbook; the core app stays free.",
+        "link": "https://opsroom.live/pro"
+      },
+      "licence": {
+        "text": "Open Licence & Pro in OPS ROOM, paste your key and press ACTIVATE. To move Pro to a new PC, press DEACTIVATE THIS PC on the old PC first, then activate the key on the new one.",
+        "link": "https://opsroom.live/pro"
+      }
+    },
+    "shape_ok": true,
+    "ok": true
+  },
+  "ok": true
+}

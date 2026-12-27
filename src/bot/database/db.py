@@ -496,6 +496,64 @@ CREATE TABLE IF NOT EXISTS photo_settings (
     value  TEXT
 );
 
+-- Round 3: feature request voting. One row per feedback forum thread.
+CREATE TABLE IF NOT EXISTS feature_requests (
+    thread_id      INTEGER PRIMARY KEY,
+    message_id     INTEGER,
+    title          TEXT,
+    author_id      INTEGER,
+    status         TEXT    NOT NULL DEFAULT 'open',  -- open | planned | shipped | rejected
+    votes          INTEGER NOT NULL DEFAULT 0,
+    planned_at     TEXT,
+    threshold_noted INTEGER NOT NULL DEFAULT 0,
+    shipped_pinged INTEGER NOT NULL DEFAULT 0,
+    created_at     TEXT    NOT NULL,
+    updated_at     TEXT
+);
+
+-- Round 3: who voted on a feature request (for the one-time Shipped ping).
+CREATE TABLE IF NOT EXISTS feature_votes (
+    thread_id  INTEGER NOT NULL,
+    user_id    INTEGER NOT NULL,
+    voted_at   TEXT    NOT NULL,
+    PRIMARY KEY (thread_id, user_id)
+);
+
+-- Round 3: small key/value store (planned list message id).
+CREATE TABLE IF NOT EXISTS feature_settings (
+    key    TEXT PRIMARY KEY,
+    value  TEXT
+);
+
+-- Round 3: bug fix closure. One row per bug that was pinged as fixed.
+-- The primary key on bug_id makes the ping impossible to repeat.
+CREATE TABLE IF NOT EXISTS bug_fix_notices (
+    bug_id      INTEGER PRIMARY KEY,
+    thread_id   INTEGER,
+    version     TEXT NOT NULL,
+    notified_at TEXT NOT NULL
+);
+
+-- Round 3: community flight milestones (posted once per threshold).
+CREATE TABLE IF NOT EXISTS community_milestones (
+    threshold    INTEGER PRIMARY KEY,
+    posted_at    TEXT NOT NULL,
+    message_id   INTEGER,
+    flight_count INTEGER
+);
+
+-- Round 3: auto-responder pairs (triggers stored as a JSON array).
+CREATE TABLE IF NOT EXISTS auto_responses (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug       TEXT NOT NULL UNIQUE,
+    triggers   TEXT NOT NULL,
+    answer     TEXT NOT NULL,
+    link       TEXT NOT NULL,
+    enabled    INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL,
+    updated_at TEXT
+);
+
 """
 
 

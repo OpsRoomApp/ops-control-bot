@@ -166,6 +166,20 @@ def _build_embed(version: str, notes: str, github_url: str, download_url: str) -
     return embed
 
 
+class _ReleaseLinkView(discord.ui.View):
+    """One link button under each release auto-post: the download page."""
+
+    def __init__(self) -> None:
+        super().__init__(timeout=None)
+        self.add_item(
+            discord.ui.Button(
+                label="Download / Update",
+                style=discord.ButtonStyle.link,
+                url=DOWNLOADS_URL,
+            )
+        )
+
+
 def _find_pro_role(guild: Any) -> Any | None:
     if guild is None:
         return None
@@ -239,7 +253,7 @@ async def check_and_announce(bot: Any) -> dict[str, Any]:
 
     embed = _build_embed(version, notes, github_url, download_url)
     try:
-        msg = await channel.send(embed=embed)
+        msg = await channel.send(embed=embed, view=_ReleaseLinkView())
     except Exception as exc:
         await _release_claim(version)
         logger.exception("Release auto-post: send failed for v%s", version)
@@ -248,5 +262,19 @@ async def check_and_announce(bot: Any) -> dict[str, Any]:
     await _save_message(version, channel_id, int(getattr(msg, "id", 0) or 0))
     logger.info("Release auto-post: v%s posted in #%s", version, getattr(channel, "name", channel_id))
 
+    # Reply once to each bug tagged Fixed in the bug forum for this release.
+    notified: list[int] = []
+    try:
+        from bot.services.bug_fixes import notify_fixed_bugs
+
+        notified = await notify_fixed_bugs(bot, version)
+    except Exception:
+        logger.exception("Release auto-post: bug fix closure failed (release post kept)")
+
     await _ping_pro(bot, embed, version)
-    return {"posted": True, "version": version, "message_id": int(getattr(msg, "id", 0) or 0)}
+    return {
+        "posted": True,
+        "version": version,
+        "message_id": int(getattr(msg, "id", 0) or 0),
+        "bugs_notified": notified,
+    }

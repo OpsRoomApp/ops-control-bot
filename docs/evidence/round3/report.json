@@ -1,0 +1,166 @@
+{
+  "ok": true,
+  "failures": [],
+  "bugs_forum": {
+    "tags": [
+      [
+        "1586787086806163749",
+        "Open"
+      ],
+      [
+        "1522235889420599377",
+        "Confirmed"
+      ],
+      [
+        "1586787086806163750",
+        "Fixed"
+      ],
+      [
+        "1586787086806163751",
+        "Duplicate"
+      ]
+    ],
+    "topic": "Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected.",
+    "template": "Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected."
+  },
+  "beta_old_channel": {
+    "id": "1522235025712742471",
+    "type": 0,
+    "parent_id": "1522223597282922657",
+    "topic": "Feedback from public beta testers.",
+    "last_message_id": null,
+    "message_count_seen": 0,
+    "oldest_seen_id": null
+  },
+  "beta_new_forum": {
+    "id": "1586787088295010370",
+    "name": "beta-feedback-forum",
+    "type": 15,
+    "parent_id": "1522223597282922657",
+    "tags": [
+      [
+        "1586787088295010371",
+        "MSFS 2020"
+      ],
+      [
+        "1586787088295010372",
+        "MSFS 2024"
+      ],
+      [
+        "1586787088295010373",
+        "X-Plane 12"
+      ]
+    ]
+  },
+  "feedback_tags": [
+    [
+      "1522236189371928667",
+      "Under Review"
+    ],
+    [
+      "1522236206514044928",
+      "Planned"
+    ],
+    [
+      "1522236265196421240",
+      "Shipped"
+    ],
+    [
+      "1522236234691379221",
+      "Rejected"
+    ]
+  ],
+  "planned_channel": {
+    "id": "1586787091650445362",
+    "name": "planned-features",
+    "parent_id": "1522222893902336193"
+  },
+  "chooser": {
+    "message_id": "1537244010836394055",
+    "labels": [
+      "MSFS 2020",
+      "MSFS 2024",
+      "VATSIM Pilot",
+      "OBS Tools",
+      "Camera and Charts",
+      "Performance",
+      "Ground Control",
+      "VATSIM FIDS",
+      "Briefing",
+      "Dispatch",
+      "Live Map"
+    ],
+    "custom_ids": [
+      "role:id:1522242332051902495",
+      "role:id:1522242451816054814",
+      "role:id:1522243082488385556",
+      "role:id:1522335128137891892",
+      "role:id:1522334893349015752",
+      "role:id:1522334774746812558",
+      "role:id:1522334694484738130",
+      "role:id:1522333870526169221",
+      "role:id:1522333693014839296",
+      "role:id:1522243311417426045",
+      "role:id:1522335332140454069"
+    ],
+    "content": ""
+  },
+  "guide": {
+    "admin_original": {
+      "thread_id": "1535274956907089981",
+      "message_id": "1535274956907089981",
+      "archived": true,
+      "pinned": false,
+      "content": "**1.** Download the OPS ROOM Windows installer from the public release page.\n\n**2.** Launch the application (OPS ROOM.exe); the desktop host opens in your default browser.\n\n**3.** On first run, set your SimBrief Pilot ID and your VATSIM callsign in Settings.\n\n**4.** For the best experience if needed also enter you Hoppie Code and your Announcements folder path.",
+      "edit_blocked": "Discord API 403 Cannot edit a message authored by another user"
+    },
+    "new_updated_post": {
+      "thread_id": "1586787264288129105",
+      "message_id": "1586787264288129105",
+      "name": "Installation (Updated 27 December 2026)",
+      "archived": false,
+      "pinned": true,
+      "content": "**1.** Download the OPS ROOM Windows installer from the downloads page: https://opsroom.live/downloads (a portable ZIP is there too if you cannot run an installer).\n\n**2.** Run the installer and open OPS ROOM. On first run, choose how OPS ROOM starts: **App window** (Recommended), **Browser**, or **Notification area (tray)**, then press **SAVE AND CONTINUE** and **OPEN OPS ROOM**. **Start OPS ROOM with the simulator** is optional and MSFS 2024 only; it starts OPS ROOM in the tray and adds one entry to EXE.xml. You can change both later in Settings \u203a Startup & windows.\n\n**3.** In **Settings**, set your SimBrief Pilot ID or username and your VATSIM CID, and add your Hoppie logon code for CPDLC. For ChartFox charts, open Briefing \u203a Charts and press CONNECT.\n\n**4.** For the best experience also set your Announcements folder path, and check your simulator in Settings \u203a Simulator (MSFS 2020, MSFS 2024, or X-Plane 12 12.1.1 or later). For X-Plane 12, load a flight and allow local traffic in the X-Plane Network settings. No FSUIPC is needed for X-Plane 12.\n\n**5.** OPS ROOM is free. **Pro** is optional: a one-time \u20ac24.99 licence for up to 6 PCs. In OPS ROOM open **Licence & Pro**, paste your key and press **ACTIVATE**. To move Pro to a new PC, press **DEACTIVATE THIS PC** on the old PC first, then activate the key on the new one.\n\n**6.** Airline announcement packs download by themselves when your SimBrief airline matches, and update without a new installer. Default announcements are free; Pro packs need an active Pro licence. Start the simulator and load a flight; OPS ROOM connects on its own.\n\n**7.** Updates: OPS ROOM checks opsroom.live for new versions on startup and shows a notification; use the in-app updater or download the newest installer from https://opsroom.live/downloads.\n\n**Guide by trashimgame.** Updated 27 December 2026."
+    },
+    "old_content": "**1.** Download the OPS ROOM Windows installer from the public release page.\n\n**2.** Launch the application (OPS ROOM.exe); the desktop host opens in your default browser.\n\n**3.** On first run, set your SimBrief Pilot ID and your VATSIM callsign in Settings.\n\n**4.** For the best experience if needed also enter you Hoppie Code and your Announcements folder path.",
+    "new_content": "**1.** Download the OPS ROOM Windows installer from the downloads page: https://opsroom.live/downloads (a portable ZIP is there too if you cannot run an installer).\n\n**2.** Run the installer and open OPS ROOM. On first run, choose how OPS ROOM starts: **App window** (Recommended), **Browser**, or **Notification area (tray)**, then press **SAVE AND CONTINUE** and **OPEN OPS ROOM**. **Start OPS ROOM with the simulator** is optional and MSFS 2024 only; it starts OPS ROOM in the tray and adds one entry to EXE.xml. You can change both later in Settings \u203a Startup & windows.\n\n**3.** In **Settings**, set your SimBrief Pilot ID or username and your VATSIM CID, and add your Hoppie logon code for CPDLC. For ChartFox charts, open Briefing \u203a Charts and press CONNECT.\n\n**4.** For the best experience also set your Announcements folder path, and check your simulator in Settings \u203a Simulator (MSFS 2020, MSFS 2024, or X-Plane 12 12.1.1 or later). For X-Plane 12, load a flight and allow local traffic in the X-Plane Network settings. No FSUIPC is needed for X-Plane 12.\n\n**5.** OPS ROOM is free. **Pro** is optional: a one-time \u20ac24.99 licence for up to 6 PCs. In OPS ROOM open **Licence & Pro**, paste your key and press **ACTIVATE**. To move Pro to a new PC, press **DEACTIVATE THIS PC** on the old PC first, then activate the key on the new one.\n\n**6.** Airline announcement packs download by themselves when your SimBrief airline matches, and update without a new installer. Default announcements are free; Pro packs need an active Pro licence. Start the simulator and load a flight; OPS ROOM connects on its own.\n\n**7.** Updates: OPS ROOM checks opsroom.live for new versions on startup and shows a notification; use the in-app updater or download the newest installer from https://opsroom.live/downloads.\n\n**Guide by trashimgame.** Updated 27 December 2026."
+  },
+  "untouched": {
+    "vatsim_events_last_message": {
+      "before": "1586788551276892321",
+      "after": "1586788551276892321"
+    },
+    "general_last_message": {
+      "before": "1585392215549546516",
+      "after": "1585392215549546516"
+    },
+    "beta_feedback_last_message": {
+      "before": null,
+      "after": null
+    }
+  },
+  "channel_count": {
+    "before": 49,
+    "after": 51,
+    "new": [
+      "planned-features",
+      "beta-feedback-forum"
+    ]
+  },
+  "role_count": {
+    "before": 34,
+    "after": 34
+  },
+  "category_names": [
+    "00 | RECEPTION",
+    "01 | PUBLIC OPS FLOOR",
+    "02 | PRO",
+    "03 | SUPPORT DESK",
+    "04 | PUBLIC BETA",
+    "05 | LIVE OPERATIONS",
+    "VOICE | OPERATIONS",
+    "06 | CREW AREA",
+    "07 | TICKETS AND SUPPORT",
+    "99 | ARCHIVE"
+  ]
+}

@@ -223,6 +223,13 @@ class ReleasesCog(commands.Cog):
 
         await self._announce_release(newest)
         await self._set_last_announced(version)
+        # Round 3: reply once to each bug tagged Fixed for this release.
+        try:
+            from bot.services.bug_fixes import notify_fixed_bugs
+
+            await notify_fixed_bugs(self.bot, version)
+        except Exception:
+            logger.exception("Bug fix closure failed for v%s (release notes kept)", version)
 
     async def _announce_release(self, release: dict[str, Any]) -> None:
         """Post the release note and download links as the bot itself."""

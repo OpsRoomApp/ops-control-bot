@@ -111,7 +111,6 @@ CHOOSE_ROLES_BUTTONS = [
     (1522242332051902495, "MSFS 2020"),
     (1522242451816054814, "MSFS 2024"),
     (1522243082488385556, "VATSIM Pilot"),
-    (1522243190709682266, "Streamer"),
     (1522335128137891892, "OBS Tools"),
     (1522334893349015752, "Camera and Charts"),
     (1522334774746812558, "Performance"),
@@ -398,7 +397,7 @@ def cmd_chooser(args: argparse.Namespace) -> None:
                 "description": (
                     "Click a button to add a role. Click it again to remove it.\n\n"
                     "**Simulators:** MSFS 2020 | MSFS 2024\n"
-                    "**Role labels:** VATSIM Pilot, Streamer, OBS Tools, Camera and Charts, "
+                    "**Role labels:** VATSIM Pilot, OBS Tools, Camera and Charts, "
                     "Performance, Ground Control, VATSIM FIDS, Briefing, Dispatch, Live Map"
                 ),
                 "color": 0x6366F1,

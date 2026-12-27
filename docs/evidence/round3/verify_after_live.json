@@ -1,0 +1,4214 @@
+{
+  "captured_at": "2026-12-27T17:07:52Z",
+  "guild": {
+    "id": "1522060678113001473",
+    "name": "OPS ROOM | Operations Centre"
+  },
+  "roles": [
+    {
+      "id": "1522060678113001473",
+      "name": "@everyone",
+      "position": 0,
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "422218975743041"
+    },
+    {
+      "id": "1522335332140454069",
+      "name": "Live Map",
+      "position": 1,
+      "color": 11812157,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1586740511526359091",
+      "name": "Pro",
+      "position": 1,
+      "color": 15250506,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1586775033559257159",
+      "name": "Now Flying",
+      "position": 1,
+      "color": 2278750,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1586775040102244493",
+      "name": "Butter",
+      "position": 1,
+      "color": 16436245,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1586775041352138867",
+      "name": "Photographer of the Week",
+      "position": 1,
+      "color": 15485081,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522335128137891892",
+      "name": "OBS Tools",
+      "position": 2,
+      "color": 12415769,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522334893349015752",
+      "name": "Camera and Charts",
+      "position": 3,
+      "color": 6408541,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522334774746812558",
+      "name": "Performance",
+      "position": 4,
+      "color": 8934011,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522334694484738130",
+      "name": "Ground Control",
+      "position": 5,
+      "color": 5675425,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522333870526169221",
+      "name": "VATSIM FIDS",
+      "position": 6,
+      "color": 5262626,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522333693014839296",
+      "name": "Briefing",
+      "position": 7,
+      "color": 7716481,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522243311417426045",
+      "name": "Dispatch",
+      "position": 8,
+      "color": 1752220,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1532761035302502460",
+      "name": "-------------",
+      "position": 9,
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522243190709682266",
+      "name": "Streamer",
+      "position": 10,
+      "color": 8917034,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522243082488385556",
+      "name": "VATSIM Pilot",
+      "position": 11,
+      "color": 4804041,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522242451816054814",
+      "name": "MSFS 2024",
+      "position": 12,
+      "color": 20141,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522242332051902495",
+      "name": "MSFS 2020",
+      "position": 13,
+      "color": 7642109,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1532760785137303663",
+      "name": "-------------",
+      "position": 14,
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1532769094011588850",
+      "name": "Member",
+      "position": 15,
+      "color": 7504859,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "315716865089"
+    },
+    {
+      "id": "1522240839806488586",
+      "name": "Contributor",
+      "position": 16,
+      "color": 2031360,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "2147483648"
+    },
+    {
+      "id": "1522240651368992918",
+      "name": "Public Beta",
+      "position": 17,
+      "color": 5410816,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "2147483648"
+    },
+    {
+      "id": "1522240748420989169",
+      "name": "Verified Tester",
+      "position": 18,
+      "color": 10379360,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "2147483648"
+    },
+    {
+      "id": "1532761317876961400",
+      "name": "Server Booster",
+      "position": 19,
+      "color": 16023551,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": "1588629049806401"
+    },
+    {
+      "id": "1522241111798841486",
+      "name": "Supporter",
+      "position": 20,
+      "color": 15277667,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "2147483648"
+    },
+    {
+      "id": "1522240977979576351",
+      "name": "Content Creator",
+      "position": 21,
+      "color": 16711680,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "2147483648"
+    },
+    {
+      "id": "1532760666233110749",
+      "name": "-------------",
+      "position": 22,
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "0"
+    },
+    {
+      "id": "1522239775099322459",
+      "name": "Support Dispatch",
+      "position": 23,
+      "color": 5889364,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": "1964984241409"
+    },
+    {
+      "id": "1522239890597740544",
+      "name": "Moderator",
+      "position": 24,
+      "color": 54527,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": "7628028548343175"
+    },
+    {
+      "id": "1522240043685646348",
+      "name": "Beta Coordinator",
+      "position": 25,
+      "color": 8396628,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": "18466246610241"
+    },
+    {
+      "id": "1522239714164478033",
+      "name": "Developer",
+      "position": 26,
+      "color": 7799300,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "7618428059109697"
+    },
+    {
+      "id": "1522239628298424430",
+      "name": "System Admin",
+      "position": 27,
+      "color": 15844367,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "7627723672514007"
+    },
+    {
+      "id": "1532786008926589008",
+      "name": "OPS CONTROL",
+      "position": 28,
+      "color": 0,
+      "hoist": true,
+      "mentionable": true,
+      "managed": true,
+      "permissions": "8545400010046719"
+    },
+    {
+      "id": "1522236548005892196",
+      "name": "Operations Director",
+      "position": 29,
+      "color": 10181046,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": "8864262743130111"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1522060679106920519",
+      "name": "00 | RECEPTION",
+      "position": 0,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 66624,
+          "deny": 6755794578106368,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522239714164478033",
+          "type": 0,
+          "allow": 0,
+          "deny": 10240,
+          "name": "Developer"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 0,
+          "deny": 2048,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 0,
+          "deny": 2048,
+          "name": "Moderator"
+        },
+        {
+          "id": "1522240043685646348",
+          "type": 0,
+          "allow": 0,
+          "deny": 2048,
+          "name": "Beta Coordinator"
+        },
+        {
+          "id": "1532786008926589008",
+          "type": 0,
+          "allow": 274877910016,
+          "deny": 0,
+          "name": "OPS CONTROL"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1536709558704283800",
+          "name": "decoy-ops",
+          "type": 0,
+          "position": 0,
+          "parent_id": "1522060679106920519",
+          "topic": "Bait channel for scammers. Any message here gets a timeout.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 6755932017388608,
+              "deny": 0,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1522222613991260403",
+          "name": "arrivals",
+          "type": 0,
+          "position": 1,
+          "parent_id": "1522060679106920519",
+          "topic": "Welcome posts for new members.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1522225386719809718",
+          "name": "rules",
+          "type": 0,
+          "position": 2,
+          "parent_id": "1522060679106920519",
+          "topic": "Server rules and how to appeal.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1522225431242080377",
+          "name": "announcements",
+          "type": 5,
+          "position": 3,
+          "parent_id": "1522060679106920519",
+          "topic": "Official OPS ROOM announcements.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 3072,
+              "deny": 131072,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1522225534514499724",
+          "name": "downloads",
+          "type": 0,
+          "position": 4,
+          "parent_id": "1522060679106920519",
+          "topic": "OPS ROOM download links.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1522225470089855146",
+          "name": "release-notes",
+          "type": 0,
+          "position": 5,
+          "parent_id": "1522060679106920519",
+          "topic": "Release notes for each OPS ROOM version.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1538901155583889488",
+          "name": "roadmap",
+          "type": 0,
+          "position": 6,
+          "parent_id": "1522060679106920519",
+          "topic": "What is in progress and what comes next.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1538004661741822023",
+          "name": "resources",
+          "type": 0,
+          "position": 7,
+          "parent_id": "1522060679106920519",
+          "topic": "Guides, links and useful resources.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 134144,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1532758789223219282",
+          "name": "choose-roles",
+          "type": 0,
+          "position": 8,
+          "parent_id": "1522060679106920519",
+          "topic": "Pick your simulator and role labels here.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1536723890259099839",
+          "name": "verification",
+          "type": 0,
+          "position": 9,
+          "parent_id": "1522060679106920519",
+          "topic": "Click Verify Me to unlock the server.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 66624,
+              "deny": 6755794578106368,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 0,
+              "deny": 10240,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1522222802944393449",
+      "name": "01 | PUBLIC OPS FLOOR",
+      "position": 1,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 0,
+          "deny": 1024,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Moderator"
+        },
+        {
+          "id": "1522240043685646348",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Beta Coordinator"
+        },
+        {
+          "id": "1522240651368992918",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Public Beta"
+        },
+        {
+          "id": "1522240748420989169",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Verified Tester"
+        },
+        {
+          "id": "1522240839806488586",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Contributor"
+        },
+        {
+          "id": "1522240977979576351",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Content Creator"
+        },
+        {
+          "id": "1522241111798841486",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Supporter"
+        },
+        {
+          "id": "1532761317876961400",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Server Booster"
+        },
+        {
+          "id": "1532769094011588850",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Member"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1522225570711077034",
+          "name": "general",
+          "type": 0,
+          "position": 0,
+          "parent_id": "1522222802944393449",
+          "topic": "General chat about OPS ROOM and flight sim.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 0,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1082368,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522225608468463627",
+          "name": "msfs-chat",
+          "type": 0,
+          "position": 1,
+          "parent_id": "1522222802944393449",
+          "topic": "Chat about Microsoft Flight Simulator.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1586775026944974902",
+          "name": "xplane-chat",
+          "type": 0,
+          "position": 2,
+          "parent_id": "1522222802944393449",
+          "topic": "X-Plane 12 talk: setups, addons and support.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522225708892688506",
+          "name": "vatsim-ops",
+          "type": 0,
+          "position": 3,
+          "parent_id": "1522222802944393449",
+          "topic": "VATSIM flights, events and online ATC talk.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522225757806526585",
+          "name": "screenshots-and-setups",
+          "type": 0,
+          "position": 4,
+          "parent_id": "1522222802944393449",
+          "topic": "Share screenshots and your simulator setup.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1082432,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1082432,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1082432,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1082432,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1082432,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522225823053119559",
+          "name": "videos-and-streams",
+          "type": 0,
+          "position": 5,
+          "parent_id": "1522222802944393449",
+          "topic": "Share clips and streams. No spam.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1586775030325313773",
+          "name": "photo-of-the-week",
+          "type": 0,
+          "position": 6,
+          "parent_id": "1522222802944393449",
+          "topic": "One screenshot per member each week. Voting opens Monday.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1586763606933111004",
+      "name": "02 | PRO",
+      "position": 2,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 0,
+          "deny": 1024,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522236548005892196",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Operations Director"
+        },
+        {
+          "id": "1522239628298424430",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "System Admin"
+        },
+        {
+          "id": "1522239714164478033",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Developer"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Moderator"
+        },
+        {
+          "id": "1522240043685646348",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Beta Coordinator"
+        },
+        {
+          "id": "1532786008926589008",
+          "type": 0,
+          "allow": 274877910016,
+          "deny": 0,
+          "name": "OPS CONTROL"
+        },
+        {
+          "id": "1586740511526359091",
+          "type": 0,
+          "allow": 309237746752,
+          "deny": 0,
+          "name": "Pro"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1586740512872857680",
+          "name": "pro",
+          "type": 0,
+          "position": 0,
+          "parent_id": "1586763606933111004",
+          "topic": "Pro announcements, release notes and chat.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Operations Director"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            },
+            {
+              "id": "1586740511526359091",
+              "type": 0,
+              "allow": 309237746752,
+              "deny": 0,
+              "name": "Pro"
+            }
+          ]
+        },
+        {
+          "id": "1586763609424269417",
+          "name": "pro-support",
+          "type": 0,
+          "position": 1,
+          "parent_id": "1586763606933111004",
+          "topic": "Quick help for Pro members. Ask here and staff will reply.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Operations Director"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            },
+            {
+              "id": "1586740511526359091",
+              "type": 0,
+              "allow": 309237746752,
+              "deny": 0,
+              "name": "Pro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1522222893902336193",
+      "name": "03 | SUPPORT DESK",
+      "position": 3,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 0,
+          "deny": 1024,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522239714164478033",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Developer"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 17181035520,
+          "deny": 0,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Moderator"
+        },
+        {
+          "id": "1522240043685646348",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Beta Coordinator"
+        },
+        {
+          "id": "1522240651368992918",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Public Beta"
+        },
+        {
+          "id": "1522240748420989169",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Verified Tester"
+        },
+        {
+          "id": "1522240839806488586",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Contributor"
+        },
+        {
+          "id": "1522240977979576351",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Content Creator"
+        },
+        {
+          "id": "1522241111798841486",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Supporter"
+        },
+        {
+          "id": "1532769094011588850",
+          "type": 0,
+          "allow": 1024,
+          "deny": 0,
+          "name": "Member"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1522225886282121447",
+          "name": "submit-ticket",
+          "type": 0,
+          "position": 15,
+          "parent_id": "1522222893902336193",
+          "topic": "Open a support ticket with the buttons below.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 3072,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 2048,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 17181035520,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1051648,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 2048,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 2048,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 2048,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 2048,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 2048,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 2048,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1532821560535027823",
+          "name": "support-general",
+          "type": 0,
+          "position": 16,
+          "parent_id": "1522222893902336193",
+          "topic": "Ask quick support questions here.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 17181035520,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 33792,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522225913847353484",
+          "name": "known-issues",
+          "type": 0,
+          "position": 17,
+          "parent_id": "1522222893902336193",
+          "topic": "Known issues and current workarounds.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 17181035520,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522234381157007450",
+          "name": "installation-help",
+          "type": 15,
+          "position": 18,
+          "parent_id": "1522222893902336193",
+          "topic": "Help with installing and updating OPS ROOM.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 17181035520,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522234516922433661",
+          "name": "feedback-and-feature-requests",
+          "type": 15,
+          "position": 19,
+          "parent_id": "1522222893902336193",
+          "topic": "Share feedback and suggest new features.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 17181035520,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522234428515156028",
+          "name": "bugs",
+          "type": 15,
+          "position": 20,
+          "parent_id": "1522222893902336193",
+          "topic": "Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 17181035520,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1586787091650445362",
+          "name": "planned-features",
+          "type": 0,
+          "position": 40,
+          "parent_id": "1522222893902336193",
+          "topic": "Feature requests that reached 10 votes. The bot keeps this list updated.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 17181035520,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1522223597282922657",
+      "name": "04 | PUBLIC BETA",
+      "position": 4,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 0,
+          "deny": 1024,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522239714164478033",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Developer"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Moderator"
+        },
+        {
+          "id": "1522240043685646348",
+          "type": 0,
+          "allow": 6773017398027264,
+          "deny": 0,
+          "name": "Beta Coordinator"
+        },
+        {
+          "id": "1522240651368992918",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Public Beta"
+        },
+        {
+          "id": "1522240748420989169",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Verified Tester"
+        },
+        {
+          "id": "1522240839806488586",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Contributor"
+        },
+        {
+          "id": "1522240977979576351",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Content Creator"
+        },
+        {
+          "id": "1522241111798841486",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Supporter"
+        },
+        {
+          "id": "1532769094011588850",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Member"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1522234994775294143",
+          "name": "beta-notams",
+          "type": 0,
+          "position": 22,
+          "parent_id": "1522223597282922657",
+          "topic": "Notices for public beta testers.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 6773017398027264,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522235025712742471",
+          "name": "beta-feedback",
+          "type": 0,
+          "position": 23,
+          "parent_id": "1522223597282922657",
+          "topic": "Feedback from public beta testers.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 6773017398027264,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522235073787859156",
+          "name": "test-reports",
+          "type": 0,
+          "position": 24,
+          "parent_id": "1522223597282922657",
+          "topic": "Test results and reports from the beta.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 6773017398027264,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522235254587261119",
+          "name": "update-discussion",
+          "type": 0,
+          "position": 25,
+          "parent_id": "1522223597282922657",
+          "topic": "Talk about the latest beta updates.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 6773017398027264,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1522235203182002217",
+          "name": "compatibility-reports",
+          "type": 15,
+          "position": 26,
+          "parent_id": "1522223597282922657",
+          "topic": "Report what works and what breaks with sims and addons.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 6773017398027264,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1586787088295010370",
+          "name": "beta-feedback-forum",
+          "type": 15,
+          "position": 27,
+          "parent_id": "1522223597282922657",
+          "topic": "Beta feedback by simulator. New post for each report; tag your simulator. Older posts stay in #beta-feedback.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 6773017398027264,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Member"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1522223687716175942",
+      "name": "05 | LIVE OPERATIONS",
+      "position": 5,
+      "overwrites": [],
+      "channels": [
+        {
+          "id": "1522235406819786782",
+          "name": "atis-metar-notams",
+          "type": 0,
+          "position": 27,
+          "parent_id": "1522223687716175942",
+          "topic": "Live ATIS, METAR and NOTAM posts.",
+          "overwrites": []
+        },
+        {
+          "id": "1533396716873842868",
+          "name": "vatsim-events",
+          "type": 0,
+          "position": 28,
+          "parent_id": "1522223687716175942",
+          "topic": "VATSIM events posted by the bot.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 377957124096,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522240651368992918",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Public Beta"
+            },
+            {
+              "id": "1522240748420989169",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Verified Tester"
+            },
+            {
+              "id": "1522240839806488586",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Contributor"
+            },
+            {
+              "id": "1522240977979576351",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Content Creator"
+            },
+            {
+              "id": "1522241111798841486",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Supporter"
+            },
+            {
+              "id": "1532761317876961400",
+              "type": 0,
+              "allow": 0,
+              "deny": 2048,
+              "name": "Server Booster"
+            },
+            {
+              "id": "1532769094011588850",
+              "type": 0,
+              "allow": 0,
+              "deny": 377957173248,
+              "name": "Member"
+            }
+          ]
+        },
+        {
+          "id": "1533447716359639131",
+          "name": "live-ops",
+          "type": 0,
+          "position": 29,
+          "parent_id": "1522223687716175942",
+          "topic": "Takeoff and landing posts from the community.",
+          "overwrites": []
+        }
+      ]
+    },
+    {
+      "id": "1522060679106920520",
+      "name": "VOICE | OPERATIONS",
+      "position": 6,
+      "overwrites": [],
+      "channels": [
+        {
+          "id": "1522060679106920522",
+          "name": "Dispatch Desk",
+          "type": 2,
+          "position": 0,
+          "parent_id": "1522060679106920520",
+          "topic": null,
+          "overwrites": []
+        },
+        {
+          "id": "1522224068731080745",
+          "name": "Ramp Control",
+          "type": 2,
+          "position": 1,
+          "parent_id": "1522060679106920520",
+          "topic": null,
+          "overwrites": []
+        },
+        {
+          "id": "1522224140071731303",
+          "name": "Briefing Room",
+          "type": 2,
+          "position": 2,
+          "parent_id": "1522060679106920520",
+          "topic": null,
+          "overwrites": []
+        },
+        {
+          "id": "1522224184615370953",
+          "name": "Quiet Cockpit",
+          "type": 2,
+          "position": 3,
+          "parent_id": "1522060679106920520",
+          "topic": null,
+          "overwrites": []
+        }
+      ]
+    },
+    {
+      "id": "1522223768787746928",
+      "name": "06 | CREW AREA",
+      "position": 7,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 0,
+          "deny": 1024,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522239628298424430",
+          "type": 0,
+          "allow": 1024,
+          "deny": 0,
+          "name": "System Admin"
+        },
+        {
+          "id": "1522239714164478033",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Developer"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Moderator"
+        },
+        {
+          "id": "1522240043685646348",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Beta Coordinator"
+        },
+        {
+          "id": "689215496910143623",
+          "type": 1,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "member:689215496910143623"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1522235575090806784",
+          "name": "staff-briefing",
+          "type": 0,
+          "position": 33,
+          "parent_id": "1522223768787746928",
+          "topic": "Notes and tasks for staff.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "689215496910143623",
+              "type": 1,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "member:689215496910143623"
+            }
+          ]
+        },
+        {
+          "id": "1522235620397678632",
+          "name": "moderation-log",
+          "type": 0,
+          "position": 34,
+          "parent_id": "1522223768787746928",
+          "topic": "Moderation actions and automod warnings.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "689215496910143623",
+              "type": 1,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "member:689215496910143623"
+            }
+          ]
+        },
+        {
+          "id": "1522235736479502456",
+          "name": "release-planning",
+          "type": 0,
+          "position": 37,
+          "parent_id": "1522223768787746928",
+          "topic": "Planning and discussion for the next release.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "689215496910143623",
+              "type": 1,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "member:689215496910143623"
+            }
+          ]
+        },
+        {
+          "id": "1532756714468675584",
+          "name": "moderator-only",
+          "type": 0,
+          "position": 38,
+          "parent_id": "1522223768787746928",
+          "topic": "Staff-only moderation notes and alerts.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "689215496910143623",
+              "type": 1,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "member:689215496910143623"
+            }
+          ]
+        },
+        {
+          "id": "1532821757181034568",
+          "name": "logs",
+          "type": 0,
+          "position": 39,
+          "parent_id": "1522223768787746928",
+          "topic": "Bot logs: starts, stops, joins and leaves.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1024,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "689215496910143623",
+              "type": 1,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "member:689215496910143623"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1532835008186683463",
+      "name": "07 | TICKETS AND SUPPORT",
+      "position": 8,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 0,
+          "deny": 1024,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522239628298424430",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "System Admin"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Moderator"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1532835195844038666",
+          "name": "tickets",
+          "type": 0,
+          "position": 30,
+          "parent_id": "1532835008186683463",
+          "topic": "Transcripts of closed support tickets.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1586769463402041386",
+      "name": "99 | ARCHIVE",
+      "position": 9,
+      "overwrites": [
+        {
+          "id": "1522060678113001473",
+          "type": 0,
+          "allow": 0,
+          "deny": 1024,
+          "name": "@everyone"
+        },
+        {
+          "id": "1522236548005892196",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Operations Director"
+        },
+        {
+          "id": "1522239628298424430",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "System Admin"
+        },
+        {
+          "id": "1522239714164478033",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Developer"
+        },
+        {
+          "id": "1522239775099322459",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Support Dispatch"
+        },
+        {
+          "id": "1522239890597740544",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Moderator"
+        },
+        {
+          "id": "1522240043685646348",
+          "type": 0,
+          "allow": 1049600,
+          "deny": 0,
+          "name": "Beta Coordinator"
+        },
+        {
+          "id": "1532786008926589008",
+          "type": 0,
+          "allow": 274877910016,
+          "deny": 0,
+          "name": "OPS CONTROL"
+        }
+      ],
+      "channels": [
+        {
+          "id": "1532859145202565220",
+          "name": "support",
+          "type": 15,
+          "position": 0,
+          "parent_id": "1586769463402041386",
+          "topic": "Archived support forum, kept for history.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Operations Director"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1532835252970586213",
+          "name": "bug-reports",
+          "type": 0,
+          "position": 1,
+          "parent_id": "1586769463402041386",
+          "topic": "Old bug report feed, kept for history.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Operations Director"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1522235656158445589",
+          "name": "support-log",
+          "type": 0,
+          "position": 2,
+          "parent_id": "1586769463402041386",
+          "topic": "Old support log, kept for history.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Operations Director"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1543820096722567218",
+          "name": "ticket-13-valor",
+          "type": 0,
+          "position": 3,
+          "parent_id": "1586769463402041386",
+          "topic": "Old support ticket channel, kept for history.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Operations Director"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        },
+        {
+          "id": "1522235694620344381",
+          "name": "tickets",
+          "type": 0,
+          "position": 4,
+          "parent_id": "1586769463402041386",
+          "topic": "Staff notes about support tickets.",
+          "overwrites": [
+            {
+              "id": "1522060678113001473",
+              "type": 0,
+              "allow": 0,
+              "deny": 1024,
+              "name": "@everyone"
+            },
+            {
+              "id": "1522236548005892196",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Operations Director"
+            },
+            {
+              "id": "1522239628298424430",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "System Admin"
+            },
+            {
+              "id": "1522239714164478033",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Developer"
+            },
+            {
+              "id": "1522239775099322459",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Support Dispatch"
+            },
+            {
+              "id": "1522239890597740544",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Moderator"
+            },
+            {
+              "id": "1522240043685646348",
+              "type": 0,
+              "allow": 1049600,
+              "deny": 0,
+              "name": "Beta Coordinator"
+            },
+            {
+              "id": "1532786008926589008",
+              "type": 0,
+              "allow": 274877910016,
+              "deny": 0,
+              "name": "OPS CONTROL"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uncategorized": [
+    {
+      "id": "1568039830376419361",
+      "name": "server-hub",
+      "type": 20,
+      "position": 0,
+      "parent_id": null,
+      "topic": null,
+      "overwrites": []
+    }
+  ],
+  "extra": {
+    "vatsim_events_last_message": "1586788551276892321",
+    "general_last_message": "1585392215549546516",
+    "bugs_forum": {
+      "id": "1522234428515156028",
+      "type": 15,
+      "topic": "Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected.",
+      "tags": [
+        [
+          "1586787086806163749",
+          "Open"
+        ],
+        [
+          "1522235889420599377",
+          "Confirmed"
+        ],
+        [
+          "1586787086806163750",
+          "Fixed"
+        ],
+        [
+          "1586787086806163751",
+          "Duplicate"
+        ]
+      ]
+    },
+    "feedback_forum": {
+      "id": "1522234516922433661",
+      "type": 15,
+      "topic": "Share feedback and suggest new features.",
+      "tags": [
+        [
+          "1522236189371928667",
+          "Under Review"
+        ],
+        [
+          "1522236206514044928",
+          "Planned"
+        ],
+        [
+          "1522236265196421240",
+          "Shipped"
+        ],
+        [
+          "1522236234691379221",
+          "Rejected"
+        ]
+      ]
+    },
+    "beta_old": {
+      "id": "1522235025712742471",
+      "type": 0,
+      "parent_id": "1522223597282922657",
+      "topic": "Feedback from public beta testers.",
+      "last_message_id": null,
+      "message_count_seen": 0,
+      "oldest_seen_id": null
+    },
+    "guide": {
+      "thread_id": "1535274956907089981",
+      "archived": true,
+      "message_id": "1535274956907089981",
+      "pinned": false,
+      "content": "**1.** Download the OPS ROOM Windows installer from the public release page.\n\n**2.** Launch the application (OPS ROOM.exe); the desktop host opens in your default browser.\n\n**3.** On first run, set your SimBrief Pilot ID and your VATSIM callsign in Settings.\n\n**4.** For the best experience if needed also enter you Hoppie Code and your Announcements folder path."
+    },
+    "chooser": {
+      "message_id": "1537244010836394055",
+      "labels": [
+        "MSFS 2020",
+        "MSFS 2024",
+        "VATSIM Pilot",
+        "OBS Tools",
+        "Camera and Charts",
+        "Performance",
+        "Ground Control",
+        "VATSIM FIDS",
+        "Briefing",
+        "Dispatch",
+        "Live Map"
+      ],
+      "custom_ids": [
+        "role:id:1522242332051902495",
+        "role:id:1522242451816054814",
+        "role:id:1522243082488385556",
+        "role:id:1522335128137891892",
+        "role:id:1522334893349015752",
+        "role:id:1522334774746812558",
+        "role:id:1522334694484738130",
+        "role:id:1522333870526169221",
+        "role:id:1522333693014839296",
+        "role:id:1522243311417426045",
+        "role:id:1522335332140454069"
+      ],
+      "content": ""
+    },
+    "install_help_active": [
+      "1586787264288129105"
+    ]
+  }
+}

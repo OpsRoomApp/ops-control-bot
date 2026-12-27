@@ -1,0 +1,159 @@
+{
+  "ok": true,
+  "failures": [],
+  "bugs_forum": {
+    "tags": [
+      [
+        "1586787086806163749",
+        "Open"
+      ],
+      [
+        "1522235889420599377",
+        "Confirmed"
+      ],
+      [
+        "1586787086806163750",
+        "Fixed"
+      ],
+      [
+        "1586787086806163751",
+        "Duplicate"
+      ]
+    ],
+    "topic": "Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected.",
+    "template": "Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected."
+  },
+  "beta_old_channel": {
+    "id": "1522235025712742471",
+    "type": 0,
+    "parent_id": "1522223597282922657",
+    "topic": "Feedback from public beta testers.",
+    "last_message_id": null,
+    "message_count_seen": 0,
+    "oldest_seen_id": null
+  },
+  "beta_new_forum": {
+    "id": "1586787088295010370",
+    "name": "beta-feedback-forum",
+    "type": 15,
+    "parent_id": "1522223597282922657",
+    "tags": [
+      [
+        "1586787088295010371",
+        "MSFS 2020"
+      ],
+      [
+        "1586787088295010372",
+        "MSFS 2024"
+      ],
+      [
+        "1586787088295010373",
+        "X-Plane 12"
+      ]
+    ]
+  },
+  "feedback_tags": [
+    [
+      "1522236189371928667",
+      "Under Review"
+    ],
+    [
+      "1522236206514044928",
+      "Planned"
+    ],
+    [
+      "1522236265196421240",
+      "Shipped"
+    ],
+    [
+      "1522236234691379221",
+      "Rejected"
+    ]
+  ],
+  "planned_channel": {
+    "id": "1586787091650445362",
+    "name": "planned-features",
+    "parent_id": "1522222893902336193"
+  },
+  "chooser": {
+    "message_id": "1537244010836394055",
+    "labels": [
+      "MSFS 2020",
+      "MSFS 2024",
+      "VATSIM Pilot",
+      "OBS Tools",
+      "Camera and Charts",
+      "Performance",
+      "Ground Control",
+      "VATSIM FIDS",
+      "Briefing",
+      "Dispatch",
+      "Live Map"
+    ],
+    "custom_ids": [
+      "role:id:1522242332051902495",
+      "role:id:1522242451816054814",
+      "role:id:1522243082488385556",
+      "role:id:1522335128137891892",
+      "role:id:1522334893349015752",
+      "role:id:1522334774746812558",
+      "role:id:1522334694484738130",
+      "role:id:1522333870526169221",
+      "role:id:1522333693014839296",
+      "role:id:1522243311417426045",
+      "role:id:1522335332140454069"
+    ],
+    "content": ""
+  },
+  "untouched": {
+    "vatsim_events_last_message": {
+      "before": "1586786413796397147",
+      "after": "1586786413796397147"
+    },
+    "general_last_message": {
+      "before": "1585392215549546516",
+      "after": "1585392215549546516"
+    },
+    "beta_feedback_last_message": {
+      "before": null,
+      "after": null
+    }
+  },
+  "channel_count": {
+    "before": 49,
+    "after": 51,
+    "new": [
+      "planned-features",
+      "beta-feedback-forum"
+    ]
+  },
+  "role_count": {
+    "before": 34,
+    "after": 34
+  },
+  "category_names": [
+    "00 | RECEPTION",
+    "01 | PUBLIC OPS FLOOR",
+    "02 | PRO",
+    "03 | SUPPORT DESK",
+    "04 | PUBLIC BETA",
+    "05 | LIVE OPERATIONS",
+    "VOICE | OPERATIONS",
+    "06 | CREW AREA",
+    "07 | TICKETS AND SUPPORT",
+    "99 | ARCHIVE"
+  ],
+  "guide_summary": {
+    "admin_original": {
+      "thread_id": "1535274956907089981",
+      "archived": true,
+      "pinned": false
+    },
+    "new_updated_post": {
+      "thread_id": "1586787264288129105",
+      "name": "Installation (Updated 27 December 2026)",
+      "archived": false,
+      "pinned": true
+    }
+  }
+}

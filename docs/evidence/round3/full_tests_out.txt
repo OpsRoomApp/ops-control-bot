@@ -1,0 +1,244 @@
+=== tests.test_atis ===
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.088s
+
+OK
+EXIT atis=0
+=== tests.test_atisguru ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.025s
+
+OK
+EXIT atisguru=0
+=== tests.test_bug_notify ===
+.Bug forum has no Open tag; posting bug #17 without a tag
+...
+----------------------------------------------------------------------
+Ran 4 tests in 0.049s
+
+OK
+EXIT bug_notify=0
+=== tests.test_config_attrs ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.014s
+
+OK
+EXIT config_attrs=0
+=== tests.test_db_migration_dryrun ===
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.511s
+
+OK
+EXIT db_migration_dryrun=0
+=== tests.test_dynamic_roles ===
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.132s
+
+OK
+EXIT dynamic_roles=124
+=== tests.test_member_logs ===
+Audit log check failed for 101: audit unavailable
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.297s
+
+OK
+EXIT member_logs=0
+=== tests.test_moderation ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.214s
+
+OK
+EXIT moderation=124
+=== tests.test_pending_actions_dispatcher ===
+.....Pending action 1 failed: Malformed payload_json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.Retrying pending action 1 (attempt 1/3): channel not found: 424242
+Retrying pending action 1 (attempt 2/3): channel not found: 424242
+Pending action 1 failed: channel not found: 424242
+.Pending action 1 failed: Malformed payload_json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.Retrying pending action 1 (attempt 1/3): Unknown pro_role action: 'grant'
+Retrying pending action 1 (attempt 2/3): Unknown pro_role action: 'grant'
+Pending action 1 failed: Unknown pro_role action: 'grant'
+..........Pending action 1 failed: Unknown action type: totally_unknown
+.
+----------------------------------------------------------------------
+Ran 19 tests in 0.983s
+
+OK
+EXIT pending_actions_dispatcher=0
+=== tests.test_pending_actions_migration ===
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.361s
+
+OK
+EXIT pending_actions_migration=0
+=== tests.test_photo_of_week ===
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.557s
+
+OK
+EXIT photo_of_week=0
+=== tests.test_pro ===
+..Retrying pending action 1 (attempt 1/3): The bot cannot change the Pro role. Give the bot Manage Roles and move its role above "Pro".
+Retrying pending action 1 (attempt 2/3): The bot cannot change the Pro role. Give the bot Manage Roles and move its role above "Pro".
+Pending action 1 failed: The bot cannot change the Pro role. Give the bot Manage Roles and move its role above "Pro".
+......Pro redeem failed (admin-api): down
+.....Pro role could not be added after redeem: No usable Pro role. In Discord, create a role named "Pro", give the bot the Manage Roles permission, and move the bot's role above "Pro" (or set PRO_ROLE_ID to the role ID).
+.Pro status lookup failed (admin-api): down
+..
+----------------------------------------------------------------------
+Ran 16 tests in 0.394s
+
+OK
+EXIT pro=0
+=== tests.test_release_autopost ===
+....Release auto-post: announcement channel 111 not found
+......Release auto-post: send failed for v0.25.2
+Traceback (most recent call last):
+  File "E:\Ops Room Project\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\OPS_ROOM_v0_24_106_SOURCE\ops-control-bot\src\bot\services\release_autopost.py", line 256, in check_and_announce
+    msg = await channel.send(embed=embed, view=_ReleaseLinkView())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Ops Room Project\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\OPS_ROOM_v0_24_106_SOURCE\ops-control-bot\tests\test_release_autopost.py", line 47, in fake_send
+    raise RuntimeError("discord down")
+RuntimeError: discord down
+.
+----------------------------------------------------------------------
+Ran 11 tests in 0.638s
+
+OK
+EXIT release_autopost=0
+=== tests.test_release_notes ===
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.001s
+
+OK
+EXIT release_notes=0
+=== tests.test_rolepanel ===
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.050s
+
+OK
+EXIT rolepanel=0
+=== tests.test_round3 ===
+.............Executing <Handle BaseProactorEventLoop._loop_self_reading() created at C:\Program Files\Python312\Lib\asyncio\windows_events.py:321> took 0.156 seconds
+.
+----------------------------------------------------------------------
+Ran 14 tests in 1.020s
+
+OK
+EXIT round3=0
+=== tests.test_routegen_fallback ===
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.135s
+
+OK
+EXIT routegen_fallback=0
+=== tests.test_rules ===
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.306s
+
+OK
+EXIT rules=0
+=== tests.test_scambait ===
+.F...
+======================================================================
+FAIL: test_scambait_message_soft_bans_and_warns (tests.test_scambait.ScambaitTests.test_scambait_message_soft_bans_and_warns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "E:\Ops Room Project\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\OPS_ROOM_v0_24_106_SOURCE\ops-control-bot\tests\test_scambait.py", line 167, in test_scambait_message_soft_bans_and_warns
+    self.assertEqual(len(self.scambait_channel.sent), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.120s
+
+FAILED (failures=1)
+EXIT scambait=124
+=== tests.test_simbrief_parse ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+EXIT simbrief_parse=0
+=== tests.test_simbrief_url ===
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+EXIT simbrief_url=0
+=== tests.test_ticket_close_flow ===
+..Hosted transcript delivery failed for ticket #7 (admin-api unreachable: Connection refused) -- falling back to Discord upload
+..Hosted transcript delivery failed for ticket #7 (admin-api unreachable: Connection refused) -- falling back to Discord upload
+.
+----------------------------------------------------------------------
+Ran 5 tests in 0.112s
+
+OK
+EXIT ticket_close_flow=124
+=== tests.test_ticket_threads ===
+Stale ticket #21 transcript failed; thread kept for retry
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.320s
+
+OK
+EXIT ticket_threads=0
+=== tests.test_ticket_transcript ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+EXIT ticket_transcript=0
+=== tests.test_vatsim_events ===
+....VATSIM events API returned HTTP 404 (url=https://my.vatsim.net/api/v2/events/latest)
+.......
+----------------------------------------------------------------------
+Ran 11 tests in 0.305s
+
+OK
+EXIT vatsim_events=124
+=== tests.test_vatsim_tracker ===
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+EXIT vatsim_tracker=0
+=== tests.test_verify ===
+.....E:\Ops Room Project\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\OPS_ROOM_v0_24_106_SOURCE\ops-control-bot\src\bot\cogs\welcome.py:61: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\badgu\\AppData\\Local\\Temp\\tmp_41wo9s_.png' mode='rb' closefd=True>
+  msg = await channel.send(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 6 tests in 0.138s
+
+OK
+EXIT verify=124
+=== tests.test_where2fly ===
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 0.125s
+
+OK
+EXIT where2fly=0

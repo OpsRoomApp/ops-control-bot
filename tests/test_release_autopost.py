@@ -45,7 +45,7 @@ def _channel(channel_id: int, name: str):
         if getattr(ch, "fail_next", False):
             ch.fail_next = False
             raise RuntimeError("discord down")
-        ch.sent.append({"embed": embed, "content": content})
+        ch.sent.append({"embed": embed, "content": content, "view": kwargs.get("view")})
         msg = mock.Mock()
         msg.id = 9000 + len(ch.sent)
         return msg
@@ -174,6 +174,14 @@ class ReleaseAutopostTests(unittest.IsolatedAsyncioTestCase):
         fields = {f.name: f.value for f in embed.fields}
         self.assertEqual(fields["Version"], "0.25.2")
         self.assertIn("opsroom.live/downloads", fields["Download"])
+        # Round 3: exactly one link button to the download/update page.
+        view = self.announce.sent[0]["view"]
+        self.assertIsNotNone(view)
+        self.assertEqual(len(view.children), 1)
+        button = view.children[0]
+        self.assertEqual(button.url, ra.DOWNLOADS_URL)
+        self.assertEqual(button.style, discord.ButtonStyle.link)
+        self.assertEqual(ra.DOWNLOADS_URL, "https://opsroom.live/downloads")
         rows = await self._posted_versions()
         self.assertEqual([v for v, _ in rows], ["0.25.1", "0.25.2"])
         self.assertEqual(rows[-1][1], 9001)

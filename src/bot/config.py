@@ -364,6 +364,44 @@ class Config:
         default_factory=lambda: _env_int("RELEASE_AUTOPOST_POLL_SECONDS", 300)
     )
 
+    # -- Round 3: feature voting, bug closure, milestones, auto-responder --
+    # Text channel where the bot keeps the short Planned features list.
+    # 0 = resolve by name (PLANNED_FEATURES_CHANNEL_NAME) in the guild.
+    planned_features_channel_id: int = field(
+        default_factory=lambda: _env_int("PLANNED_FEATURES_CHANNEL_ID", 0)
+    )
+    planned_features_channel_name: str = field(
+        default_factory=lambda: _env_str("PLANNED_FEATURES_CHANNEL_NAME", "planned-features")
+    )
+    # Votes needed before a feature request joins the Planned list.
+    feature_planned_votes: int = field(
+        default_factory=lambda: _env_int("FEATURE_PLANNED_VOTES", 10)
+    )
+    # Channel that gets the one-time community flight milestone post (#general).
+    milestone_channel_id: int = field(
+        default_factory=lambda: _env_int("MILESTONE_CHANNEL_ID", 1522225570711077034)
+    )
+    milestone_thresholds: str = field(
+        default_factory=lambda: _env_str("MILESTONE_THRESHOLDS", "1000,5000,10000")
+    )
+    milestone_poll_seconds: int = field(
+        default_factory=lambda: _env_int("MILESTONE_POLL_SECONDS", 900)
+    )
+    # Auto-responder: matching phrases, no command. Allowed channels are the
+    # public general/support channels only (never staff channels).
+    auto_responder_enabled: bool = field(
+        default_factory=lambda: _env_bool("AUTO_RESPONDER_ENABLED", True)
+    )
+    auto_responder_channel_ids: str = field(
+        default_factory=lambda: _env_str(
+            "AUTO_RESPONDER_CHANNEL_IDS",
+            "1522225570711077034,1532821560535027823,1522234381157007450",
+        )
+    )
+    auto_responder_cooldown_seconds: int = field(
+        default_factory=lambda: _env_int("AUTO_RESPONDER_COOLDOWN_SECONDS", 20)
+    )
+
     # -- SimBrief route-generation links (optional default account) --
     simbrief_user_id: str = field(
         default_factory=lambda: _env_str("SIMBRIEF_USER_ID", "")

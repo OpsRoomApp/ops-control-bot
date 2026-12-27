@@ -62,6 +62,11 @@ _REQUIRED_COGS: list[str] = [
     "bot.cogs.dynamic_roles_cog",
     # Photo of the week contest: entries, Monday vote, Sunday winner
     "bot.cogs.photo_of_week",
+    # Round 3: staff quick-reply slash commands, public auto-responder,
+    # one-time community flight milestones
+    "bot.cogs.quick_replies",
+    "bot.cogs.auto_responder",
+    "bot.cogs.community_milestones",
 ]
 
 

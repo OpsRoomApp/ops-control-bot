@@ -156,6 +156,13 @@ class ProCog(commands.Cog):
     # /pro status
     # ------------------------------------------------------------------
 
+    @pro.command(name="info", description="Staff: post what Pro costs and adds.")
+    @app_commands.default_permissions(manage_messages=True)
+    async def pro_info(self, interaction: discord.Interaction) -> None:
+        from bot.cogs.quick_replies import post_quick_reply
+
+        await post_quick_reply(interaction, "pro")
+
     @pro.command(name="status", description="Show whether your Discord account is linked to OPS ROOM Pro.")
     async def pro_status(self, interaction: discord.Interaction) -> None:
         await self.handle_status(interaction)

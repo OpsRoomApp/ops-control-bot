@@ -272,66 +272,41 @@ class BugReportModal(discord.ui.Modal, title="Report a Bug"):
             interaction.user.name or str(interaction.user.id)
         )
 
-        # Create private ticket channel (username-based naming)
-        channel = await _create_ticket_channel(
-            interaction,
-            ticket_num,
-            username,
-            "bug",
-        )
-
-        channel_mention = channel.mention if channel else "N/A"
-
-        if channel:
-            embed = discord.Embed(
-                title=f"Bug Report #{ticket_num}",
-                color=0xF59E0B,
-                timestamp=discord.utils.utcnow(),
-            )
-            embed.add_field(name="Reporter", value=f"{interaction.user.mention} ({username})", inline=False)
-            embed.add_field(name="Version", value=version, inline=True)
-            embed.add_field(name="Module", value=module, inline=True)
-            embed.add_field(name="Title", value=title, inline=False)
-            embed.add_field(name="Description", value=description[:1024], inline=False)
-            if steps_text:
-                embed.add_field(name="Steps to Reproduce", value=steps_text[:1024], inline=False)
-            embed.set_footer(text="A staff member will review this report.")
-
-            view = TicketActionView(ticket_num)
-            allowed = discord.AllowedMentions(
-                users=[interaction.user],
-                roles=[SUPPORT_DISPATCH] if SUPPORT_DISPATCH else [],
-                everyone=False,
-                replied_user=False,
-            )
-            content = f"{interaction.user.mention} <@&{SUPPORT_DISPATCH}>"
-            if not SUPPORT_DISPATCH:
-                content = interaction.user.mention
-            await channel.send(content=content, embed=embed, view=view, allowed_mentions=allowed)
-
-        # Save to database
+        # Save to database first so the forum post can carry the bug id.
         db = await get_db()
         cursor = await db.execute(
             """
-            INSERT INTO bugs (reporter_id, reporter_name, version, module, description, steps, title, channel_id, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO bugs (reporter_id, reporter_name, version, module, description, steps, title, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (interaction.user.id, username, version, module, description, steps_text, title, channel.id if channel else None, utc_now_iso()),
+            (interaction.user.id, username, version, module, description, steps_text, title, utc_now_iso()),
         )
         await db.commit()
         bug_db_id = cursor.lastrowid
 
-        # Notify the bug channel: mention Owner + Developer role only.
-        await _notify_bug_report(
+        # Bugs are public: post the report as a forum post in #bugs with the
+        # Open tag. No private channel is created; everyone can read it.
+        thread_id = await _notify_bug_report(
             interaction.guild,
             ticket_num=ticket_num,
             bug_db_id=bug_db_id,
             reporter_mention=interaction.user.mention,
+            reporter_id=interaction.user.id,
             title=title,
             description=description,
             version=version,
             module=module,
+            steps=steps_text,
         )
+
+        if thread_id:
+            await db.execute(
+                "UPDATE bugs SET thread_id = ?, channel_id = ? WHERE id = ?",
+                (thread_id, thread_id, bug_db_id),
+            )
+            await db.commit()
+
+        channel_mention = f"<#{thread_id}>" if thread_id else "N/A"
 
         await interaction.followup.send(
             f"Bug report **#{ticket_num}** submitted. {channel_mention}",
@@ -343,7 +318,7 @@ class BugReportModal(discord.ui.Modal, title="Report a Bug"):
             user_id=interaction.user.id,
             username=username,
             guild_id=interaction.guild_id,  # type: ignore[arg-type]
-            channel_id=channel.id if channel else None,
+            channel_id=thread_id,
             detail=f"Bug #{ticket_num}: {title}",
         )
 
@@ -362,31 +337,45 @@ class BugReportModal(discord.ui.Modal, title="Report a Bug"):
 # ---------------------------------------------------------------------------
 
 
+BUG_FORUM_TAG_OPEN = "Open"
+
+
+def _find_open_tag(channel: discord.ForumChannel) -> discord.ForumTag | None:
+    """Return the forum tag named Open (case-insensitive), or None."""
+    for tag in getattr(channel, "available_tags", []) or []:
+        if str(getattr(tag, "name", "")).strip().lower() == BUG_FORUM_TAG_OPEN.lower():
+            return tag
+    return None
+
+
 async def _notify_bug_report(
     guild: discord.Guild | None,
     *,
     ticket_num: int,
     bug_db_id: int | None,
     reporter_mention: str,
+    reporter_id: int | None = None,
     title: str,
     description: str,
     version: str,
     module: str,
-) -> bool:
-    """Post a new bug report to the bug channel.
+    steps: str | None = None,
+) -> int | None:
+    """Post a new bug report to the bug forum (#bugs).
 
     The bug channel is BUG_REPORTS_CHANNEL_ID (falling back to
-    BUG_FORUM_CHANNEL_ID). A forum channel gets a new thread; a text channel
-    gets a normal message. Never raises.
+    BUG_FORUM_CHANNEL_ID). A forum channel gets a new public thread with the
+    Open tag; a text channel gets a normal message. Returns the thread (or
+    message) id, or None on failure. Never raises.
     """
     if guild is None:
-        return False
+        return None
     channel_id = BUG_REPORTS_CHANNEL or config.bug_forum_channel_id
     if not channel_id:
-        return False
+        return None
     bug_ch = guild.get_channel(channel_id)
     if bug_ch is None or not isinstance(bug_ch, (discord.TextChannel, discord.ForumChannel)):
-        return False
+        return None
 
     notify_embed = discord.Embed(
         title="New Bug Report",
@@ -398,18 +387,24 @@ async def _notify_bug_report(
     notify_embed.add_field(name="Ticket", value=f"#{ticket_num}", inline=True)
     notify_embed.add_field(name="Title", value=title, inline=False)
     notify_embed.add_field(name="Description", value=description[:1024], inline=False)
+    if steps:
+        notify_embed.add_field(name="Steps to Reproduce", value=steps[:1024], inline=False)
     notify_embed.add_field(name="Version", value=version, inline=True)
     notify_embed.add_field(name="Module", value=module, inline=True)
     notify_embed.set_footer(text=f"Bug ID: {bug_db_id}")
 
     allowed = discord.AllowedMentions(
-        users=[discord.Object(config.owner_user_id)] if config.owner_user_id else [],
-        roles=[discord.Object(DEVELOPER_ROLE)] if DEVELOPER_ROLE else [],
+        users=[
+            discord.Object(id=uid)
+            for uid in (config.owner_user_id, reporter_id)
+            if uid
+        ],
+        roles=[discord.Object(id=DEVELOPER_ROLE)] if DEVELOPER_ROLE else [],
         everyone=False,
         replied_user=False,
     )
-    mentions = ""
-    if config.owner_user_id:
+    mentions = reporter_mention
+    if config.owner_user_id and config.owner_user_id != reporter_id:
         mentions += f" <@{config.owner_user_id}>"
     if DEVELOPER_ROLE:
         mentions += f" <@&{DEVELOPER_ROLE}>"
@@ -417,24 +412,30 @@ async def _notify_bug_report(
     try:
         if isinstance(bug_ch, discord.ForumChannel):
             thread_name = f"Bug #{ticket_num}: {title}"[:100]
-            await bug_ch.create_thread(
-                name=thread_name,
-                content=mentions.strip() or None,
-                embed=notify_embed,
-                view=view,
-                allowed_mentions=allowed,
-            )
-        else:
-            await bug_ch.send(
-                content=mentions.strip() or None,
-                embed=notify_embed,
-                view=view,
-                allowed_mentions=allowed,
-            )
-        return True
+            open_tag = _find_open_tag(bug_ch)
+            kwargs: dict = {
+                "name": thread_name,
+                "content": mentions.strip() or None,
+                "embed": notify_embed,
+                "view": view,
+                "allowed_mentions": allowed,
+            }
+            if open_tag is not None:
+                kwargs["applied_tags"] = [open_tag]
+            else:
+                logger.warning("Bug forum has no Open tag; posting bug #%s without a tag", ticket_num)
+            thread = await bug_ch.create_thread(**kwargs)
+            return int(getattr(thread, "id", 0) or 0) or None
+        msg = await bug_ch.send(
+            content=mentions.strip() or None,
+            embed=notify_embed,
+            view=view,
+            allowed_mentions=allowed,
+        )
+        return int(getattr(msg, "id", 0) or 0) or None
     except Exception:
         logger.exception("Failed to notify the bug channel")
-        return False
+        return None
 
 
 # ---------------------------------------------------------------------------

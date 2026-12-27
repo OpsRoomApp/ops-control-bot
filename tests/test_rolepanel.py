@@ -1,7 +1,8 @@
 """Persistent role chooser tests (choose-roles panel).
 
 Covers:
-  * the panel offers exactly the 12 live self-assignable roles, by role id
+  * the panel offers exactly the 11 live self-assignable roles, by role id
+  * the Streamer role is not offered: presence owns it (round 3)
   * stable custom_ids (what Discord uses to resolve handlers after a restart)
   * a freshly-constructed panel (simulating a bot restart) resolves every
     custom_id to a bound callback
@@ -39,7 +40,7 @@ STAFF_ROLE_ID = 1522239628298424430
 BRIEFING_ROLE_ID = 1522333693014839296
 
 EXPECTED_LABELS = {
-    "MSFS 2020", "MSFS 2024", "VATSIM Pilot", "Streamer", "OBS Tools",
+    "MSFS 2020", "MSFS 2024", "VATSIM Pilot", "OBS Tools",
     "Camera and Charts", "Performance", "Ground Control", "VATSIM FIDS",
     "Briefing", "Dispatch", "Live Map",
 }
@@ -132,8 +133,12 @@ class RolePanelTests(unittest.IsolatedAsyncioTestCase):
         panel = self._fresh_panel()
         labels = {child.label for child in panel.children}
         self.assertEqual(labels, EXPECTED_LABELS)
-        self.assertEqual(len(panel.children), 12)
+        self.assertEqual(len(panel.children), 11)
         self.assertFalse(labels & FORBIDDEN_LABELS)
+        # Streamer is presence-only now; it must not be a chooser button.
+        self.assertNotIn("Streamer", labels)
+        self.assertNotIn(1522243190709682266, {rid for rid, _ in SELF_ROLE_BUTTONS})
+        self.assertNotIn(1522243190709682266, {c.custom_id for c in panel.children})
         for role_id, _ in SELF_ROLE_BUTTONS:
             self.assertNotIn(role_id, {PRO_ROLE_ID, MODERATOR_ROLE_ID, STAFF_ROLE_ID})
 
