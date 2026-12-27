@@ -120,4 +120,17 @@ Suggested app Pro banner line if useful later: `Pro adds first officer and cabin
 
 - Review the Pro page and email copy in the repo. Website is not deployed, so the live site still shows 0.25.1.
 - App chat should apply the 5-line feature list and banner/licence wording in the app round.
-- No new channels or secrets were added. Bot/email deploy remains for owner approval.
+- No new channels or secrets were added. Email deploy remains for owner approval.
+
+## 8. Bot deploy (2026-12-27)
+
+Deployed commit `fc91503` (includes `863dd5e`, plus the 2-second Pro channel post gap). Loaded on OCI from a local git bundle; not pushed to GitHub. Details in `deploy_bot.json`.
+
+- Repo on OCI: `/opt/ops-control-bot`. Backup before deploy: `/tmp/ops-control-bot-predeploy-20261227-173521.tgz`.
+- Rebuilt and restarted only `ops-control-bot`. No other container was touched.
+- Container `Up`; connected to Discord as OPS CONTROL (ID `1532784515418951721`).
+- 39 cogs loaded, 0 failed. Slash commands synced. Pending action dispatcher started. Pro channel `#pro` ready.
+- Deployed code has `career_rank` in `KNOWN_ACTION_TYPES`, the exact welcome and rank-up text, and `PRO_POST_MIN_INTERVAL_SECONDS = 2.0`.
+- Auto-responder: 21 pairs in code and 21 enabled pairs in the bot DB.
+- Startup logs show no errors or tracebacks.
+- Website: local head `0efa85a`; live site still `0.25.1`; not deployed or pushed.

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-27",
+  "host": "opc@130.162.232.27",
+  "repo": "/opt/ops-control-bot",
+  "deployed_commit": "fc91503",
+  "includes_commit": "863dd5e",
+  "deployed_from": "local git bundle /tmp/ops-control-bot-round4.bundle (not pushed to GitHub)",
+  "backup": "/tmp/ops-control-bot-predeploy-20261227-173521.tgz",
+  "container": "ops-control-bot",
+  "build": "docker compose up -d --build --no-deps bot",
+  "other_containers_touched": false,
+  "health": {
+    "container_status": "Up",
+    "discord_connected": true,
+    "bot_id": "1532784515418951721",
+    "guild_id": "1522060678113001473",
+    "cogs_loaded": 39,
+    "cogs_failed": 0,
+    "slash_commands_synced": true,
+    "pending_actions_dispatcher_started": true,
+    "pro_channel_ready": true,
+    "errors_in_startup_logs": 0
+  },
+  "deployed_checks": {
+    "pro_welcome_template": "Welcome to Pro, {mention}.",
+    "rank_up_templates": {
+      "cadet_to_first_officer": "{mention} is now First Officer.",
+      "first_officer_to_captain": "{mention} is now Captain."
+    },
+    "career_rank_in_known_action_types": true,
+    "pro_post_min_interval_seconds": 2.0,
+    "auto_response_pairs_in_code": 21,
+    "auto_response_pairs_enabled_in_db": 21
+  },
+  "website": {
+    "local_head": "0efa85a",
+    "live_version": "0.25.1",
+    "home_http": 200,
+    "deployed": false
+  }
+}
