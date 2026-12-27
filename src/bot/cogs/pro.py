@@ -66,6 +66,7 @@ class ProCog(commands.Cog):
     # Startup: Pro role + Pro-only channel + role sync (never fatal)
     # ------------------------------------------------------------------
 
+    @commands.Cog.listener()
     async def on_ready(self) -> None:
         if self._startup_done:
             return

@@ -514,5 +514,27 @@ class ProPendingActionTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn(self.role, self.member.roles)
 
 
+class ProStartupListenerTests(unittest.IsolatedAsyncioTestCase):
+    """The startup setup must be a registered Cog listener, or it never runs."""
+
+    async def test_on_ready_is_registered_and_runs_role_and_channel_setup(self):
+        names = [name for name, _ in ProCog.__cog_listeners__]
+        self.assertIn("on_ready", names)
+
+        guild = FakeGuild(manage_roles=False, manage_channels=False)
+        bot = FakeBot(guild)
+        cog = ProCog(bot)
+        with mock.patch.object(pro_service, "config", _cfg()), self.assertLogs(
+            "ops_control.services.pro", level="WARNING"
+        ) as logs:
+            await cog.on_ready()
+        joined = "\n".join(logs.output)
+        self.assertIn("Pro role not ready", joined)
+        self.assertIn("Pro", joined)
+        self.assertIn("Manage Roles", joined)
+        # second ready event is a no-op
+        await cog.on_ready()
+
+
 if __name__ == "__main__":
     unittest.main()
