@@ -525,7 +525,7 @@ class ProStartupListenerTests(unittest.IsolatedAsyncioTestCase):
         bot = FakeBot(guild)
         cog = ProCog(bot)
         with mock.patch.object(pro_service, "config", _cfg()), self.assertLogs(
-            "ops_control.services.pro", level="WARNING"
+            "ops_control.cogs.pro", level="WARNING"
         ) as logs:
             await cog.on_ready()
         joined = "\n".join(logs.output)
