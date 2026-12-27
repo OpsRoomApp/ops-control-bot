@@ -28,6 +28,7 @@ from bot.config import config
 from bot.database import get_db
 from bot.utils.helpers import resolve_text_channel, utc_now_iso
 from bot.services.audit import log_event
+from bot.services.dynamic_roles import apply_now_flying
 
 logger = logging.getLogger("ops_control.vatsim_tracker")
 
@@ -249,7 +250,7 @@ class VatsimTracker(commands.Cog):
     async def _poll(self) -> None:
         try:
             db = await get_db()
-            cursor = await db.execute("SELECT vatsim_cid FROM vatsim_links")
+            cursor = await db.execute("SELECT vatsim_cid, discord_id FROM vatsim_links")
             rows = await cursor.fetchall()
             if not rows:
                 return
@@ -309,8 +310,16 @@ class VatsimTracker(commands.Cog):
 
                 if event == "takeoff":
                     await self._post_takeoff(channel, cid, pilot, new_state)
+                    try:
+                        await apply_now_flying(self.bot, row["discord_id"], True)
+                    except Exception:
+                        logger.exception("Now Flying role add failed for linked CID %s", cid)
                 elif event == "landing":
                     await self._post_landing(channel, cid, new_state)
+                    try:
+                        await apply_now_flying(self.bot, row["discord_id"], False)
+                    except Exception:
+                        logger.exception("Now Flying role remove failed for linked CID %s", cid)
         except Exception:
             logger.exception("VATSIM tracker poll failed")
 

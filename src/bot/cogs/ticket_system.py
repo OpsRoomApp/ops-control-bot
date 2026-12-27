@@ -15,12 +15,14 @@ Complete Discord ticket system:
 
 from __future__ import annotations
 
+import asyncio
 import logging
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import discord
 from discord import app_commands
-from discord.ext import commands
+from discord.ext import commands, tasks
 
 from bot.config import config
 from bot.database import get_db
@@ -35,6 +37,7 @@ from bot.services.ticket_transcript import (
     _disable_ticket_controls,
     close_ticket_with_transcript,
     ticket_channel_name,
+    ticket_thread_name,
 )
 
 logger = logging.getLogger("ops_control.cogs.tickets")
@@ -125,12 +128,13 @@ class SupportTicketModal(discord.ui.Modal, title="Create Support Ticket"):
             interaction.user.name or str(interaction.user.id)
         )
 
-        # Create private ticket channel (username-based naming)
-        channel = await _create_ticket_channel(
+        # Open a private thread under the ticket entry channel (#submit-ticket).
+        # One thread per ticket, named after the member and a short subject.
+        channel = await _create_ticket_thread(
             interaction,
             ticket_num,
             username,
-            "support",
+            subject,
         )
 
         channel_mention = channel.mention if channel else "N/A"
@@ -152,9 +156,8 @@ class SupportTicketModal(discord.ui.Modal, title="Create Support Ticket"):
             embed.set_footer(text="A staff member will assist you shortly.")
 
             view = TicketActionView(ticket_num)
-            # Mention the ticket creator + Support Dispatch role only.
-            # AllowedMentions requires Snowflake objects (discord.Object),
-            # not raw ints - discord.py reads `.id` off each entry.
+            # Mention the ticket creator + Support Dispatch role once, so the
+            # new private thread does not sit unseen.
             allowed = discord.AllowedMentions(
                 users=[interaction.user],
                 roles=[discord.Object(SUPPORT_DISPATCH)] if SUPPORT_DISPATCH else [],
@@ -167,13 +170,19 @@ class SupportTicketModal(discord.ui.Modal, title="Create Support Ticket"):
             await channel.send(content=content, embed=embed, view=view, allowed_mentions=allowed)
 
         # Save to database
+        now_iso = utc_now_iso()
         db = await get_db()
         await db.execute(
             """
-            INSERT INTO tickets (user_id, username, category, priority, description, subject, channel_id, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO tickets
+                (user_id, username, category, priority, description, subject,
+                 channel_id, created_at, is_thread, last_activity_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
             """,
-            (interaction.user.id, username, "support", priority, description, subject, channel.id if channel else None, utc_now_iso()),
+            (
+                interaction.user.id, username, "support", priority, description, subject,
+                channel.id if channel else None, now_iso, now_iso,
+            ),
         )
         await db.commit()
 
@@ -598,7 +607,7 @@ class TicketActionView(discord.ui.View):
 
         # Lock ticket controls before processing.
         channel = interaction.channel
-        if isinstance(channel, discord.TextChannel):
+        if isinstance(channel, (discord.TextChannel, discord.Thread)):
             try:
                 await _disable_ticket_controls(channel)
             except Exception:
@@ -678,11 +687,16 @@ class TicketActionView(discord.ui.View):
                 t_id,
                 t_creator_name,
             )
-        try:
-            await channel.delete()  # type: ignore[union-attr]
-            logger.info("Ticket channel deleted after transcript: %s", ch_id)
-        except Exception:
-            logger.exception("Failed to delete ticket channel after transcript")
+        if isinstance(channel, discord.Thread):
+            # Thread tickets: lock and archive the thread. History stays.
+            await _lock_and_archive_thread(channel)
+            logger.info("Ticket thread locked and archived after transcript: %s", ch_id)
+        else:
+            try:
+                await channel.delete()  # type: ignore[union-attr]
+                logger.info("Ticket channel deleted after transcript: %s", ch_id)
+            except Exception:
+                logger.exception("Failed to delete ticket channel after transcript")
 
 
 # ---------------------------------------------------------------------------
@@ -771,6 +785,202 @@ async def _create_ticket_channel(
         return None
 
 
+async def _create_ticket_thread(
+    interaction: discord.Interaction,
+    ticket_num: int,
+    username: str,
+    subject: str,
+) -> discord.Thread | None:
+    """Open a private ticket thread under the ticket entry channel.
+
+    The thread is private: the ticket creator, the bot and staff members are
+    added as thread members. Staff roles with Manage Threads on the channel
+    (Support Dispatch) can see it anyway. Returns the thread or None.
+    """
+    guild = interaction.guild
+    if guild is None:
+        return None
+    parent = None
+    if config.ticket_panel_channel_id:
+        parent = guild.get_channel(config.ticket_panel_channel_id)
+    if not isinstance(parent, discord.TextChannel):
+        parent = interaction.channel if isinstance(interaction.channel, discord.TextChannel) else None
+    if parent is None:
+        logger.error("Ticket entry channel not found; cannot open a ticket thread")
+        return None
+
+    name = ticket_thread_name(ticket_num, username, subject, fallback_id=interaction.user.id)
+    try:
+        thread = await parent.create_thread(
+            name=name,
+            type=discord.ChannelType.private_thread,
+            auto_archive_duration=10080,
+            invitable=False,
+            reason=f"support ticket #{ticket_num} by {username}",
+        )
+        logger.info("Created private ticket thread: %s (%s)", thread.name, thread.id)
+    except Exception:
+        logger.exception("Failed to create ticket thread")
+        return None
+
+    creator = interaction.user if isinstance(interaction.user, discord.Member) else None
+    if creator is not None:
+        try:
+            await thread.add_user(creator)
+        except Exception:
+            logger.exception("Failed to add ticket creator to thread %s", thread.id)
+
+    # Add staff so the private thread is visible to the whole support team.
+    staff_role_ids = {r for r in (SUPPORT_DISPATCH, MODERATOR_ROLE, OPS_CONTROL_ROLE) if r}
+    bot_id = guild.me.id if guild.me else None
+    for staff in getattr(guild, "members", []) or []:
+        if staff.bot or staff.id == bot_id:
+            continue
+        if creator is not None and staff.id == creator.id:
+            continue
+        if not any(r.id in staff_role_ids for r in getattr(staff, "roles", [])):
+            continue
+        try:
+            await thread.add_user(staff)
+        except Exception:
+            logger.debug("Could not add staff %s to thread %s", staff.id, thread.id)
+    return thread
+
+
+async def _lock_and_archive_thread(thread: discord.Thread) -> bool:
+    """Lock a closed ticket thread and archive it. History is kept."""
+    try:
+        await thread.edit(locked=True, archived=True, reason="Ticket closed")
+        return True
+    except Exception:
+        logger.exception("Failed to lock/archive ticket thread %s", getattr(thread, "id", "?"))
+        return False
+
+
+def _parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
+STALE_CLOSE_REASON = "Closed automatically after {days} days with no reply"
+
+
+async def close_stale_tickets(
+    bot: commands.Bot,
+    *,
+    now: datetime | None = None,
+    stale_days: int | None = None,
+) -> list[int]:
+    """Auto-close thread tickets with no reply for N days (default 7).
+
+    Posts one friendly line in the thread, saves the transcript through the
+    same path as a staff close, then locks and archives the thread. Returns
+    the ticket ids that were closed. Legacy channel tickets are not touched.
+    """
+    days = int(stale_days if stale_days is not None else config.ticket_stale_days)
+    if days <= 0:
+        return []
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=days)
+
+    db = await get_db()
+    cursor = await db.execute(
+        """
+        SELECT id, user_id, username, subject, priority, assigned_to, created_at,
+               channel_id, last_activity_at
+        FROM tickets
+        WHERE status = 'open' AND is_thread = 1 AND channel_id IS NOT NULL
+        """
+    )
+    rows = await cursor.fetchall()
+    closed: list[int] = []
+    for row in rows:
+        last = _parse_iso(row["last_activity_at"] or row["created_at"])
+        if last is not None and last > cutoff:
+            continue
+        ch_id = int(row["channel_id"])
+        thread = bot.get_channel(ch_id)
+        if thread is None:
+            try:
+                thread = await bot.fetch_channel(ch_id)
+            except Exception:
+                logger.warning("Stale ticket #%s: thread %s not found", row["id"], ch_id)
+                continue
+        if not isinstance(thread, discord.Thread):
+            logger.warning("Stale ticket #%s: channel %s is not a thread; skipped", row["id"], ch_id)
+            continue
+        if thread.archived:
+            try:
+                await thread.edit(archived=False, reason="Auto-close stale ticket")
+            except Exception:
+                logger.exception("Could not unarchive stale ticket thread %s", ch_id)
+                continue
+
+        t_id = int(row["id"])
+        try:
+            await thread.send(
+                f"This ticket has had no reply for {days} days, so the bot is closing it now. "
+                "Open a new ticket if you still need help."
+            )
+        except Exception:
+            logger.exception("Could not post stale notice in thread %s", ch_id)
+
+        closer = None
+        if bot.user is not None:
+            try:
+                closer = thread.guild.get_member(bot.user.id) if thread.guild else None
+            except Exception:
+                closer = None
+            closer = closer or bot.user
+        if closer is None:
+            logger.warning("Stale ticket #%s: no closer available", t_id)
+            continue
+
+        assigned_name = None
+        if row["assigned_to"] and thread.guild:
+            staff = thread.guild.get_member(int(row["assigned_to"]))
+            assigned_name = staff.display_name if staff else str(row["assigned_to"])
+
+        result = await close_ticket_with_transcript(
+            bot,
+            thread,
+            closer,  # type: ignore[arg-type]
+            ticket_id=t_id,
+            creator_user_id=int(row["user_id"]),
+            creator_name=row["username"] or "user",
+            subject=row["subject"] or "No subject",
+            priority=row["priority"] or "Normal",
+            assigned_staff=assigned_name,
+            opened_at=row["created_at"] or "",
+            ticket_number=t_id,
+            close_reason=STALE_CLOSE_REASON.format(days=days),
+        )
+        if result.get("transcript_status") != "delivered":
+            logger.warning("Stale ticket #%s transcript failed; thread kept for retry", t_id)
+            continue
+        try:
+            await log_event(
+                "ticket_closed",
+                user_id=getattr(closer, "id", 0),
+                username=getattr(closer, "display_name", "bot"),
+                guild_id=thread.guild.id if thread.guild else None,
+                channel_id=ch_id,
+                detail=f"Ticket #{t_id} auto-closed after {days} days with no reply: {row['subject'] or 'No subject'}",
+            )
+        except Exception:
+            logger.exception("Failed to log stale ticket close")
+        await _lock_and_archive_thread(thread)
+        closed.append(t_id)
+    return closed
+
+
 # ---------------------------------------------------------------------------
 # Cog
 # ---------------------------------------------------------------------------
@@ -781,6 +991,44 @@ class TicketSystemCog(commands.Cog):
 
     def __init__(self, bot: commands.Bot) -> None:
         self.bot = bot
+        self._stale_task: tasks.Loop | None = None
+
+    async def cog_load(self) -> None:
+        interval = max(60, int(config.ticket_poll_seconds))
+        self._stale_task = tasks.loop(seconds=interval)(self._stale_loop)
+        self._stale_task.start()
+
+    async def cog_unload(self) -> None:
+        if self._stale_task:
+            self._stale_task.cancel()
+
+    async def _stale_loop(self) -> None:
+        try:
+            closed = await close_stale_tickets(self.bot)
+            if closed:
+                logger.info("Auto-closed stale tickets: %s", closed)
+        except Exception:
+            logger.exception("Stale ticket check failed")
+
+    @commands.Cog.listener()
+    async def on_message(self, message: discord.Message) -> None:
+        """Track the last human reply time for open thread tickets."""
+        try:
+            if message.author.bot:
+                return
+            channel = message.channel
+            if not isinstance(channel, discord.Thread):
+                return
+            db = await get_db()
+            cursor = await db.execute(
+                "UPDATE tickets SET last_activity_at = ? WHERE channel_id = ? AND status = 'open' AND is_thread = 1",
+                (utc_now_iso(), channel.id),
+            )
+            await db.commit()
+            if cursor.rowcount:
+                logger.debug("Ticket thread %s activity recorded", channel.id)
+        except Exception:
+            logger.exception("Failed to record ticket thread activity")
 
     @app_commands.command(
         name="setup-support-panel",
@@ -800,7 +1048,7 @@ class TicketSystemCog(commands.Cog):
             title="OPS ROOM Support",
             description=(
                 "Need assistance? Create a ticket and our team will help you.\n\n"
-                "**Create Support Ticket** - General help, installation, account, or technical issues.\n"
+                "**Create Support Ticket** - Opens a private thread that only you and the support team can see.\n"
                 "**Report Bug** - Report a problem with OPS ROOM software."
             ),
             color=0x2563EB,

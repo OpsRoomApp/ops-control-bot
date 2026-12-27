@@ -1,0 +1,210 @@
+"""Private-thread tickets: thread names, close-to-archive, stale auto-close."""
+
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+_SRC = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(_SRC))
+
+os.environ["DATABASE_PATH"] = os.path.join(tempfile.gettempdir(), "ops_control_round2_threads_test.db")
+os.environ.setdefault("DISCORD_TOKEN", "test-token")
+os.environ.setdefault("GUILD_ID", "1")
+os.environ.setdefault("OWNER_USER_ID", "2")
+os.environ.setdefault("ARRIVALS_CHANNEL_ID", "3")
+
+import discord  # noqa: E402
+
+from bot.cogs import ticket_system  # noqa: E402
+from bot.cogs.ticket_system import TicketActionView, close_stale_tickets  # noqa: E402
+from bot.database import close_db, get_db, init_db, run_migrations  # noqa: E402
+from bot.services.ticket_transcript import ticket_thread_name  # noqa: E402
+
+
+class ThreadNameTests(unittest.TestCase):
+    def test_member_and_short_subject(self):
+        self.assertEqual(
+            ticket_thread_name(42, "ExzoNom", "Black Box crash on load"),
+            "ticket-42-exzonom-black-box-crash-on-load",
+        )
+
+    def test_no_subject(self):
+        self.assertEqual(ticket_thread_name(7, "John Doe", ""), "ticket-7-john-doe")
+
+    def test_subject_without_usable_chars(self):
+        self.assertEqual(ticket_thread_name(8, "alice", "!!!"), "ticket-8-alice")
+
+    def test_empty_username_falls_back_to_id(self):
+        self.assertEqual(ticket_thread_name(9, "", "help me", 12345), "ticket-9-12345-help-me")
+
+    def test_length_capped_at_100(self):
+        name = ticket_thread_name(10, "a" * 80, "b" * 80)
+        self.assertLessEqual(len(name), 100)
+        self.assertTrue(name.startswith("ticket-10-"))
+
+
+class _ThreadMock:
+    """Small thread test double that passes isinstance checks where needed."""
+
+    @staticmethod
+    def make(thread_id: int = 500):
+        thread = mock.Mock(spec=discord.Thread)
+        thread.id = thread_id
+        thread.name = "ticket-7-user101-cannot-connect"
+        thread.archived = False
+        thread.delete = mock.AsyncMock()
+        thread.edit = mock.AsyncMock()
+        thread.send = mock.AsyncMock()
+        thread.history = mock.MagicMock()
+        thread.guild = mock.Mock()
+        thread.guild.id = 1
+        thread.guild.get_member.return_value = None
+        return thread
+
+
+class ThreadCloseViewTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        await init_db()
+        await run_migrations()
+        db = await get_db()
+        await db.execute("DELETE FROM tickets")
+        await db.execute("DELETE FROM logs")
+        await db.execute(
+            "INSERT INTO tickets (id, user_id, username, category, priority, subject, description, status,"
+            " created_at, updated_at, channel_id, is_thread) VALUES (?,?,?,?,?,?,?,?,?,?,?,1)",
+            (7, 101, "user101", "support", "Normal", "Cannot connect", "desc", "open",
+             "2026-01-01 10:00:00", "2026-01-01 10:00:00", 500),
+        )
+        await db.commit()
+
+    async def asyncTearDown(self):
+        await close_db()
+
+    def _interaction(self, channel):
+        closer = mock.Mock(spec=discord.Member)
+        closer.id = 5
+        closer.name = "mod"
+        closer.display_name = "Moderator"
+        closer.mention = "<@5>"
+        closer.roles = []
+        closer.guild_permissions = mock.Mock(administrator=True)
+        interaction = mock.Mock()
+        interaction.channel_id = channel.id
+        interaction.channel = channel
+        interaction.user = closer
+        interaction.guild = channel.guild
+        interaction.guild_id = 1
+        interaction.client = mock.Mock()
+        interaction.followup = mock.Mock()
+        interaction.followup.send = mock.AsyncMock()
+        return interaction
+
+    async def test_thread_ticket_closes_locks_and_archives(self):
+        thread = _ThreadMock.make()
+        view = TicketActionView(ticket_num=7)
+        interaction = self._interaction(thread)
+        with mock.patch("bot.cogs.ticket_system.close_ticket_with_transcript",
+                        new=mock.AsyncMock(return_value={"transcript_status": "delivered"})) as close_mock, \
+             mock.patch("bot.cogs.ticket_system.log_ticket_closed", new=mock.AsyncMock()), \
+             mock.patch("bot.cogs.ticket_system._disable_ticket_controls", new=mock.AsyncMock()):
+            await view._close_with_reason(interaction, "Solved")
+
+        close_mock.assert_awaited_once()
+        thread.edit.assert_awaited_once()
+        kwargs = thread.edit.await_args.kwargs
+        self.assertTrue(kwargs.get("locked"))
+        self.assertTrue(kwargs.get("archived"))
+        thread.delete.assert_not_awaited()
+
+    async def test_thread_ticket_kept_when_transcript_fails(self):
+        thread = _ThreadMock.make()
+        view = TicketActionView(ticket_num=7)
+        interaction = self._interaction(thread)
+        with mock.patch("bot.cogs.ticket_system.close_ticket_with_transcript",
+                        new=mock.AsyncMock(return_value={"transcript_status": "failed", "error": "x"})), \
+             mock.patch("bot.cogs.ticket_system.log_ticket_closed", new=mock.AsyncMock()), \
+             mock.patch("bot.cogs.ticket_system._disable_ticket_controls", new=mock.AsyncMock()):
+            await view._close_with_reason(interaction, "Solved")
+
+        thread.edit.assert_not_awaited()
+        thread.delete.assert_not_awaited()
+        self.assertIn("preserved", interaction.followup.send.call_args_list[-1].args[0])
+
+
+class StaleTicketTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        await init_db()
+        await run_migrations()
+        db = await get_db()
+        await db.execute("DELETE FROM tickets")
+        now = datetime.now(timezone.utc)
+        old = (now - timedelta(days=8)).isoformat()
+        fresh = (now - timedelta(days=2)).isoformat()
+        for tid, uid, ch, last, is_thread in (
+            (21, 301, 601, old, 1),    # stale thread -> auto-close
+            (22, 302, 602, fresh, 1),  # thread with recent reply -> keep
+            (23, 303, 603, old, 0),    # legacy channel row -> untouched
+        ):
+            await db.execute(
+                "INSERT INTO tickets (id, user_id, username, category, priority, subject, description, status,"
+                " created_at, updated_at, channel_id, is_thread, last_activity_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (tid, uid, f"user{uid}", "support", "Normal", "Stale test", "desc", "open",
+                 old, old, ch, is_thread, last),
+            )
+        await db.commit()
+
+        self.stale_thread = _ThreadMock.make(601)
+        self.fresh_thread = _ThreadMock.make(602)
+        self.legacy_channel = mock.Mock(spec=discord.TextChannel)
+        self.legacy_channel.id = 603
+        self.bot = mock.Mock()
+        self.bot.user = mock.Mock(id=999)
+        self.bot.user.name = "OPS CONTROL"
+        self.bot.user.display_name = "OPS CONTROL"
+        self.bot.user.mention = "<@999>"
+        channels = {601: self.stale_thread, 602: self.fresh_thread, 603: self.legacy_channel}
+        self.bot.get_channel = lambda cid: channels.get(cid)
+
+    async def asyncTearDown(self):
+        await close_db()
+
+    async def _run(self, transcript_result):
+        with mock.patch.object(ticket_system, "close_ticket_with_transcript",
+                               new=mock.AsyncMock(return_value=transcript_result)) as close_mock, \
+             mock.patch.object(ticket_system, "log_event", new=mock.AsyncMock()):
+            closed = await close_stale_tickets(self.bot, stale_days=7)
+        return closed, close_mock
+
+    async def test_stale_thread_gets_friendly_line_then_transcript_and_archive(self):
+        closed, close_mock = await self._run({"transcript_status": "delivered"})
+        self.assertEqual(closed, [21])
+        # Friendly line posted once in the stale thread before the transcript.
+        self.stale_thread.send.assert_awaited_once()
+        line = self.stale_thread.send.await_args.args[0]
+        self.assertIn("no reply for 7 days", line)
+        close_mock.assert_awaited_once()
+        _, kwargs = close_mock.await_args
+        self.assertEqual(kwargs["ticket_id"], 21)
+        self.assertEqual(kwargs["close_reason"], "Closed automatically after 7 days with no reply")
+        self.assertTrue(self.stale_thread.edit.await_args.kwargs.get("locked"))
+        self.assertTrue(self.stale_thread.edit.await_args.kwargs.get("archived"))
+        # Fresh thread and legacy channel untouched.
+        self.fresh_thread.send.assert_not_awaited()
+        self.fresh_thread.edit.assert_not_awaited()
+        self.legacy_channel.delete.assert_not_awaited()
+
+    async def test_failed_transcript_keeps_the_thread(self):
+        closed, _ = await self._run({"transcript_status": "failed", "error": "archive down"})
+        self.assertEqual(closed, [])
+        self.stale_thread.edit.assert_not_awaited()
+
+
+if __name__ == "__main__":
+    unittest.main()

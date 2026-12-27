@@ -61,6 +61,27 @@ def ticket_channel_name(ticket_number: int, username: str, fallback_id: int = 0)
     return f"ticket-{ticket_number}-{safe}"
 
 
+def ticket_thread_name(
+    ticket_number: int,
+    username: str,
+    subject: str = "",
+    fallback_id: int = 0,
+    max_length: int = 100,
+) -> str:
+    """Build a private-thread ticket name: ticket-{number}-{member}-{short subject}.
+
+    The name starts with the member name and a short subject slug. Falls back
+    to the user ID when the username is empty, and drops the subject when it
+    has no usable characters. Never longer than Discord's thread name limit.
+    """
+    base = ticket_channel_name(ticket_number, username, fallback_id)
+    raw_subject = (subject or "").strip()
+    short_subject = sanitize_channel_name(raw_subject)[:40].strip("-") if raw_subject else ""
+    if short_subject:
+        base = f"{base}-{short_subject}"
+    return base[:max_length].rstrip("-")
+
+
 def build_html_transcript(
     *,
     ticket_number: int,
@@ -154,8 +175,13 @@ def build_plaintext_transcript(
     return "\n".join(lines)
 
 
-async def fetch_channel_history(channel: discord.TextChannel, limit: int = 2000) -> list[dict[str, Any]]:
-    """Fetch chronological message history (text, attachments, embed summaries)."""
+async def fetch_channel_history(
+    channel: discord.TextChannel | discord.Thread, limit: int = 2000
+) -> list[dict[str, Any]]:
+    """Fetch chronological message history (text, attachments, embed summaries).
+
+    Works for both text channels and threads (tickets open as private threads).
+    """
     messages: list[dict[str, Any]] = []
     async for msg in channel.history(limit=limit, oldest_first=True):
         messages.append({
@@ -262,7 +288,7 @@ async def _safe_body(resp: aiohttp.ClientResponse) -> str:
 
 async def close_ticket_with_transcript(
     bot: commands.Bot,
-    channel: discord.TextChannel,
+    channel: discord.TextChannel | discord.Thread,
     closer: discord.Member,
     *,
     ticket_id: int,
@@ -516,7 +542,7 @@ async def close_ticket_with_transcript(
     return result
 
 
-async def _notify_staff_retry(channel: discord.TextChannel, ticket_number: int, error: str) -> None:
+async def _notify_staff_retry(channel: discord.TextChannel | discord.Thread, ticket_number: int, error: str) -> None:
     """Notify staff that archiving failed and the ticket must be retried."""
     try:
         await channel.send(
@@ -529,7 +555,7 @@ async def _notify_staff_retry(channel: discord.TextChannel, ticket_number: int, 
         logger.exception("Failed to notify staff about transcript failure")
 
 
-async def _disable_ticket_controls(channel: discord.TextChannel) -> None:
+async def _disable_ticket_controls(channel: discord.TextChannel | discord.Thread) -> None:
     """Disable buttons on ticket control messages (lock the ticket)."""
     try:
         async for msg in channel.history(limit=50):

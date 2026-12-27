@@ -35,6 +35,7 @@ class OpsControlBot(commands.Bot):
         intents = discord.Intents.default()
         intents.message_content = True
         intents.members = True  # Required for on_member_join welcome system
+        intents.presences = True  # Streamer role auto-add while a member is streaming
 
         super().__init__(
             command_prefix=commands.when_mentioned,

@@ -180,6 +180,44 @@ class Config:
     ticket_transcript_channel_id: int = field(
         default_factory=lambda: _env_int("TICKET_TRANSCRIPT_CHANNEL_ID", 0)
     )
+    # Channel where tickets are opened as private threads (submit-ticket).
+    ticket_panel_channel_id: int = field(
+        default_factory=lambda: _env_int("TICKET_PANEL_CHANNEL_ID", 0)
+    )
+    # Tickets with no reply after this many days are closed automatically.
+    ticket_stale_days: int = field(
+        default_factory=lambda: _env_int("TICKET_STALE_DAYS", 7)
+    )
+    ticket_poll_seconds: int = field(
+        default_factory=lambda: _env_int("TICKET_POLL_SECONDS", 1800)
+    )
+
+    # -- Dynamic roles (Now Flying, Streamer, Butter, Photographer of the Week) --
+    now_flying_role_id: int = field(
+        default_factory=lambda: _env_int("NOW_FLYING_ROLE_ID", 0)
+    )
+    butter_role_id: int = field(
+        default_factory=lambda: _env_int("BUTTER_ROLE_ID", 0)
+    )
+    streamer_role_id: int = field(
+        default_factory=lambda: _env_int("STREAMER_ROLE_ID", 0)
+    )
+    # Soft landing threshold: Butter is earned when the landing rate the app
+    # reports is closer to zero than this many fpm (and is a real landing).
+    butter_max_fpm: int = field(
+        default_factory=lambda: _env_int("BUTTER_MAX_FPM", 100)
+    )
+
+    # -- Photo of the week --
+    photo_channel_id: int = field(
+        default_factory=lambda: _env_int("PHOTO_CHANNEL_ID", 0)
+    )
+    photographer_role_id: int = field(
+        default_factory=lambda: _env_int("PHOTOGRAPHER_ROLE_ID", 0)
+    )
+    photo_poll_seconds: int = field(
+        default_factory=lambda: _env_int("PHOTO_POLL_SECONDS", 300)
+    )
 
     # -- Moderation / automod (B2) --
     mod_log_channel_id: int = field(

@@ -18,6 +18,7 @@ import discord
 
 from bot.config import config
 from bot.database import get_db
+from bot.services.dynamic_roles import apply_butter_if_earned, apply_now_flying
 from bot.utils.helpers import resolve_text_channel, utc_now_iso
 
 if TYPE_CHECKING:
@@ -291,6 +292,25 @@ async def dispatch_flight_event(bot: commands.Bot, payload: dict[str, Any]) -> d
             logger.warning("Cannot send flight event to channel %s", target.id)
         except discord.HTTPException:
             logger.exception("Failed to send flight event embed")
+
+    # Dynamic roles: Now Flying after the takeoff post, removed after the
+    # landing post; Butter when the app reports a soft landing.
+    discord_id = int(payload.get("discord_id") or 0)
+    if discord_id > 0:
+        if event_type == "takeoff":
+            try:
+                await apply_now_flying(bot, discord_id, True)
+            except Exception:
+                logger.exception("Now Flying role add failed for %s", discord_id)
+        elif event_type == "landing":
+            try:
+                await apply_now_flying(bot, discord_id, False)
+            except Exception:
+                logger.exception("Now Flying role remove failed for %s", discord_id)
+            try:
+                await apply_butter_if_earned(bot, payload)
+            except Exception:
+                logger.exception("Butter role check failed for %s", discord_id)
 
     # Post-landing extras: PIREP card DM + milestone/personal-best ping.
     if event_type == "landing":

@@ -57,6 +57,11 @@ _REQUIRED_COGS: list[str] = [
     "bot.cogs.release_autopost",
     # Member join/leave logs in the staff log channel (join time stored in SQLite)
     "bot.cogs.member_logs",
+    # Dynamic roles: Streamer role follows Discord presence (Now Flying and
+    # Butter are granted by the flight event paths in services/)
+    "bot.cogs.dynamic_roles_cog",
+    # Photo of the week contest: entries, Monday vote, Sunday winner
+    "bot.cogs.photo_of_week",
 ]
 
 

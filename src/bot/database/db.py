@@ -437,6 +437,65 @@ CREATE TABLE IF NOT EXISTS member_joins (
     PRIMARY KEY (guild_id, user_id)
 );
 
+-- Roles the bot added by itself (Streamer while the member is streaming).
+-- The bot only removes a role again when a row exists here, so a role that a
+-- member picked by hand in #choose-roles is never removed.
+CREATE TABLE IF NOT EXISTS auto_roles (
+    discord_id  INTEGER NOT NULL,
+    role_id     INTEGER NOT NULL,
+    added_at    TEXT    NOT NULL,
+    PRIMARY KEY (discord_id, role_id)
+);
+
+-- Photo of the week: one entry per member per week (Monday date key).
+CREATE TABLE IF NOT EXISTS photo_entries (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_start  TEXT    NOT NULL,
+    user_id     INTEGER NOT NULL,
+    username    TEXT,
+    message_id  INTEGER,
+    channel_id  INTEGER,
+    image_url   TEXT    NOT NULL,
+    created_at  TEXT    NOT NULL,
+    UNIQUE(week_start, user_id)
+);
+
+-- One row per vote message (max 10 entries per message) with its entries.
+CREATE TABLE IF NOT EXISTS photo_vote_messages (
+    message_id  INTEGER PRIMARY KEY,
+    week_start  TEXT    NOT NULL,
+    entries     TEXT    NOT NULL
+);
+
+-- One row per photo week: opened vote, skipped (no entries) or closed.
+CREATE TABLE IF NOT EXISTS photo_weeks (
+    week_start       TEXT PRIMARY KEY,
+    status           TEXT NOT NULL,
+    opened_at        TEXT,
+    closed_at        TEXT,
+    winner_id        INTEGER,
+    winner_name      TEXT,
+    winner_votes     INTEGER,
+    winner_message_id INTEGER
+);
+
+-- Winner history (newest first in the pinned post).
+CREATE TABLE IF NOT EXISTS photo_winners (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_start  TEXT    NOT NULL,
+    user_id     INTEGER NOT NULL,
+    username    TEXT,
+    image_url   TEXT,
+    votes       INTEGER NOT NULL DEFAULT 0,
+    won_at      TEXT    NOT NULL
+);
+
+-- Small key/value store (pinned winners message id, current role holder).
+CREATE TABLE IF NOT EXISTS photo_settings (
+    key    TEXT PRIMARY KEY,
+    value  TEXT
+);
+
 """
 
 
@@ -636,6 +695,9 @@ async def run_migrations() -> None:
         "ALTER TABLE bugs ADD COLUMN assigned_to INTEGER",
         # v0.25.55 - ticket close reason (B1)
         "ALTER TABLE tickets ADD COLUMN close_reason TEXT",
+        # round 2 - private-thread tickets: thread flag + last human reply time
+        "ALTER TABLE tickets ADD COLUMN is_thread INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE tickets ADD COLUMN last_activity_at TEXT",
         # v0.25.55 - hosted transcript URL (B1 + C1)
         "ALTER TABLE tickets ADD COLUMN transcript_url TEXT",
         # v0.25.55 - announcement scheduling + templates (C2)
