@@ -23,6 +23,7 @@ from typing import Any
 import aiohttp
 
 from bot.config import config
+from bot.database import get_db
 
 logger = logging.getLogger("ops_control.services.pro")
 
@@ -366,6 +367,10 @@ async def reconcile_pro_roles(bot) -> dict[str, Any]:
             continue
         if outcome.get("changed"):
             result["added"] += 1
+            try:
+                await send_pro_welcome(bot, uid)
+            except Exception:
+                logger.exception("Pro welcome failed for %s", uid)
     if result["checked"]:
         logger.info(
             "Pro role sync: %s active, %s role(s) added, %s failed",
@@ -374,3 +379,116 @@ async def reconcile_pro_roles(bot) -> dict[str, Any]:
             result["failed"],
         )
     return result
+
+
+# ---------------------------------------------------------------------------
+# Pro channel messages: welcome and career rank-up
+# ---------------------------------------------------------------------------
+
+PRO_WELCOME = "Welcome to Pro, {mention}."
+RANK_UP_MESSAGES = {
+    ("cadet", "first_officer"): "{mention} is now First Officer.",
+    ("first_officer", "captain"): "{mention} is now Captain.",
+}
+
+
+def resolve_pro_channel(bot):
+    """Return the Pro text channel by configured ID or name. No permissions work."""
+    guild = bot.get_guild(config.guild_id)
+    channel = None
+    channel_id = int(getattr(config, "pro_channel_id", 0) or 0)
+    if channel_id:
+        if hasattr(bot, "get_channel"):
+            channel = bot.get_channel(channel_id)
+        if channel is None and guild is not None and hasattr(guild, "get_channel"):
+            channel = guild.get_channel(channel_id)
+    if channel is None and guild is not None:
+        pro_name = str(getattr(config, "pro_channel_name", "pro") or "pro")
+        for candidate in list(getattr(guild, "text_channels", []) or []):
+            if getattr(candidate, "name", None) == pro_name:
+                channel = candidate
+                break
+    return channel
+
+
+async def _ensure_pro_welcome_table(db) -> None:
+    await db.execute(
+        """
+        CREATE TABLE IF NOT EXISTS pro_welcomes (
+            discord_id INTEGER PRIMARY KEY,
+            welcomed_at TEXT NOT NULL
+        )
+        """
+    )
+    await db.commit()
+
+
+async def send_pro_welcome(bot, discord_id: int) -> dict[str, Any]:
+    """Post one welcome message in the Pro channel the first time a member gets Pro.
+
+    Idempotent per Discord ID via the bot DB (pro_welcomes). Never raises:
+    a missing channel or Discord error is logged and returned as skipped.
+    """
+    try:
+        uid = int(discord_id)
+    except (TypeError, ValueError):
+        return {"ok": False, "skipped": "bad_discord_id"}
+    if uid <= 0:
+        return {"ok": False, "skipped": "bad_discord_id"}
+
+    channel = resolve_pro_channel(bot)
+    if channel is None or not hasattr(channel, "send"):
+        logger.warning("Pro welcome for %s skipped: Pro channel not found", uid)
+        return {"ok": False, "skipped": "no_pro_channel", "discord_id": uid}
+
+    db = await get_db()
+    try:
+        await _ensure_pro_welcome_table(db)
+        cur = await db.execute("SELECT 1 FROM pro_welcomes WHERE discord_id = ?", (uid,))
+        if await cur.fetchone() is not None:
+            return {"ok": True, "skipped": "already_welcomed", "discord_id": uid}
+        message = PRO_WELCOME.format(mention=f"<@{uid}>")
+        try:
+            sent = await channel.send(message)
+        except Exception as exc:
+            logger.warning("Pro welcome for %s failed: %s", uid, exc.__class__.__name__)
+            return {"ok": False, "skipped": "send_failed", "discord_id": uid}
+        from bot.utils.helpers import utc_now_iso
+
+        await db.execute(
+            "INSERT OR IGNORE INTO pro_welcomes(discord_id, welcomed_at) VALUES (?, ?)",
+            (uid, utc_now_iso()),
+        )
+        await db.commit()
+        logger.info("Pro welcome posted in #%s for %s", getattr(channel, "name", "pro"), uid)
+        return {"ok": True, "sent": True, "discord_id": uid, "message_id": getattr(sent, "id", None)}
+    except Exception as exc:
+        logger.warning("Pro welcome for %s skipped: %s", uid, exc.__class__.__name__)
+        return {"ok": False, "skipped": "error", "discord_id": uid}
+
+
+async def post_career_rank_up(bot, payload: dict[str, Any]) -> dict[str, Any]:
+    """Post one short career rank-up line in the Pro channel.
+
+    Payload: discord_id, from_rank, to_rank. Only cadet -> first_officer and
+    first_officer -> captain are supported. Raises ValueError when the
+    payload or channel is unusable so the pending action retries cleanly.
+    """
+    try:
+        uid = int(payload.get("discord_id", 0) or 0)
+    except (TypeError, ValueError):
+        raise ValueError("Invalid discord_id in career_rank payload")
+    if uid <= 0:
+        raise ValueError("Missing discord_id in career_rank payload")
+    from_rank = str(payload.get("from_rank") or "").strip().lower()
+    to_rank = str(payload.get("to_rank") or "").strip().lower()
+    template = RANK_UP_MESSAGES.get((from_rank, to_rank))
+    if template is None:
+        raise ValueError(f"Unsupported career_rank transition: {from_rank!r} -> {to_rank!r}")
+    channel = resolve_pro_channel(bot)
+    if channel is None or not hasattr(channel, "send"):
+        raise ValueError("Pro channel not found")
+    message = template.format(mention=f"<@{uid}>")
+    sent = await channel.send(message)
+    logger.info("Career rank-up posted in #%s for %s (%s -> %s)", getattr(channel, "name", "pro"), uid, from_rank, to_rank)
+    return {"ok": True, "sent": True, "discord_id": uid, "from_rank": from_rank, "to_rank": to_rank, "message_id": getattr(sent, "id", None)}

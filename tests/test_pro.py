@@ -102,6 +102,11 @@ class FakeChannel:
         self.name = name
         self.overwrites = dict(overwrites or {})
         self.permission_calls: list = []
+        self.messages: list = []
+
+    async def send(self, content=None, **kw):
+        self.messages.append(content)
+        return mock.Mock(id=9000 + len(self.messages))
 
     async def set_permissions(self, target, **kwargs):
         self.permission_calls.append((target, kwargs))
@@ -534,6 +539,111 @@ class ProStartupListenerTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Manage Roles", joined)
         # second ready event is a no-op
         await cog.on_ready()
+
+
+class ProMessageTests(unittest.IsolatedAsyncioTestCase):
+    """Pro channel welcome once, and one short career rank-up line."""
+
+    async def asyncSetUp(self):
+        self.cfg = _cfg(pro_channel_id=77)
+        self.patch = mock.patch.object(pro_service, "config", self.cfg)
+        self.patch.start()
+        db = await get_db()
+        await init_db()
+        await db.execute("DELETE FROM pending_actions")
+        await db.execute("DELETE FROM sqlite_sequence WHERE name = 'pending_actions'")
+        await db.execute("DROP TABLE IF EXISTS pro_welcomes")
+        await db.commit()
+        self.guild = FakeGuild(manage_roles=True)
+        self.role = FakeRole(500, "Pro")
+        self.guild.roles.append(self.role)
+        self.member = FakeMember(42)
+        self.guild.members[42] = self.member
+        self.channel = FakeChannel(77, "pro")
+        self.guild.text_channels.append(self.channel)
+        self.bot = FakeBot(self.guild)
+
+    async def asyncTearDown(self):
+        await close_db()
+        self.patch.stop()
+
+    async def _insert(self, payload: dict) -> int:
+        action_type = "career_rank" if "from_rank" in payload else "pro_role"
+        db = await get_db()
+        cur = await db.execute(
+            "INSERT INTO pending_actions (action_type, payload_json, status, created_at) VALUES (?, ?, 'pending', ?)",
+            (action_type, json.dumps(payload), "2026-01-01T00:00:00"),
+        )
+        await db.commit()
+        return cur.lastrowid
+
+    async def _row(self, action_id: int):
+        db = await get_db()
+        cur = await db.execute(
+            "SELECT status, result_json, error FROM pending_actions WHERE id = ?", (action_id,)
+        )
+        return await cur.fetchone()
+
+    async def test_pro_welcome_posts_once_when_role_granted(self):
+        aid = await self._insert({"discord_id": 42, "action": "add"})
+        await pa.process_pending_actions(self.bot)
+        row = await self._row(aid)
+        self.assertEqual(row["status"], "completed")
+        self.assertEqual(self.channel.messages, ["Welcome to Pro, <@42>."])
+
+        # A repeated add is a no-op and must not post a second welcome.
+        aid2 = await self._insert({"discord_id": 42, "action": "add"})
+        await pa.process_pending_actions(self.bot)
+        row2 = await self._row(aid2)
+        self.assertEqual(row2["status"], "completed")
+        self.assertEqual(self.channel.messages, ["Welcome to Pro, <@42>."])
+
+        # Removing and granting again also does not double the welcome.
+        await self._insert({"discord_id": 42, "action": "remove"})
+        await pa.process_pending_actions(self.bot)
+        await self._insert({"discord_id": 42, "action": "add"})
+        await pa.process_pending_actions(self.bot)
+        self.assertEqual(self.channel.messages, ["Welcome to Pro, <@42>."])
+
+    async def test_career_rank_up_posts_one_short_line_for_each_step(self):
+        aid = await self._insert(
+            {"discord_id": 42, "from_rank": "cadet", "to_rank": "first_officer"}
+        )
+        await pa.process_pending_actions(self.bot)
+        row = await self._row(aid)
+        self.assertEqual(row["status"], "completed")
+        self.assertEqual(self.channel.messages, ["<@42> is now First Officer."])
+
+        aid2 = await self._insert(
+            {"discord_id": 42, "from_rank": "first_officer", "to_rank": "captain"}
+        )
+        await pa.process_pending_actions(self.bot)
+        row2 = await self._row(aid2)
+        self.assertEqual(row2["status"], "completed")
+        self.assertEqual(
+            self.channel.messages,
+            ["<@42> is now First Officer.", "<@42> is now Captain."],
+        )
+
+    async def test_career_rank_unsupported_transition_fails_without_posting(self):
+        aid = await self._insert(
+            {"discord_id": 42, "from_rank": "cadet", "to_rank": "captain"}
+        )
+        for _ in range(3):
+            await pa.process_pending_actions(self.bot)
+        row = await self._row(aid)
+        self.assertEqual(row["status"], "failed")
+        self.assertIn("Unsupported career_rank transition", row["error"])
+        self.assertEqual(self.channel.messages, [])
+
+    async def test_missing_pro_channel_skips_welcome_but_keeps_role(self):
+        self.guild.text_channels = []
+        aid = await self._insert({"discord_id": 42, "action": "add"})
+        await pa.process_pending_actions(self.bot)
+        row = await self._row(aid)
+        self.assertEqual(row["status"], "completed")
+        self.assertIn(self.role, self.member.roles)
+        self.assertEqual(self.channel.messages, [])
 
 
 if __name__ == "__main__":

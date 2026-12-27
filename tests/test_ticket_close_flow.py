@@ -34,7 +34,7 @@ os.environ.setdefault("PENDING_ACTION_POLL_SECONDS", "2")
 import discord  # noqa: E402
 
 from bot.cogs.ticket_system import CloseReasonModal, TicketActionView  # noqa: E402
-from bot.database import get_db, init_db  # noqa: E402
+from bot.database import close_db, get_db, init_db  # noqa: E402
 from bot.services.ticket_transcript import close_ticket_with_transcript  # noqa: E402
 
 HOSTED_URL = "https://opsroom.live/transcripts/7"
@@ -71,6 +71,7 @@ class CloseReasonModalTests(unittest.TestCase):
 class TicketCloseFlowTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM tickets")
         await db.execute("DELETE FROM bugs")

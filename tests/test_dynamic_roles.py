@@ -21,7 +21,7 @@ os.environ.setdefault("ARRIVALS_CHANNEL_ID", "3")
 
 import discord  # noqa: E402
 
-from bot.database import get_db, init_db  # noqa: E402
+from bot.database import close_db, get_db, init_db  # noqa: E402
 from bot.services import community as community_service  # noqa: E402
 from bot.services import dynamic_roles as dr  # noqa: E402
 
@@ -132,6 +132,7 @@ class StreamActivityTests(unittest.TestCase):
 class NowFlyingAndButterTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM auto_roles")
         await db.commit()
@@ -177,6 +178,7 @@ class NowFlyingAndButterTests(unittest.IsolatedAsyncioTestCase):
 class StreamerPresenceTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM auto_roles")
         await db.commit()
@@ -206,6 +208,7 @@ class StreamerPresenceTests(unittest.IsolatedAsyncioTestCase):
 class FlightEventHookTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM community_flights")
         await db.execute("DELETE FROM flight_logs")

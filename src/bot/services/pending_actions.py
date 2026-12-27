@@ -301,6 +301,7 @@ KNOWN_ACTION_TYPES: frozenset[str] = frozenset({
     "roadmap_update",  # v0.26: roadmap publish from the admin panel
     "feedback_new",    # v0.26: feedback/feature-request forum thread
     "pro_role",        # OPS ROOM Pro: add/remove the Pro role on redeem/refund
+    "career_rank",     # OPS ROOM Pro: career rank-up post to the Pro channel
 })
 
 
@@ -328,6 +329,7 @@ async def _execute(bot: commands.Bot, action_type: str, payload: dict[str, Any])
         "feedback_new": _dispatch_feedback_new,
         # OPS ROOM Pro role: admin-api enqueues this on refund / chargeback
         "pro_role": _dispatch_pro_role,
+        "career_rank": _dispatch_career_rank,
         # Legacy aliases (processed for backwards compatibility)
         "announce_dispatch": _dispatch_announcement,
         "beta_role_change": _dispatch_legacy_beta,
@@ -526,7 +528,7 @@ async def _dispatch_pro_role(bot: commands.Bot, payload: dict[str, Any]) -> dict
     completed no-op, and a member that left the server is skipped (a role
     cannot exist for someone who is not in the guild).
     """
-    from bot.services.pro import ProRoleSetupError, apply_pro_role
+    from bot.services.pro import ProRoleSetupError, apply_pro_role, send_pro_welcome
 
     try:
         discord_id = int(payload.get("discord_id", 0) or 0)
@@ -549,7 +551,19 @@ async def _dispatch_pro_role(bot: commands.Bot, payload: dict[str, Any]) -> dict
         return result
     if result.get("changed"):
         logger.info("pro_role %s applied to %s", action, discord_id)
+        if action == "add":
+            try:
+                await send_pro_welcome(bot, discord_id)
+            except Exception:
+                logger.exception("Pro welcome failed for %s", discord_id)
     return result
+
+
+async def _dispatch_career_rank(bot: commands.Bot, payload: dict[str, Any]) -> dict[str, Any]:
+    """Post a short career rank-up line in the Pro channel."""
+    from bot.services.pro import post_career_rank_up
+
+    return await post_career_rank_up(bot, payload)
 
 
 async def _dispatch_legacy_beta(bot: commands.Bot, payload: dict[str, Any]) -> None:

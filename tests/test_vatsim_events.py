@@ -38,7 +38,7 @@ os.environ.setdefault("PENDING_ACTION_POLL_SECONDS", "2")
 import discord  # noqa: E402
 
 from bot.cogs.vatsim_events import VatsimEvents  # noqa: E402
-from bot.database import get_db, init_db  # noqa: E402
+from bot.database import close_db, get_db, init_db  # noqa: E402
 
 CHANNEL_ID = 999
 
@@ -98,6 +98,7 @@ def _event_dict(event_id: str, starts_in_minutes: int) -> dict:
 class VatsimEventsTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM vatsim_events")
         await db.commit()

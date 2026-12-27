@@ -30,7 +30,7 @@ os.environ.setdefault("PENDING_ACTION_MAX_ATTEMPTS", "3")
 os.environ.setdefault("PENDING_ACTION_POLL_SECONDS", "2")
 
 from bot.cogs.moderation import Moderation  # noqa: E402
-from bot.database import get_db, init_db  # noqa: E402
+from bot.database import close_db, get_db, init_db  # noqa: E402
 
 
 class FakeResponse:
@@ -112,6 +112,7 @@ class FakeMember:
 class ModerationCommandTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM moderation_cases")
         await db.execute("DELETE FROM automod_config")
@@ -203,6 +204,7 @@ class ModerationCommandTests(unittest.IsolatedAsyncioTestCase):
 class AutomodTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM moderation_cases")
         await db.execute("DELETE FROM automod_config")

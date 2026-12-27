@@ -31,7 +31,7 @@ os.environ.setdefault("OWNER_USER_ID", "2")
 os.environ.setdefault("ARRIVALS_CHANNEL_ID", "3")
 
 from bot.cogs.moderation import Moderation  # noqa: E402
-from bot.database import get_db, init_db  # noqa: E402
+from bot.database import close_db, get_db, init_db  # noqa: E402
 
 
 def _scambait_config():
@@ -131,6 +131,7 @@ class FakeMessage:
 class ScambaitTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM moderation_cases")
         await db.execute("DELETE FROM automod_config")

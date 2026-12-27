@@ -147,6 +147,11 @@ class ProCog(commands.Cog):
                 ephemeral=True,
             )
             return
+        if outcome.get("changed"):
+            try:
+                await pro_service.send_pro_welcome(self.bot, interaction.user.id)
+            except Exception:
+                logger.exception("Pro welcome failed after redeem for %s", interaction.user.id)
         await interaction.followup.send(
             "Pro is active on your Discord account. You now have the Pro role and access to the Pro channel.",
             ephemeral=True,

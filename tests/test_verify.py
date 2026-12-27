@@ -29,7 +29,7 @@ os.environ.setdefault("ARRIVALS_CHANNEL_ID", "7777")
 
 from bot.cogs.verify import Verify, VerifyView  # noqa: E402
 from bot.cogs.welcome import WelcomeCog  # noqa: E402
-from bot.database import get_db, init_db  # noqa: E402
+from bot.database import close_db, get_db, init_db  # noqa: E402
 
 
 def _verify_config():
@@ -142,6 +142,7 @@ class FakeInteraction:
 class VerifyViewTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM moderation_cases")
         await db.execute("DELETE FROM guild_settings")
@@ -197,6 +198,7 @@ class VerifyViewTests(unittest.IsolatedAsyncioTestCase):
 class VerifySetupTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()
+        self.addAsyncCleanup(close_db)
         db = await get_db()
         await db.execute("DELETE FROM guild_settings")
         await db.execute("DELETE FROM logs")
