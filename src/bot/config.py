@@ -356,6 +356,15 @@ class Config:
     pro_channel_id: int = field(default_factory=lambda: _env_int("PRO_CHANNEL_ID", 0))
     pro_channel_name: str = field(default_factory=lambda: _env_str("PRO_CHANNEL_NAME", "pro"))
 
+    # -- Career ladder channel (rank-up posts with the rank card) --
+    # Public read-only channel under LIVE OPERATIONS. Empty id = resolve by name.
+    career_ladder_channel_id: int = field(default_factory=lambda: _env_int("CAREER_LADDER_CHANNEL_ID", 0))
+    career_ladder_channel_name: str = field(
+        default_factory=lambda: _env_str("CAREER_LADDER_CHANNEL_NAME", "career-ladder")
+    )
+    # Folder with the app airline logo catalog (ICAO.png). Empty = ASSETS_DIR/airline-logos.
+    airline_logo_dir: str = field(default_factory=lambda: _env_str("AIRLINE_LOGO_DIR", ""))
+
     # -- Release auto-post (update.json / GitHub -> announcement channel) --
     release_autopost_enabled: bool = field(
         default_factory=lambda: _env_bool("RELEASE_AUTOPOST_ENABLED", True)

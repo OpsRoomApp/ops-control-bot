@@ -49,6 +49,10 @@ services:
       - PRO_ROLE_NAME=${PRO_ROLE_NAME:-Pro}
       - PRO_CHANNEL_ID=${PRO_CHANNEL_ID:-}
       - PRO_CHANNEL_NAME=${PRO_CHANNEL_NAME:-pro}
+      # Career ladder: public rank-up posts + rank card (never the Pro channel)
+      - CAREER_LADDER_CHANNEL_ID=${CAREER_LADDER_CHANNEL_ID:-}
+      - CAREER_LADDER_CHANNEL_NAME=${CAREER_LADDER_CHANNEL_NAME:-career-ladder}
+      - AIRLINE_LOGO_DIR=${AIRLINE_LOGO_DIR:-}
       # Release auto-post (update.json / GitHub -> announcement channel)
       - RELEASE_AUTOPOST_ENABLED=${RELEASE_AUTOPOST_ENABLED:-true}
       - RELEASE_AUTOPOST_POLL_SECONDS=${RELEASE_AUTOPOST_POLL_SECONDS:-300}

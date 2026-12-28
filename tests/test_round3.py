@@ -722,7 +722,7 @@ class QuickReplyTests(unittest.IsolatedAsyncioTestCase):
 
             pro_group = ProCog.__dict__["pro"]
             self.assertEqual(pro_group.name, "pro")
-            self.assertEqual(sorted(c.name for c in pro_group.commands), ["info", "redeem", "status"])
+            self.assertEqual(sorted(c.name for c in pro_group.commands), ["gift", "info", "redeem", "status"])
 
             plain = mock.Mock(spec=discord.Member)
             plain.id = 55

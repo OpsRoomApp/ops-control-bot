@@ -393,10 +393,8 @@ PRO_WELCOME = "Welcome to Pro, {mention}."
 PRO_POST_MIN_INTERVAL_SECONDS = 2.0
 _post_lock: asyncio.Lock | None = None
 _last_post_at = 0.0
-RANK_UP_MESSAGES = {
-    ("cadet", "first_officer"): "{mention} is now First Officer.",
-    ("first_officer", "captain"): "{mention} is now Captain.",
-}
+# Rank-up posts go to #career-ladder (public, read-only for members), never to
+# #pro. The Pro welcome stays in #pro. See services/career.py and rank_card.py.
 
 
 def resolve_pro_channel(bot):
@@ -418,19 +416,44 @@ def resolve_pro_channel(bot):
     return channel
 
 
-async def _pro_send(channel, message: str):
-    """Send one Pro channel message, keeping a gap between posts."""
+def resolve_career_channel(bot):
+    """Return the career ladder text channel by configured ID or name. No permissions work."""
+    guild = bot.get_guild(config.guild_id)
+    channel = None
+    channel_id = int(getattr(config, "career_ladder_channel_id", 0) or 0)
+    if channel_id:
+        if hasattr(bot, "get_channel"):
+            channel = bot.get_channel(channel_id)
+        if channel is None and guild is not None and hasattr(guild, "get_channel"):
+            channel = guild.get_channel(channel_id)
+    if channel is None and guild is not None:
+        want = str(getattr(config, "career_ladder_channel_name", "career-ladder") or "career-ladder")
+        for candidate in list(getattr(guild, "text_channels", []) or []):
+            if getattr(candidate, "name", None) == want:
+                channel = candidate
+                break
+    return channel
+
+
+async def _pro_send(channel, message: str = None, **kwargs):
+    """Send one channel message, keeping a gap between posts.
+
+    Accepts the normal channel.send keyword arguments (file, allowed_mentions).
+    """
     global _post_lock, _last_post_at
     interval = float(PRO_POST_MIN_INTERVAL_SECONDS or 0)
+    payload: dict[str, Any] = dict(kwargs)
+    if message is not None:
+        payload["content"] = message
     if interval <= 0:
-        return await channel.send(message)
+        return await channel.send(**payload)
     if _post_lock is None:
         _post_lock = asyncio.Lock()
     async with _post_lock:
         wait = interval - (time.monotonic() - _last_post_at)
         if wait > 0:
             await asyncio.sleep(wait)
-        sent = await channel.send(message)
+        sent = await channel.send(**payload)
         _last_post_at = time.monotonic()
         return sent
 
@@ -491,31 +514,144 @@ async def send_pro_welcome(bot, discord_id: int) -> dict[str, Any]:
         return {"ok": False, "skipped": "error", "discord_id": uid}
 
 
-async def post_career_rank_up(bot, payload: dict[str, Any]) -> dict[str, Any]:
-    """Post one short career rank-up line in the Pro channel.
+CAREER_PUBLIC_TABLE_SQL = """
+CREATE TABLE IF NOT EXISTS career_public (
+    discord_id INTEGER PRIMARY KEY,
+    rank_id TEXT NOT NULL,
+    airline TEXT NOT NULL DEFAULT '',
+    airline_code TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL
+)
+"""
 
-    Payload: discord_id, from_rank, to_rank. Only cadet -> first_officer and
-    first_officer -> captain are supported. Raises ValueError when the
-    payload or channel is unusable so the pending action retries cleanly.
+
+async def _ensure_career_table(db) -> None:
+    await db.execute(CAREER_PUBLIC_TABLE_SQL)
+    await db.commit()
+
+
+async def get_public_rank(db, discord_id: int) -> str:
+    """Highest rank already posted for this member ("" when none)."""
+    await _ensure_career_table(db)
+    cur = await db.execute("SELECT rank_id FROM career_public WHERE discord_id = ?", (int(discord_id),))
+    row = await cur.fetchone()
+    return str(row["rank_id"]) if row is not None else ""
+
+
+def _career_candidates(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Collect career profiles from a career_rank payload.
+
+    Supported shapes (old admin-api and new):
+      * {"profiles": [{rank_id, airline, airline_code, progress}, ...]}
+      * {"to_rank": ..., "airline": ..., "airline_code": ..., "progress": ...}
+      * {"profile": {rank_id, airline, ...}}
+      * legacy {"from_rank": ..., "to_rank": ...}  (no airline: cannot post)
     """
+    candidates: list[dict[str, Any]] = []
+    raw_profiles = payload.get("profiles")
+    if isinstance(raw_profiles, list):
+        candidates.extend(item for item in raw_profiles if isinstance(item, dict))
+    nested = payload.get("profile")
+    if isinstance(nested, dict):
+        candidates.append(nested)
+    single = {
+        key: payload.get(key)
+        for key in (
+            "rank_id", "rank", "to_rank", "new_rank_id", "contract_rank",
+            "airline", "airline_name", "airline_code", "airline_icao",
+            "progress", "percent", "profile_id", "profile_name",
+        )
+        if payload.get(key) is not None
+    }
+    if single:
+        candidates.append(single)
+    return candidates
+
+
+async def post_career_rank_up(bot, payload: dict[str, Any]) -> dict[str, Any]:
+    """Post one career rank-up in #career-ladder with the rank card.
+
+    The public rank is the HIGHEST rank across all career profiles in the
+    payload (or the single new rank when no profile list is sent). It is never
+    lowered by a new profile: the highest rank already posted for the member is
+    kept in the bot DB (career_public) and any lower or equal rank is skipped.
+    The airline named is the airline where that rank was earned.
+
+    Raises ValueError for an unusable payload or a missing channel, so the
+    pending action retries cleanly. A lower/equal rank is not an error.
+    """
+    from io import BytesIO
+
+    import discord
+
+    from bot.services import career as career_service
+    from bot.services import rank_card
+
     try:
         uid = int(payload.get("discord_id", 0) or 0)
     except (TypeError, ValueError):
         raise ValueError("Invalid discord_id in career_rank payload")
     if uid <= 0:
         raise ValueError("Missing discord_id in career_rank payload")
-    from_rank = str(payload.get("from_rank") or "").strip().lower()
-    to_rank = str(payload.get("to_rank") or "").strip().lower()
-    template = RANK_UP_MESSAGES.get((from_rank, to_rank))
-    if template is None:
-        raise ValueError(f"Unsupported career_rank transition: {from_rank!r} -> {to_rank!r}")
-    channel = resolve_pro_channel(bot)
+
+    best = career_service.select_highest_profile(_career_candidates(payload))
+    if best is None:
+        raise ValueError("Unsupported career_rank payload: no known career rank")
+    if not best.get("airline"):
+        raise ValueError("Career rank-up has no airline (send airline or airline_code in the payload)")
+
+    db = await get_db()
+    public_rank = await get_public_rank(db, uid)
+    new_index = career_service.rank_index(best["rank_id"])
+    if public_rank:
+        old_index = career_service.rank_index(public_rank)
+        if new_index <= old_index:
+            logger.info(
+                "Career rank-up for %s skipped: %s is not above the public rank %s",
+                uid, best["rank_id"], public_rank,
+            )
+            return {
+                "ok": True, "sent": False, "skipped": "not_higher",
+                "discord_id": uid, "to_rank": best["rank_id"], "public_rank": public_rank,
+            }
+
+    channel = resolve_career_channel(bot)
     if channel is None or not hasattr(channel, "send"):
-        raise ValueError("Pro channel not found")
-    message = template.format(mention=f"<@{uid}>")
-    sent = await _pro_send(channel, message)
-    logger.info("Career rank-up posted in #%s for %s (%s -> %s)", getattr(channel, "name", "pro"), uid, from_rank, to_rank)
-    return {"ok": True, "sent": True, "discord_id": uid, "from_rank": from_rank, "to_rank": to_rank, "message_id": getattr(sent, "id", None)}
+        raise ValueError("Career ladder channel not found")
+
+    message = career_service.build_rank_message(f"<@{uid}>", best)
+    logo_path = career_service.find_airline_logo(best.get("airline_code") or "")
+    png = rank_card.render_rank_card(best, logo_path)
+    file = discord.File(BytesIO(png), filename=f"career-{best['rank_id']}.png")
+    allowed = discord.AllowedMentions(
+        users=[discord.Object(id=uid)], roles=[], everyone=False, replied_user=False,
+    )
+    sent = await _pro_send(channel, message, file=file, allowed_mentions=allowed)
+
+    from bot.utils.helpers import utc_now_iso
+
+    await db.execute(
+        "INSERT INTO career_public(discord_id, rank_id, airline, airline_code, updated_at) "
+        "VALUES (?, ?, ?, ?, ?) "
+        "ON CONFLICT(discord_id) DO UPDATE SET rank_id = excluded.rank_id, "
+        "airline = excluded.airline, airline_code = excluded.airline_code, updated_at = excluded.updated_at",
+        (uid, best["rank_id"], best.get("airline") or "", best.get("airline_code") or "", utc_now_iso()),
+    )
+    await db.commit()
+    logger.info(
+        "Career rank-up posted in #%s for %s (%s at %s, logo %s)",
+        getattr(channel, "name", "career-ladder"), uid, best["rank_id"], best.get("airline"),
+        "yes" if logo_path else "missing",
+    )
+    return {
+        "ok": True,
+        "sent": True,
+        "discord_id": uid,
+        "to_rank": best["rank_id"],
+        "airline": best.get("airline"),
+        "airline_code": best.get("airline_code"),
+        "message_id": getattr(sent, "id", None),
+    }
 
 
 # ---------------------------------------------------------------------------

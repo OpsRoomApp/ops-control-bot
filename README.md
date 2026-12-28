@@ -151,6 +151,9 @@ cd src && python -m bot.main
 | `PRO_ROLE_NAME` | No | `Pro` | Pro role name when no ID is set |
 | `PRO_CHANNEL_ID` | No | — | Pro-only text channel ID (empty = channel named `PRO_CHANNEL_NAME`) |
 | `PRO_CHANNEL_NAME` | No | `pro` | Pro channel name when no ID is set |
+| `CAREER_LADDER_CHANNEL_ID` | No | — | Read-only channel for career rank-up posts (empty = channel named `CAREER_LADDER_CHANNEL_NAME`) |
+| `CAREER_LADDER_CHANNEL_NAME` | No | `career-ladder` | Career ladder channel name when no ID is set |
+| `AIRLINE_LOGO_DIR` | No | — | Real airline logo folder (`<ICAO>.png`); empty = `ASSETS_DIR/airline-logos` |
 | `RELEASE_AUTOPOST_ENABLED` | No | `true` | Auto-post new versions (update.json / GitHub) to `DISCORD_ANNOUNCEMENT_CHANNEL` |
 | `RELEASE_AUTOPOST_POLL_SECONDS` | No | `300` | How often the release auto-post checks for a new version |
 | `PENDING_ACTION_POLL_SECONDS` | No | `15` | Pending-actions dispatcher poll interval |

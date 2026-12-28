@@ -137,6 +137,86 @@ class ThreadCloseViewTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("preserved", interaction.followup.send.call_args_list[-1].args[0])
 
 
+class TicketThreadPermissionTests(unittest.IsolatedAsyncioTestCase):
+    """Members must be able to send and attach files in their private ticket thread."""
+
+    async def asyncSetUp(self):
+        await init_db()
+        await run_migrations()
+        self.patch_cfg = mock.patch.object(ticket_system, "config", mock.Mock(
+            ticket_panel_channel_id=0,
+            verify_member_role_id=1532769094011588850,
+            owner_user_id=2,
+            support_dispatch_role_id=0,
+            moderator_role_id=0,
+            ops_control_role_id=0,
+        ))
+        self.patch_cfg.start()
+
+    async def asyncTearDown(self):
+        self.patch_cfg.stop()
+        await close_db()
+
+    def _build(self):
+        guild = mock.Mock()
+        guild.id = 1
+        guild.me = mock.Mock(id=999)
+        guild.me.id = 999
+        member_role = mock.Mock()
+        member_role.id = 1532769094011588850
+        guild.get_role = lambda rid: member_role if rid == 1532769094011588850 else None
+        guild.members = []
+        parent = mock.Mock(spec=discord.TextChannel)
+        parent.id = 1522225886282121447
+        parent.name = "submit-ticket"
+        thread = mock.Mock(spec=discord.Thread)
+        thread.id = 501
+        thread.name = "ticket-8-creator-help"
+        thread.add_user = mock.AsyncMock()
+        thread.set_permissions = mock.AsyncMock()
+        parent.create_thread = mock.AsyncMock(return_value=thread)
+        creator = mock.Mock(spec=discord.Member)
+        creator.id = 4242
+        creator.bot = False
+        interaction = mock.Mock()
+        interaction.guild = guild
+        interaction.channel = parent
+        interaction.user = creator
+        return interaction, parent, thread, creator, member_role
+
+    async def test_new_thread_lets_creator_send_and_attach(self):
+        interaction, parent, thread, creator, member_role = self._build()
+        created = await ticket_system._create_ticket_thread(interaction, 8, "creator", "Help")
+        self.assertIs(thread, created)
+        parent.create_thread.assert_awaited_once()
+        kwargs = parent.create_thread.await_args.kwargs
+        self.assertEqual(discord.ChannelType.private_thread, kwargs["type"])
+        thread.add_user.assert_any_await(creator)
+        # Creator overwrite: view + send + attach + embed + react + history, on the thread only.
+        by_target = {call.args[0]: call.kwargs for call in thread.set_permissions.await_args_list}
+        self.assertIn(creator, by_target)
+        creator_perms = by_target[creator]
+        self.assertTrue(creator_perms["send_messages"])
+        self.assertTrue(creator_perms["attach_files"])
+        self.assertTrue(creator_perms["embed_links"])
+        self.assertTrue(creator_perms["view_channel"])
+        # Member role overwrite: send + attach, so any member added to the thread can write.
+        self.assertIn(member_role, by_target)
+        member_perms = by_target[member_role]
+        self.assertTrue(member_perms["send_messages"])
+        self.assertTrue(member_perms["attach_files"])
+        self.assertNotIn("view_channel", member_perms)
+        # The parent panel channel is never edited.
+        parent.edit.assert_not_called()
+        parent.set_permissions.assert_not_called()
+
+    async def test_thread_permission_failure_still_returns_thread(self):
+        interaction, parent, thread, creator, _ = self._build()
+        thread.set_permissions = mock.AsyncMock(side_effect=discord.Forbidden(mock.Mock(status=403), "no"))
+        created = await ticket_system._create_ticket_thread(interaction, 9, "creator", "Help")
+        self.assertIs(thread, created)
+
+
 class StaleTicketTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await init_db()

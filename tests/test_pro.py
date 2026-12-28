@@ -545,7 +545,12 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
     """Pro channel welcome once, and one short career rank-up line."""
 
     async def asyncSetUp(self):
-        self.cfg = _cfg(pro_channel_id=77)
+        self.cfg = _cfg(
+            pro_channel_id=77,
+            career_ladder_channel_id=88,
+            career_ladder_channel_name="career-ladder",
+            airline_logo_dir="",
+        )
         self.patch = mock.patch.object(pro_service, "config", self.cfg)
         self.patch.start()
         self._old_interval = pro_service.PRO_POST_MIN_INTERVAL_SECONDS
@@ -557,6 +562,7 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
         await db.execute("DELETE FROM pending_actions")
         await db.execute("DELETE FROM sqlite_sequence WHERE name = 'pending_actions'")
         await db.execute("DROP TABLE IF EXISTS pro_welcomes")
+        await db.execute("DROP TABLE IF EXISTS career_public")
         await db.commit()
         self.guild = FakeGuild(manage_roles=True)
         self.role = FakeRole(500, "Pro")
@@ -565,6 +571,8 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
         self.guild.members[42] = self.member
         self.channel = FakeChannel(77, "pro")
         self.guild.text_channels.append(self.channel)
+        self.career_channel = FakeChannel(88, "career-ladder")
+        self.guild.text_channels.append(self.career_channel)
         self.bot = FakeBot(self.guild)
 
     async def asyncTearDown(self):
@@ -575,7 +583,11 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
         self.patch.stop()
 
     async def _insert(self, payload: dict) -> int:
-        action_type = "career_rank" if "from_rank" in payload else "pro_role"
+        action_type = (
+            "career_rank"
+            if any(k in payload for k in ("from_rank", "to_rank", "profiles"))
+            else "pro_role"
+        )
         db = await get_db()
         cur = await db.execute(
             "INSERT INTO pending_actions (action_type, payload_json, status, created_at) VALUES (?, ?, 'pending', ?)",
@@ -612,35 +624,64 @@ class ProMessageTests(unittest.IsolatedAsyncioTestCase):
         await pa.process_pending_actions(self.bot)
         self.assertEqual(self.channel.messages, ["Welcome to Pro, <@42>."])
 
-    async def test_career_rank_up_posts_one_short_line_for_each_step(self):
-        aid = await self._insert(
-            {"discord_id": 42, "from_rank": "cadet", "to_rank": "first_officer"}
-        )
+    async def test_career_rank_up_posts_in_career_ladder_not_pro(self):
+        aid = await self._insert({
+            "discord_id": 42, "from_rank": "cadet", "to_rank": "first_officer",
+            "airline": "Lufthansa", "airline_code": "DLH", "progress": 0.62,
+        })
         await pa.process_pending_actions(self.bot)
         row = await self._row(aid)
         self.assertEqual(row["status"], "completed")
-        self.assertEqual(self.channel.messages, ["<@42> is now First Officer."])
-
-        aid2 = await self._insert(
-            {"discord_id": 42, "from_rank": "first_officer", "to_rank": "captain"}
+        # Pro channel: no rank-up post. Career ladder: the approved two lines.
+        self.assertEqual(self.channel.messages, [])
+        self.assertEqual(
+            self.career_channel.messages,
+            [
+                "<@42> just made First Officer at Lufthansa.\n"
+                "Second Officer is behind you. Senior First Officer is next, so keep logging your flights in OPS ROOM."
+            ],
         )
+
+        aid2 = await self._insert({
+            "discord_id": 42, "from_rank": "first_officer", "to_rank": "captain",
+            "airline": "Lufthansa", "airline_code": "DLH", "progress": 0.1,
+        })
         await pa.process_pending_actions(self.bot)
         row2 = await self._row(aid2)
         self.assertEqual(row2["status"], "completed")
+        self.assertEqual(len(self.career_channel.messages), 2)
         self.assertEqual(
-            self.channel.messages,
-            ["<@42> is now First Officer.", "<@42> is now Captain."],
+            self.career_channel.messages[-1],
+            "<@42> just made Captain at Lufthansa.\n"
+            "Senior First Officer is behind you. Training Captain is next, so keep logging your flights in OPS ROOM.",
         )
 
-    async def test_career_rank_unsupported_transition_fails_without_posting(self):
+    async def test_career_rank_lower_profile_is_completed_without_posting(self):
+        await self._insert({
+            "discord_id": 42, "to_rank": "captain", "airline": "Lufthansa", "airline_code": "DLH",
+        })
+        await pa.process_pending_actions(self.bot)
+        self.assertEqual(len(self.career_channel.messages), 1)
+        aid = await self._insert({
+            "discord_id": 42,
+            "profiles": [{"rank_id": "cadet", "airline": "British Airways", "airline_code": "BAW"}],
+        })
+        await pa.process_pending_actions(self.bot)
+        row = await self._row(aid)
+        self.assertEqual(row["status"], "completed")
+        self.assertEqual(len(self.career_channel.messages), 1)
+        self.assertEqual(self.channel.messages, [])
+
+    async def test_career_rank_unknown_rank_fails_without_posting(self):
         aid = await self._insert(
-            {"discord_id": 42, "from_rank": "cadet", "to_rank": "captain"}
+            {"discord_id": 42, "to_rank": "wizard", "airline": "Lufthansa"}
         )
         for _ in range(3):
             await pa.process_pending_actions(self.bot)
         row = await self._row(aid)
         self.assertEqual(row["status"], "failed")
-        self.assertIn("Unsupported career_rank transition", row["error"])
+        self.assertIn("no known career rank", row["error"])
+        self.assertEqual(self.career_channel.messages, [])
         self.assertEqual(self.channel.messages, [])
 
     async def test_pro_channel_posts_are_spaced_out_in_a_burst(self):

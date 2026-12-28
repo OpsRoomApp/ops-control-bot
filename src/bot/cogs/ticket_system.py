@@ -831,6 +831,17 @@ async def _create_ticket_thread(
         except Exception:
             logger.exception("Failed to add ticket creator to thread %s", thread.id)
 
+    # Let the ticket creator (and the Member role) send messages and attach
+    # files and embeds IN THIS THREAD. The parent #submit-ticket denies Send
+    # Messages to @everyone (it is a button panel), and a private thread
+    # inherits that, so without this overwrite a member cannot post or attach
+    # anything. Only this thread is changed; the parent and every other
+    # channel stay as they are, and staff keep their existing access.
+    try:
+        await _grant_ticket_thread_send(thread, creator, creator.id if creator is not None else None, guild)
+    except Exception:
+        logger.exception("Failed to set send permissions on ticket thread %s", thread.id)
+
     # Add staff so the private thread is visible to the whole support team.
     staff_role_ids = {r for r in (SUPPORT_DISPATCH, MODERATOR_ROLE, OPS_CONTROL_ROLE) if r}
     bot_id = guild.me.id if guild.me else None
@@ -846,6 +857,52 @@ async def _create_ticket_thread(
         except Exception:
             logger.debug("Could not add staff %s to thread %s", staff.id, thread.id)
     return thread
+
+
+async def _grant_ticket_thread_send(thread: discord.Thread, creator, creator_id: int | None, guild) -> bool:
+    """Allow the ticket creator to write and attach files in their ticket thread.
+
+    Sets thread-level overwrites on the private thread only:
+      * creator (member): view, send messages, attach files, embed links,
+        add reactions and read history;
+      * Member role (when configured): the same minus view, so any member
+        added to the thread can also write and attach.
+    Staff access comes from the parent channel role overwrites and is not
+    changed. Returns True when every overwrite was applied.
+    """
+    perms = dict(
+        send_messages=True,
+        attach_files=True,
+        embed_links=True,
+        add_reactions=True,
+        read_message_history=True,
+    )
+    targets: list[tuple[object, dict]] = []
+    if creator is not None:
+        targets.append((creator, {"view_channel": True, **perms}))
+    elif creator_id:
+        targets.append((discord.Object(id=int(creator_id)), {"view_channel": True, **perms}))
+    member_role_id = int(getattr(config, "verify_member_role_id", 0) or 0)
+    member_role = None
+    if member_role_id and guild is not None and hasattr(guild, "get_role"):
+        member_role = guild.get_role(member_role_id)
+    if member_role is not None:
+        targets.append((member_role, perms))
+    ok = True
+    for target, values in targets:
+        try:
+            await thread.set_permissions(
+                target,
+                reason="Ticket creator can send and attach files in the ticket thread",
+                **values,
+            )
+        except Exception:
+            ok = False
+            logger.exception(
+                "Could not grant ticket thread permissions on %s for %s",
+                getattr(thread, "id", "?"), getattr(target, "id", "?"),
+            )
+    return ok
 
 
 async def _lock_and_archive_thread(thread: discord.Thread) -> bool:
