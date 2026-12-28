@@ -43,16 +43,13 @@ APP_LOGO_DIR = Path(__file__).resolve().parents[2] / "opsroom-app" / "source-dot
 if DLH_LOGO is None and (APP_LOGO_DIR / "DLH.png").is_file():
     DLH_LOGO = APP_LOGO_DIR / "DLH.png"
 
-
 def _profile(rank_id: str, **extra) -> dict:
     data = {"rank_id": rank_id, "airline": "Lufthansa", "airline_code": "DLH", "progress": 0.5}
     data.update(extra)
     return data
 
-
 def _close_to(pixel, colour, tol: int = 26) -> bool:
     return all(abs(int(pixel[i]) - colour[i]) <= tol for i in range(3))
-
 
 class LadderTests(unittest.TestCase):
     def test_ladder_order_and_names(self):
@@ -121,7 +118,6 @@ class LadderTests(unittest.TestCase):
         self.assertEqual(1.0, career.normalise_profile({"to_rank": "first_officer", "progress": 1.7})["progress"])
         self.assertIsNone(career.normalise_profile({"to_rank": "first_officer", "progress": True})["progress"])
 
-
 class RankMessageTests(unittest.TestCase):
     def test_approved_first_officer_pattern(self):
         profile = _profile("first_officer", progress=0.62)
@@ -155,65 +151,119 @@ class RankMessageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             career.build_rank_message("<@1>", {"rank_id": "nope", "airline": "X"})
 
-
 class RankCardTests(unittest.TestCase):
+    """The owner-approved mock look: cream paper, navy, yellow, Barlow, real logo."""
+
     def _render(self, profile: dict, logo=DLH_LOGO) -> Image.Image:
         data = rank_card.render_rank_card(profile, logo)
         self.assertEqual(b"\x89PNG\r\n\x1a\n", data[:8])
+
         return Image.open(io.BytesIO(data))
+
+    def _count(self, image: Image.Image, box, colour, tol: int = 26) -> int:
+        return sum(1 for px in image.crop(box).getdata() if _close_to(px, colour, tol))
 
     def test_dimensions_and_mode(self):
         image = self._render(_profile("first_officer", progress=0.62))
         self.assertEqual((1200, 630), image.size)
         self.assertEqual("RGB", image.mode)
 
-    def test_real_logo_on_white_plate(self):
+    def test_cream_paper_background_and_navy_header(self):
+        image = self._render(_profile("first_officer", progress=0.62))
+        for corner in ((4, 4), (1195, 4), (4, 625), (1195, 625), (950, 300)):
+            self.assertTrue(_close_to(image.getpixel(corner), rank_card.CREAM, 4), corner)
+        # "OPS ROOM . FLIGHT CAREER" is navy ink on the cream paper.
+        self.assertGreater(self._count(image, (60, 46, 330, 70), rank_card.NAVY, 40), 300)
+        # "CAREER LADDER" on the right is muted, not gold.
+        self.assertGreater(self._count(image, (1000, 46, 1140, 70), rank_card.MUTED, 40), 60)
+        # Hairline divider under the header.
+        self.assertTrue(_close_to(image.getpixel((600, 86)), rank_card.HAIRLINE, 12))
+
+    def test_real_logo_on_light_round_plate(self):
         self.assertIsNotNone(DLH_LOGO, "DLH.png from the app logo catalog must be present")
         with_logo = self._render(_profile("first_officer", progress=0.62), DLH_LOGO)
         no_logo = self._render(_profile("first_officer", progress=0.62), None)
-        # Plate corner is white when the real logo is on the plate.
-        plate_px = with_logo.getpixel((890, 162))
-        self.assertTrue(_close_to(plate_px, (255, 255, 255), 6), plate_px)
-        # The plate contains the real (dark navy) logo pixels, not a blank square.
-        region = with_logo.crop((878, 150, 878 + 250, 150 + 250))
-        dark = sum(1 for px in region.getdata() if sum(px) < 300)
-        self.assertGreater(dark, 2000)
-        # Without a logo file there is no white plate (no fake logo is drawn).
-        self.assertFalse(_close_to(no_logo.getpixel((890, 162)), (255, 255, 255), 6))
-        empty_region = no_logo.crop((878, 150, 878 + 250, 150 + 250))
-        self.assertEqual(0, sum(1 for px in empty_region.getdata() if sum(px) > 700))
+        # The round plate is white inside its navy ring.
+        self.assertGreater(self._count(with_logo, (64, 122, 110, 168), (255, 255, 255), 10), 150)
+        # The plate holds the real (dark navy) logo artwork, not a blank circle.
+        self.assertGreater(self._count(with_logo, (70, 128, 104, 162), rank_card.NAVY, 60), 40)
+        # Without a logo file there is no plate and no drawn logo.
+        self.assertEqual(0, self._count(no_logo, (64, 122, 110, 168), (255, 255, 255), 10))
+        # No navy ring either: the ring top pixel (86, 123) stays cream paper.
+        self.assertTrue(_close_to(no_logo.getpixel((86, 123)), rank_card.CREAM, 6))
+        self.assertTrue(_close_to(with_logo.getpixel((86, 123)), rank_card.NAVY, 40))
 
-    def test_header_is_gold_on_navy(self):
-        image = self._render(_profile("first_officer", progress=0.62))
-        header = image.crop((60, 44, 540, 84))
-        gold = sum(1 for px in header.getdata() if _close_to(px, rank_card.GOLD, 40))
-        self.assertGreater(gold, 200)
-        corner = image.getpixel((4, 4))
-        self.assertLess(sum(corner), 200)  # dark navy background
-        self.assertGreater(corner[2], corner[0])  # blue-dominant
+    def test_epaulette_badge_and_training_star(self):
+        cadet = self._render(_profile("cadet", progress=0.4))
+        fo = self._render(_profile("first_officer", progress=0.62))
+        captain = self._render(_profile("captain", progress=0.62))
+        tc = self._render(_profile("training_captain", progress=0.62))
+        def stripe_px(image):
+            return sum(
+                1 for y in range(118, 264)
+                if _close_to(image.getpixel((1080, y)), rank_card.STRIPE, 24)
+            )
+        # 1 / 3 / 4 flat yellow stripes inside the navy badge (15 px each).
+        self.assertLess(abs(stripe_px(cadet) - 15), 4)
+        self.assertLess(abs(stripe_px(fo) - 45), 6)
+        self.assertLess(abs(stripe_px(captain) - 60), 8)
+        # Badge is navy and sits at the right edge.
+        self.assertGreater(self._count(fo, (1018, 118, 1136, 264), rank_card.NAVY, 20), 4000)
+        # Training rank carries the small star beside the badge; FO does not.
+        self.assertGreater(self._count(tc, (950, 165, 1015, 220), rank_card.GOLD, 30), 40)
+        self.assertEqual(0, self._count(fo, (950, 165, 1000, 220), rank_card.GOLD, 30))
+
+    def test_rank_name_fits_between_margins(self):
+        for rank_id in ("first_officer", "senior_first_officer", "training_captain", "check_captain"):
+            image = self._render(_profile(rank_id, progress=0.4))
+            band = image.crop((0, 270, 1200, 430))
+            xs = [
+                x for x in range(1200)
+                if any(_close_to(band.getpixel((x, y)), rank_card.NAVY, 30) for y in range(0, 160, 4))
+            ]
+            self.assertTrue(xs, rank_id)
+            self.assertGreaterEqual(min(xs), rank_card.LEFT, rank_id)
+            self.assertLessEqual(max(xs), rank_card.RIGHT, rank_id)
 
     def test_progress_bar_uses_real_progress(self):
-        self.assertEqual(397, rank_card.progress_pixels(0.62, 640))
-        self.assertEqual(0, rank_card.progress_pixels(None, 640))
-        self.assertEqual(640, rank_card.progress_pixels(1.0, 640))
-        left, width, bar_y = 72, 640, 486 + 7
+        self.assertEqual(665, rank_card.progress_pixels(0.62, rank_card.TRACK_WIDTH))
+        self.assertEqual(0, rank_card.progress_pixels(None))
+        self.assertEqual(rank_card.TRACK_WIDTH, rank_card.progress_pixels(1.0))
+        self.assertEqual(round(640 * 0.62), rank_card.progress_pixels(0.62, 640))
+        left, width, bar_y = rank_card.LEFT, rank_card.TRACK_WIDTH, rank_card.TRACK_Y + 5
         low = self._render(_profile("first_officer", progress=0.2))
         high = self._render(_profile("first_officer", progress=0.9))
-        # At 80% of the bar: filled for 0.9, empty for 0.2.
-        x = left + int(width * 0.8)
-        self.assertTrue(_close_to(high.getpixel((x, bar_y)), rank_card.GOLD, 30))
-        self.assertTrue(_close_to(low.getpixel((x, bar_y)), rank_card.TRACK, 30))
-        # At 10%: filled for both.
-        x_low = left + int(width * 0.1)
-        self.assertTrue(_close_to(low.getpixel((x_low, bar_y)), rank_card.GOLD, 30))
-        # Missing progress: nothing is filled.
+        # Bar spans the full content width, 12 px tall, square ends.
+        self.assertTrue(_close_to(high.getpixel((left, bar_y)), rank_card.GOLD, 24))
+        self.assertTrue(_close_to(high.getpixel((left + int(width * 0.85), bar_y)), rank_card.GOLD, 24))
+        self.assertTrue(_close_to(high.getpixel((rank_card.RIGHT - 3, bar_y)), rank_card.TRACK, 24))
+        self.assertTrue(_close_to(low.getpixel((left + 2, bar_y)), rank_card.GOLD, 24))
+        self.assertTrue(_close_to(low.getpixel((rank_card.RIGHT - 3, bar_y)), rank_card.TRACK, 24))
+        self.assertTrue(_close_to(high.getpixel((left + 10, rank_card.TRACK_Y - 1)), rank_card.CREAM, 6))
+        self.assertTrue(_close_to(high.getpixel((left + 10, rank_card.TRACK_Y + rank_card.TRACK_HEIGHT)), rank_card.CREAM, 6))
+        x_eighty = left + int(width * 0.8)
+        self.assertTrue(_close_to(high.getpixel((x_eighty, bar_y)), rank_card.GOLD, 24))
+        self.assertTrue(_close_to(low.getpixel((x_eighty, bar_y)), rank_card.TRACK, 24))
+        # Missing progress: empty bar, 0%.
         unknown = self._render(_profile("first_officer", progress=None))
-        self.assertTrue(_close_to(unknown.getpixel((x_low, bar_y)), rank_card.TRACK, 30))
+        self.assertTrue(_close_to(unknown.getpixel((left + int(width * 0.1), bar_y)), rank_card.TRACK, 24))
+        self.assertGreater(self._count(unknown, (1040, 458, 1136, 494), rank_card.NAVY, 40), 80)
 
     def test_top_rank_bar_is_full(self):
         image = self._render(_profile("check_captain", airline="Emirates", airline_code="UAE", progress=None))
-        bar_y = 486 + 7
-        self.assertTrue(_close_to(image.getpixel((72 + 620, bar_y)), rank_card.GOLD, 30))
+        bar_y = rank_card.TRACK_Y + 5
+        self.assertTrue(_close_to(image.getpixel((rank_card.LEFT + 2, bar_y)), rank_card.GOLD, 24))
+        self.assertTrue(_close_to(image.getpixel((rank_card.RIGHT - 3, bar_y)), rank_card.GOLD, 24))
+
+    def test_seven_rank_ladder_highlights_current_rank(self):
+        fo = self._render(_profile("first_officer", progress=0.62))
+        # 7 names across the row: ink spread from the left edge to the right edge.
+        self.assertGreater(self._count(fo, (60, 530, 1140, 550), rank_card.MUTED, 30), 200)
+        # Current rank "First Officer" is bold navy; it is muted on a Cadet card.
+        self.assertGreater(self._count(fo, (360, 530, 445, 550), rank_card.NAVY, 30), 40)
+        cadet = self._render(_profile("cadet", progress=0.4))
+        self.assertEqual(0, self._count(cadet, (360, 530, 445, 550), rank_card.NAVY, 30))
+        self.assertGreater(self._count(cadet, (60, 530, 110, 550), rank_card.NAVY, 30), 20)
 
     def test_every_rank_renders(self):
         seen = set()
@@ -224,31 +274,16 @@ class RankCardTests(unittest.TestCase):
             seen.add(raw)
         self.assertEqual(len(career.RANK_LADDER), len(seen))
 
-    def test_stripes_differ_between_cadet_and_captain(self):
-        # Stripe area: captain has 4 gold stripes, cadet has 1.
-        stripe_band_y = 128 + 40
-        cadet = self._render(_profile("cadet", progress=0.4))
-        captain = self._render(_profile("captain", progress=0.4))
-        def gold_count(image):
-            return sum(
-                1 for x in range(72, 240)
-                if _close_to(image.getpixel((x, stripe_band_y)), rank_card.GOLD, 30)
-            )
-        self.assertLess(gold_count(cadet), gold_count(captain))
-
     def test_unknown_rank_raises(self):
         with self.assertRaises(ValueError):
             rank_card.render_rank_card({"rank_id": "nope"}, None)
 
-
 # --------------------------------------------------------------------------- posting flow
-
 
 class _FakeRole:
     def __init__(self, role_id: int, name: str):
         self.id = role_id
         self.name = name
-
 
 class _FakeChannel:
     def __init__(self, cid: int, name: str):
@@ -260,7 +295,6 @@ class _FakeChannel:
         payload = {"content": content, **kwargs}
         self.posts.append(payload)
         return mock.Mock(id=9000 + len(self.posts))
-
 
 class _FakeGuild:
     def __init__(self):
@@ -281,7 +315,6 @@ class _FakeGuild:
                 return role
         return None
 
-
 class _FakeBot:
     def __init__(self, guild):
         self.guild = guild
@@ -291,7 +324,6 @@ class _FakeBot:
 
     def get_channel(self, cid: int):
         return self.guild.get_channel(cid)
-
 
 def _cfg(**over):
     base = dict(
@@ -304,7 +336,6 @@ def _cfg(**over):
     )
     base.update(over)
     return mock.Mock(**base)
-
 
 class CareerPostTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
@@ -453,7 +484,6 @@ class CareerPostTests(unittest.IsolatedAsyncioTestCase):
         self.guild.text_channels = [self.pro_channel]
         self.assertIsNone(pro_service.resolve_career_channel(self.bot))
         self.assertIs(self.pro_channel, pro_service.resolve_pro_channel(self.bot))
-
 
 if __name__ == "__main__":
     unittest.main()
