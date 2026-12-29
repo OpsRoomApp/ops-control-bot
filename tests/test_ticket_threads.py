@@ -216,6 +216,32 @@ class TicketThreadPermissionTests(unittest.IsolatedAsyncioTestCase):
         created = await ticket_system._create_ticket_thread(interaction, 9, "creator", "Help")
         self.assertIs(thread, created)
 
+    async def test_thread_overwrite_uses_http_when_set_permissions_missing(self):
+        # discord.py 2.7.1 Thread has no set_permissions. The fallback must use
+        # the channel permission overwrite endpoint on the thread id only.
+        interaction, parent, thread, creator, member_role = self._build()
+        del thread.set_permissions
+        http = mock.Mock()
+        http.edit_channel_permissions = mock.AsyncMock()
+        thread._state = mock.Mock()
+        thread._state.http = http
+        created = await ticket_system._create_ticket_thread(interaction, 10, "creator", "Help")
+        self.assertIs(thread, created)
+        calls = http.edit_channel_permissions.await_args_list
+        self.assertEqual(len(calls), 2)
+        targets = {call.args[1]: call for call in calls}
+        self.assertIn(creator.id, targets)
+        self.assertIn(member_role.id, targets)
+        creator_call = targets[creator.id]
+        self.assertEqual(creator_call.args[0], thread.id)
+        self.assertEqual(creator_call.args[4], 1)  # member overwrite
+        self.assertEqual(targets[member_role.id].args[4], 0)  # role overwrite
+        allow = discord.Permissions(creator_call.args[2])
+        self.assertTrue(allow.send_messages)
+        self.assertTrue(allow.attach_files)
+        parent.edit.assert_not_called()
+        parent.set_permissions.assert_not_called()
+
 
 class StaleTicketTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):

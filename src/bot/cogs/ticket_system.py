@@ -891,11 +891,7 @@ async def _grant_ticket_thread_send(thread: discord.Thread, creator, creator_id:
     ok = True
     for target, values in targets:
         try:
-            await thread.set_permissions(
-                target,
-                reason="Ticket creator can send and attach files in the ticket thread",
-                **values,
-            )
+            await _apply_thread_overwrite(thread, target, values)
         except Exception:
             ok = False
             logger.exception(
@@ -903,6 +899,32 @@ async def _grant_ticket_thread_send(thread: discord.Thread, creator, creator_id:
                 getattr(thread, "id", "?"), getattr(target, "id", "?"),
             )
     return ok
+
+
+async def _apply_thread_overwrite(thread: discord.Thread, target, values: dict) -> None:
+    """Set one permission overwrite on a ticket thread (member or role).
+
+    discord.py 2.7.1 removed/never had ``Thread.set_permissions`` (threads are
+    channel objects in the Discord API, and the library only exposes the
+    helper on guild channels). Calling it raised AttributeError on every new
+    ticket, so the creator could not post. Use the channel permission
+    overwrite endpoint directly when the helper is missing. The parent
+    channel is never changed.
+    """
+    reason = "Ticket creator can send and attach files in the ticket thread"
+    setter = getattr(thread, "set_permissions", None)
+    if callable(setter):
+        await setter(target, reason=reason, **values)
+        return
+    state = getattr(thread, "_state", None)
+    http = getattr(state, "http", None)
+    if http is None or not hasattr(http, "edit_channel_permissions"):
+        raise RuntimeError("Thread permission API unavailable")
+    allow = discord.Permissions(**{key: bool(value) for key, value in values.items()})
+    overwrite_type = 1 if isinstance(target, discord.Member) else 0  # 1 = member, 0 = role
+    await http.edit_channel_permissions(
+        thread.id, target.id, allow.value, 0, overwrite_type, reason=reason
+    )
 
 
 async def _lock_and_archive_thread(thread: discord.Thread) -> bool:

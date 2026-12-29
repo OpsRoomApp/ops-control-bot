@@ -24,8 +24,8 @@ from bot.services import pro as pro_service
 
 logger = logging.getLogger("ops_control.cogs.pro")
 
-LICENCE_KEY_RE = re.compile(r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
-KEY_SHAPE_MESSAGE = "That does not look like an OPS ROOM licence key. It looks like OR-ABCD-EFGH-JKLM-NPQR."
+LICENCE_KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
+KEY_SHAPE_MESSAGE = "That does not look like an OPS ROOM licence key. It looks like OR-ABCD-EFGH-JKLM-NPQR or OR-ABCD-EFGH-JKLM-NPQR-RSTU-VWXY-Z234."
 BUY_LINE = "Buy OPS ROOM Pro at https://opsroom.live/pro and redeem your licence key with /pro redeem."
 
 ERROR_MESSAGES = {
@@ -93,7 +93,7 @@ class ProCog(commands.Cog):
     # ------------------------------------------------------------------
 
     @pro.command(name="redeem", description="Link your OPS ROOM Pro licence key to your Discord account.")
-    @app_commands.describe(key="Your OPS ROOM Pro licence key (OR-XXXX-XXXX-XXXX-XXXX)")
+    @app_commands.describe(key="Your OPS ROOM Pro licence key (OR-XXXX-XXXX-XXXX-XXXX or the 7-group key from your email)")
     async def pro_redeem(self, interaction: discord.Interaction, key: str) -> None:
         await self.handle_redeem(interaction, key)
 

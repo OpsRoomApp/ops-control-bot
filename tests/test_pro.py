@@ -282,6 +282,21 @@ class ProRedeemTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(member.added, [], error)
             self.assertIn(expected, inter.followup.messages[-1]["content"], error)
 
+    async def test_redeem_accepts_seven_group_key(self):
+        guild = FakeGuild(manage_roles=True)
+        member = FakeMember(42)
+        guild.members[42] = member
+        bot, cog = self._cog(guild)
+        inter = FakeInteraction(42, guild, member)
+        new_key = "OR-CKAG-A7KA-ZQZQ-CZMX-1R77-BA93-9NV8"
+        with mock.patch.object(
+            pro_service, "redeem_key", mock.AsyncMock(return_value={"ok": True, "already": False})
+        ) as api:
+            await cog.handle_redeem(inter, new_key.lower())
+        api.assert_awaited_once()
+        self.assertEqual(api.await_args.args[1], new_key)
+        self.assertNotIn("does not look like", inter.followup.messages[-1]["content"])
+
     async def test_redeem_bad_key_shape_never_calls_server(self):
         guild = FakeGuild()
         bot, cog = self._cog(guild)
