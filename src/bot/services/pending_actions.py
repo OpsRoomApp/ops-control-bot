@@ -691,6 +691,13 @@ async def _dispatch_ticket_close(bot: commands.Bot, payload: dict[str, Any]) -> 
                 color=0xDC2626,
             )
             await channel.send(embed=embed)
+        elif channel and isinstance(channel, discord.Thread):
+            # Support tickets are private threads: tell the member and lock it.
+            try:
+                await channel.send(f"Ticket **#{ticket_id}** was closed from the admin panel.")
+                await channel.edit(locked=True, archived=True, reason="Closed from admin panel")
+            except Exception:
+                logger.exception("Could not lock ticket thread %s", channel_id)
     logger.info("Ticket %s closed via admin panel", ticket_id)
 
 

@@ -26,13 +26,14 @@ logger = logging.getLogger("ops_control.cogs.pro")
 
 LICENCE_KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
 KEY_SHAPE_MESSAGE = "That does not look like an OPS ROOM licence key. It looks like OR-ABCD-EFGH-JKLM-NPQR or OR-ABCD-EFGH-JKLM-NPQR-RSTU-VWXY-Z234."
-BUY_LINE = "Buy OPS ROOM Pro at https://opsroom.live/pro and redeem your licence key with /pro redeem."
+BUY_LINE = "OPS ROOM Pro is coming soon. See https://opsroom.live/pro for details."
 
 ERROR_MESSAGES = {
     "not_found": "That key was not found.",
     "not_fulfilled": "That order is not paid yet.",
     "already_claimed": "That key is already linked to another Discord account.",
     "revoked": "That order was refunded or charged back, so it cannot be redeemed.",
+    "expired": "That Pro licence has expired, so it cannot be redeemed.",
     "test_mode": "That payment is not a completed live purchase.",
     "not_paid": "That payment is not a completed live purchase.",
     "verify_unavailable": "Could not verify the payment right now. Try again later.",
