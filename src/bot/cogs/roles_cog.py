@@ -42,13 +42,15 @@ NETWORK_OPTIONS = [
     discord.SelectOption(label="None / Offline", value="none", description="No online network"),
 ]
 
-# Live OPS ROOM self-assignable roles: (role id, button label).
+# Live OPS ROOM self-assignable roles: (role id, button label), grouped.
 # Roles are resolved by id, so a rename does not break the panel. Only roles
 # in this list can be toggled: staff roles, Pro, Verified Tester, Public Beta,
 # Server Booster, OPS CONTROL and @everyone are never offered.
+# Row 1: simulators + network. Row 2-3: modules.
 SELF_ROLE_BUTTONS: list[tuple[int, str]] = [
     (1522242332051902495, "MSFS 2020"),
     (1522242451816054814, "MSFS 2024"),
+    (1587482885911220416, "X-Plane 12"),
     (1522243082488385556, "VATSIM Pilot"),
     (1522335128137891892, "OBS Tools"),
     (1522334893349015752, "Camera and Charts"),
@@ -60,6 +62,32 @@ SELF_ROLE_BUTTONS: list[tuple[int, str]] = [
     (1522335332140454069, "Live Map"),
 ]
 SELF_ROLE_IDS = frozenset(role_id for role_id, _ in SELF_ROLE_BUTTONS)
+SIMULATOR_ROLE_IDS = frozenset({1522242332051902495, 1522242451816054814, 1587482885911220416})
+NETWORK_ROLE_IDS = frozenset({1522243082488385556})
+
+ROLE_PANEL_TITLE = "OPS ROOM | Choose Your Roles"
+ROLE_PANEL_DESCRIPTION = (
+    "**Choose your roles**\n"
+    "Pick any role below. Click it again to remove it.\n\n"
+    "**Simulator**\n"
+    "MSFS 2020  ·  MSFS 2024  ·  X-Plane 12\n\n"
+    "**Network**\n"
+    "VATSIM Pilot\n\n"
+    "**Modules**\n"
+    "OBS Tools  ·  Camera and Charts  ·  Performance  ·  Ground Control\n"
+    "VATSIM FIDS  ·  Briefing  ·  Dispatch  ·  Live Map"
+)
+ROLE_PANEL_FOOTER = "OPS ROOM | Operations Centre"
+
+
+def role_panel_embed() -> discord.Embed:
+    embed = discord.Embed(
+        title=ROLE_PANEL_TITLE,
+        description=ROLE_PANEL_DESCRIPTION,
+        color=0x6366F1,
+    )
+    embed.set_footer(text=ROLE_PANEL_FOOTER)
+    return embed
 
 
 class RoleSelectView(discord.ui.View):
@@ -127,9 +155,15 @@ class PersistentRolePanel(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=None)
         for index, (role_id, label) in enumerate(SELF_ROLE_BUTTONS):
+            if role_id in SIMULATOR_ROLE_IDS:
+                style = discord.ButtonStyle.primary
+            elif role_id in NETWORK_ROLE_IDS:
+                style = discord.ButtonStyle.success
+            else:
+                style = discord.ButtonStyle.secondary
             button = discord.ui.Button(
                 label=label,
-                style=discord.ButtonStyle.secondary,
+                style=style,
                 custom_id=f"role:id:{role_id}",
                 row=index // 4,
             )
@@ -177,18 +211,7 @@ class RolesCog(commands.Cog):
     @app_commands.default_permissions(administrator=True)
     async def rolepanel(self, interaction: discord.Interaction) -> None:
         """Post the persistent role selection panel (v0.25.55 / B4)."""
-        embed = discord.Embed(
-            title="OPS ROOM - Select Your Roles",
-            description=(
-                "Click a button to add a role. Click it again to remove it.\n\n"
-                "**Simulators:** MSFS 2020 | MSFS 2024\n"
-                "**Role labels:** VATSIM Pilot, OBS Tools, Camera and Charts, "
-                "Performance, Ground Control, VATSIM FIDS, Briefing, Dispatch, Live Map"
-            ),
-            color=0x6366F1,
-        )
-        embed.set_footer(text="OPS ROOM Role Panel")
-        await interaction.channel.send(embed=embed, view=PersistentRolePanel())
+        await interaction.channel.send(embed=role_panel_embed(), view=PersistentRolePanel())
         await interaction.response.send_message("Role panel posted!", ephemeral=True)
 
     @app_commands.command(
